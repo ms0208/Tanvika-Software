@@ -1,1 +1,74 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-poppins);
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
+}
+
+.dark-dynamic {
+  background-image:
+    radial-gradient(ellipse at 18% 20%, rgb(37 99 235 / 28%), transparent 42%),
+    radial-gradient(ellipse at 82% 78%, rgb(34 211 238 / 16%), transparent 40%);
+  background-size: 180% 180%, 170% 170%;
+  animation: dark-background-drift 14s ease-in-out infinite alternate;
+}
+
+.dark-dynamic article {
+  transition-property: transform, box-shadow, border-color, color, background-color;
+  transition-duration: 280ms;
+  transition-timing-function: ease;
+}
+
+.dark-dynamic a,
+.dark-dynamic button {
+  transition-property: transform, filter, color, background-color, border-color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+
+@keyframes dark-background-drift {
+  from {
+    background-position: 0% 50%, 100% 50%;
+  }
+
+  to {
+    background-position: 100% 50%, 0% 50%;
+  }
+}
+
+@media (hover: hover) {
+  .dark-dynamic article:hover {
+    transform: translateY(-5px);
+    border-color: rgb(103 232 249 / 40%);
+    box-shadow: 0 20px 50px rgb(2 8 23 / 30%);
+  }
+
+  .dark-dynamic a:hover,
+  .dark-dynamic button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark-dynamic {
+    animation: none;
+    background-position: 50% 50%, 50% 50%;
+  }
+
+  .dark-dynamic article,
+  .dark-dynamic a,
+  .dark-dynamic button {
+    transition: none;
+  }
+
+  .dark-dynamic article:hover,
+  .dark-dynamic a:hover,
+  .dark-dynamic button:hover {
+    transform: none;
+    filter: none;
+  }
+}

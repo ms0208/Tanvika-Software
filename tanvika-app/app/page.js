@@ -288,7 +288,7 @@ function SectionHeading({
     <div className={center ? "mx-auto max-w-4xl text-center" : "max-w-3xl"}>
       <SectionLabel>{eyebrow}</SectionLabel>
 
-      <h2 className="font-[family-name:var(--font-poppins)] text-4xl font-bold leading-[1.15] tracking-tight text-[#102e60] sm:text-5xl lg:text-[60px]">
+      <h2 className="text-4xl font-bold leading-[1.15] tracking-tight text-[#102e60] sm:text-5xl lg:text-[60px]">
         {title}
         {highlight && (
           <span className="block bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
@@ -298,7 +298,7 @@ function SectionHeading({
       </h2>
 
       {description && (
-        <p className="mt-6 max-w-2xl font-[family-name:var(--font-inter)] text-base leading-8 text-slate-600 md:text-lg">
+        <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
           {description}
         </p>
       )}
@@ -310,7 +310,7 @@ function PrimaryButton({ href, children }) {
   return (
     <Link
       href={href}
-      className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-7 py-3.5 font-[family-name:var(--font-inter)] text-[15px] font-bold text-white shadow-[0_8px_25px_rgba(37,99,235,0.2)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(37,99,235,0.3)]"
+      className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_8px_25px_rgba(37,99,235,0.2)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(37,99,235,0.3)]"
     >
       {children}
       <ArrowUpRight
@@ -337,7 +337,7 @@ function DashboardPreview() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
               <Layers3 size={17} />
             </div>
-            <span className="font-[family-name:var(--font-poppins)] text-sm font-bold text-slate-800">
+            <span className="text-sm font-bold text-slate-800">
               Tanvika Workspace
             </span>
           </div>
@@ -376,7 +376,7 @@ function DashboardPreview() {
                 <p className="text-[9px] font-semibold text-slate-400 sm:text-[11px]">
                   MONDAY, DECEMBER 2026
                 </p>
-                <h3 className="mt-1 font-[family-name:var(--font-poppins)] text-base font-bold text-slate-800 sm:text-xl">
+                <h3 className="mt-1 text-base font-bold text-slate-800 sm:text-xl">
                   Project Overview
                 </h3>
               </div>
@@ -401,7 +401,7 @@ function DashboardPreview() {
                     {stat[0]}
                   </p>
                   <div className="mt-1 flex items-end justify-between gap-1">
-                    <span className="font-[family-name:var(--font-poppins)] text-lg font-bold text-slate-800 sm:text-2xl">
+                    <span className="text-lg font-bold text-slate-800 sm:text-2xl">
                       {stat[1]}
                     </span>
                     <span className="text-[9px] font-bold text-emerald-500">
@@ -414,7 +414,7 @@ function DashboardPreview() {
 
             <div className="mt-4 rounded-lg border border-slate-100 p-3">
               <div className="flex items-center justify-between">
-                <span className="font-[family-name:var(--font-poppins)] text-xs font-bold text-slate-700">
+                <span className="text-xs font-bold text-slate-700">
                   Platform Activity
                 </span>
                 <span className="text-[9px] text-slate-400">
@@ -443,7 +443,7 @@ function DashboardPreview() {
           <CheckCircle2 size={20} />
         </div>
         <div>
-          <p className="font-[family-name:var(--font-poppins)] text-xs font-bold text-slate-800">
+          <p className="text-xs font-bold text-slate-800">
             Deployment Successful
           </p>
           <p className="mt-1 text-[10px] text-slate-400">
@@ -455,7 +455,7 @@ function DashboardPreview() {
       <div className="absolute -right-3 top-12 hidden rounded-xl border border-blue-100 bg-white/95 p-3 shadow-xl backdrop-blur-md sm:block">
         <div className="flex items-center gap-2">
           <Sparkles size={17} className="text-blue-600" />
-          <span className="font-[family-name:var(--font-poppins)] text-xs font-bold text-slate-700">
+          <span className="text-xs font-bold text-slate-700">
             AI Powered
           </span>
         </div>
@@ -486,7 +486,7 @@ function Hero() {
             </span>
           </div>
 
-          <h1 className="font-[family-name:var(--font-poppins)] text-[38px] font-bold leading-[1.15] tracking-[-1.8px] text-[#0b1c30] sm:text-5xl md:text-6xl lg:text-[68px] lg:leading-[1.12]">
+          <h1 className="text-[38px] font-bold leading-[1.15] tracking-[-1.8px] text-[#0b1c30] sm:text-5xl md:text-6xl lg:text-[68px] lg:leading-[1.12]">
             We engineer digital products and software platforms that drive{" "}
             <span className="bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-500 bg-clip-text text-transparent">
               real business growth.
@@ -535,7 +535,7 @@ function Hero() {
                   : ""
               }
             >
-              <h3 className="font-[family-name:var(--font-poppins)] text-3xl font-bold tracking-tight text-blue-700 sm:text-4xl">
+              <h3 className="text-3xl font-bold tracking-tight text-blue-700 sm:text-4xl">
                 {item[0]}
               </h3>
               <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400 sm:text-xs">
@@ -592,7 +592,7 @@ function ServicesSection() {
                   </span>
                 </div>
 
-                <h3 className="relative mt-7 font-[family-name:var(--font-poppins)] text-xl font-bold leading-snug tracking-tight text-[#0b1c30] sm:text-[22px]">
+                <h3 className="relative mt-7 text-xl font-bold leading-snug tracking-tight text-[#0b1c30] sm:text-[22px]">
                   {service.title}
                 </h3>
 
@@ -671,7 +671,7 @@ function AdvantagesSection() {
                     {item.tag}
                   </span>
 
-                  <h3 className="mt-3 font-[family-name:var(--font-poppins)] text-xl font-bold leading-snug text-[#0b1c30] sm:text-2xl">
+                  <h3 className="mt-3 text-xl font-bold leading-snug text-[#0b1c30] sm:text-2xl">
                     {item.title}
                   </h3>
 
@@ -774,7 +774,7 @@ function ProjectsSection() {
               </div>
 
               <div className="p-6 sm:p-7">
-                <h3 className="font-[family-name:var(--font-poppins)] text-xl font-bold leading-snug text-[#102e60] sm:text-2xl">
+                <h3 className="text-xl font-bold leading-snug text-[#102e60] sm:text-2xl">
                   {project.title}
                 </h3>
 
@@ -795,7 +795,7 @@ function ProjectsSection() {
 
                 <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5">
                   <div>
-                    <p className="font-[family-name:var(--font-poppins)] text-3xl font-bold text-blue-700">
+                    <p className="text-3xl font-bold text-blue-700">
                       {project.result}
                     </p>
                     <p className="mt-1 text-xs text-slate-400">
@@ -804,7 +804,7 @@ function ProjectsSection() {
                   </div>
 
                   <div>
-                    <p className="font-[family-name:var(--font-poppins)] text-3xl font-bold text-[#102e60]">
+                    <p className="text-3xl font-bold text-[#102e60]">
                       {project.second}
                     </p>
                     <p className="mt-1 text-xs text-slate-400">
@@ -864,7 +864,7 @@ function ProcessSection() {
                 <Play size={27} />
               </div>
 
-              <h3 className="mt-5 font-[family-name:var(--font-poppins)] text-2xl font-bold text-white sm:text-3xl">
+              <h3 className="mt-5 text-2xl font-bold text-white sm:text-3xl">
                 From Vision to Production
               </h3>
 
@@ -897,7 +897,7 @@ function ProcessSection() {
                   {item.time}
                 </p>
 
-                <h3 className="mt-3 font-[family-name:var(--font-poppins)] text-lg font-bold leading-snug text-[#0b1c30]">
+                <h3 className="mt-3 text-lg font-bold leading-snug text-[#0b1c30]">
                   {item.title}
                 </h3>
 
@@ -957,12 +957,12 @@ function IndustriesSection() {
                       <Icon size={30} strokeWidth={1.8} />
                     </div>
 
-                    <span className="font-[family-name:var(--font-poppins)] text-sm font-semibold tracking-widest text-slate-300">
+                    <span className="text-sm font-semibold tracking-widest text-slate-300">
                       {industry.number}
                     </span>
                   </div>
 
-                  <h3 className="font-[family-name:var(--font-poppins)] text-2xl font-bold leading-snug text-[#102e60] md:text-[27px]">
+                  <h3 className="text-2xl font-bold leading-snug text-[#102e60] md:text-[27px]">
                     {industry.title}
                   </h3>
 
@@ -1044,7 +1044,7 @@ function TestimonialsSection() {
                     ))}
                   </div>
 
-                  <span className="font-[family-name:var(--font-poppins)] text-4xl font-bold text-blue-100">
+                  <span className="text-4xl font-bold text-blue-100">
                     "
                   </span>
                 </div>
@@ -1055,12 +1055,12 @@ function TestimonialsSection() {
               </div>
 
               <div className="relative mt-9 flex items-center gap-4 border-t border-slate-100 pt-6">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 font-[family-name:var(--font-poppins)] text-lg font-bold text-white shadow-lg shadow-blue-200 transition-transform duration-500 group-hover:scale-105">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-lg font-bold text-white shadow-lg shadow-blue-200 transition-transform duration-500 group-hover:scale-105">
                   {item.initials}
                 </div>
 
                 <div>
-                  <h3 className="font-[family-name:var(--font-poppins)] text-base font-bold text-[#102e60]">
+                  <h3 className="text-base font-bold text-[#102e60]">
                     {item.name}
                   </h3>
 
@@ -1145,7 +1145,7 @@ function ContactSection() {
           <div className="text-center">
             <SectionLabel>LET'S COLLABORATE</SectionLabel>
 
-            <h2 className="font-[family-name:var(--font-poppins)] text-3xl font-bold tracking-tight text-[#102e60] sm:text-4xl lg:text-[50px]">
+            <h2 className="text-3xl font-bold tracking-tight text-[#102e60] sm:text-4xl lg:text-[50px]">
               Start a Project
               <span className="block bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
                 with Us.
@@ -1165,7 +1165,7 @@ function ContactSection() {
                 className="mx-auto text-emerald-600"
               />
 
-              <h3 className="mt-4 font-[family-name:var(--font-poppins)] text-xl font-bold text-slate-800">
+              <h3 className="mt-4 text-xl font-bold text-slate-800">
                 Your email draft is ready!
               </h3>
 

@@ -1,0 +1,544 @@
+
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock3,
+  Globe2,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Send,
+  Sparkles,
+  GitBranch,
+  Share2,
+} from "lucide-react";
+
+const contactDetails = [
+  {
+    icon: Mail,
+    title: "Email Us",
+    description: "Have a question or project in mind?",
+    value: "hello@tanvikasoftware.com",
+    href: "mailto:hello@tanvikasoftware.com",
+  },
+  {
+    icon: Phone,
+    title: "Call Us",
+    description: "Let's discuss your next big idea.",
+    value: "+91 XXXXX XXXXX",
+    href: "tel:+91XXXXXXXXXX",
+  },
+  {
+    icon: MapPin,
+    title: "Our Location",
+    description: "Working with businesses worldwide.",
+    value: "India",
+    href: "#",
+  },
+];
+
+const services = [
+  "Web Development",
+  "Digital Marketing",
+  "Graphic Design & UI/UX",
+  "AI Agents & Chatbots",
+  "WordPress Development",
+  "Other",
+];
+
+export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    service: "",
+    budget: "",
+    message: "",
+  });
+
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // Frontend demonstration only.
+    // Connect this handler to your backend/API to send real enquiries.
+    setSubmitted(true);
+
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      service: "",
+      budget: "",
+      message: "",
+    });
+  };
+
+  return (
+    <main className="overflow-hidden bg-[#f8faff] text-slate-900">
+
+      {/* HERO SECTION */}
+      <section className="dark-dynamic relative isolate overflow-hidden bg-[#07152f] px-6 pb-24 pt-28 text-white sm:pt-32 lg:px-8">
+
+        {/* Background decoration */}
+        <div className="absolute -left-40 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-blue-600/20 blur-[120px]" />
+        <div className="absolute -right-20 bottom-0 -z-10 h-[400px] w-[400px] rounded-full bg-cyan-400/20 blur-[120px]" />
+
+        <div className="absolute inset-0 -z-10 opacity-[0.08]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px)",
+            backgroundSize: "55px 55px",
+          }}
+        />
+
+        <div className="mx-auto max-w-7xl">
+
+          <div className="mx-auto max-w-4xl text-center">
+
+            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-5 py-2.5 text-sm font-semibold tracking-wide text-blue-200">
+              <Sparkles size={16} />
+              LET'S BUILD SOMETHING GREAT
+            </div>
+
+            <h1 className="text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
+              Let's Start a
+              <span className="mt-2 block bg-gradient-to-r from-blue-400 via-cyan-300 to-white bg-clip-text text-transparent">
+                Conversation.
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+              Have an idea, a challenge, or a project in mind? Let's connect
+              and turn your vision into a powerful digital solution.
+            </p>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="#contact-form"
+                className="group inline-flex items-center gap-3 rounded-xl bg-blue-600 px-7 py-4 text-base font-bold text-white shadow-xl shadow-blue-600/30 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500"
+              >
+                Start Your Project
+                <ArrowUpRight
+                  size={20}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </a>
+
+              <a
+                href="#contact-details"
+                className="inline-flex items-center gap-3 rounded-xl border border-white/20 bg-white/5 px-7 py-4 text-base font-bold text-white backdrop-blur transition-all duration-300 hover:border-cyan-300/50 hover:bg-white/10"
+              >
+                Explore Contact Details
+                <ArrowRight size={19} />
+              </a>
+            </div>
+
+          </div>
+
+          {/* Hero bottom stats */}
+          <div className="mx-auto mt-20 grid max-w-4xl grid-cols-1 gap-5 border-t border-white/10 pt-9 sm:grid-cols-3">
+
+            <div className="text-center">
+              <div className="text-3xl font-extrabold text-white">24/7</div>
+              <p className="mt-2 text-base text-slate-400">Online Enquiries</p>
+            </div>
+
+            <div className="text-center">
+              <div className="text-3xl font-extrabold text-white">Global</div>
+              <p className="mt-2 text-base text-slate-400">Client Collaboration</p>
+            </div>
+
+            <div className="text-center">
+              <div className="text-3xl font-extrabold text-white">Fast</div>
+              <p className="mt-2 text-base text-slate-400">Response & Support</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT DETAILS + FORM */}
+      <section
+        id="contact-form"
+        className="relative px-6 py-24 lg:px-8 lg:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+
+          {/* Section heading */}
+          <div className="mb-16 max-w-3xl">
+            <div className="mb-5 flex items-center gap-3 text-sm font-bold tracking-[0.2em] text-blue-600">
+              <span className="h-[2px] w-9 bg-blue-600" />
+              GET IN TOUCH
+            </div>
+
+            <h2 className="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+              Tell Us About
+              <span className="block text-blue-600">Your Project.</span>
+            </h2>
+
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-500">
+              Share your requirements with us. Our team will help you find
+              the right technology, strategy, and solution for your business.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+
+            {/* LEFT CONTACT INFORMATION */}
+            <div id="contact-details">
+
+              <div className="mb-8">
+                <h3 className="text-2xl font-extrabold text-slate-900">
+                  Contact Information
+                </h3>
+                <p className="mt-3 leading-7 text-slate-500">
+                  Reach out through any of the following channels. We would
+                  love to hear from you.
+                </p>
+              </div>
+
+              <div className="space-y-5">
+                {contactDetails.map((item, index) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <a
+                      key={index}
+                      href={item.href}
+                      className="group flex items-start gap-5 rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5"
+                    >
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                        <Icon size={25} />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <h4 className="text-lg font-bold text-slate-900">
+                          {item.title}
+                        </h4>
+
+                        <p className="mt-1 text-base leading-6 text-slate-500">
+                          {item.description}
+                        </p>
+
+                        <p className="mt-3 break-words font-semibold text-blue-600">
+                          {item.value}
+                        </p>
+                      </div>
+
+                      <ArrowUpRight
+                        size={20}
+                        className="shrink-0 text-slate-300 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-blue-600"
+                      />
+                    </a>
+                  );
+                })}
+              </div>
+
+              {/* Working hours */}
+              <div className="dark-dynamic mt-7 rounded-2xl bg-[#07152f] p-7 text-white">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/20 text-cyan-300">
+                    <Clock3 size={22} />
+                  </div>
+                  <h4 className="text-xl font-bold">Working Hours</h4>
+                </div>
+
+                <div className="mt-6 flex items-center justify-between border-b border-white/10 pb-4">
+                  <span className="text-slate-300">Monday – Friday</span>
+                  <span className="font-semibold">Business Hours</span>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between">
+                  <span className="text-slate-300">Saturday – Sunday</span>
+                  <span className="font-semibold text-cyan-300">
+                    By Appointment
+                  </span>
+                </div>
+
+                <p className="mt-5 text-base leading-6 text-slate-400">
+                  Update these timings according to your company's actual
+                  availability.
+                </p>
+              </div>
+
+              {/* Social links */}
+              <div className="mt-8">
+                <h4 className="mb-4 font-bold text-slate-900">
+                  Connect With Us
+                </h4>
+
+                <div className="flex gap-3">
+                  <a
+                    href="#"
+                    aria-label="LinkedIn"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+                  >
+                    <Share2 size={20} />
+                  </a>
+
+                  <a
+                    href="#"
+                    aria-label="GitHub"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                  >
+                    <GitBranch size={20} />
+                  </a>
+
+                  <a
+                    href="mailto:hello@tanvikasoftware.com"
+                    aria-label="Email"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+                  >
+                    <Mail size={20} />
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+            {/* RIGHT CONTACT FORM */}
+            <div className="relative">
+
+              <div className="absolute -right-5 -top-5 -z-10 h-32 w-32 rounded-full bg-blue-100 blur-3xl" />
+
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-200/70 sm:p-10">
+
+                <div className="mb-9">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
+                    <MessageSquare size={23} />
+                  </div>
+
+                  <h3 className="text-3xl font-extrabold tracking-tight text-slate-900">
+                    Send Us a Message
+                  </h3>
+
+                  <p className="mt-3 leading-7 text-slate-500">
+                    Fill out the form below and tell us what you're looking
+                    to build.
+                  </p>
+                </div>
+
+                {submitted ? (
+                  <div className="rounded-2xl border border-green-200 bg-green-50 p-8 text-center">
+                    <CheckCircle2
+                      size={52}
+                      className="mx-auto text-green-600"
+                    />
+
+                    <h4 className="mt-5 text-2xl font-bold text-slate-900">
+                      Thank You!
+                    </h4>
+
+                    <p className="mt-3 leading-7 text-slate-600">
+                      Your form has been submitted in this frontend demo.
+                      Connect the form to your backend to receive real
+                      enquiries.
+                    </p>
+
+                    <button
+                      onClick={() => setSubmitted(false)}
+                      className="mt-6 rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition hover:bg-blue-700"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-6">
+
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
+                      <div>
+                        <label className="mb-2 block text-sm font-bold text-slate-700">
+                          Full Name *
+                        </label>
+
+                        <input
+                          type="text"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleChange}
+                          placeholder="Enter your name"
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="mb-2 block text-sm font-bold text-slate-700">
+                          Email Address *
+                        </label>
+
+                        <input
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder="you@example.com"
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                        />
+                      </div>
+
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
+                      <div>
+                        <label className="mb-2 block text-sm font-bold text-slate-700">
+                          Phone Number
+                        </label>
+
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          placeholder="+91 XXXXX XXXXX"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="mb-2 block text-sm font-bold text-slate-700">
+                          Service Required *
+                        </label>
+
+                        <select
+                          name="service"
+                          value={formData.service}
+                          onChange={handleChange}
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-700 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                        >
+                          <option value="">Select a service</option>
+
+                          {services.map((service) => (
+                            <option key={service} value={service}>
+                              {service}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-sm font-bold text-slate-700">
+                        Estimated Project Budget
+                      </label>
+
+                      <select
+                        name="budget"
+                        value={formData.budget}
+                        onChange={handleChange}
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-700 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                      >
+                        <option value="">Select your budget</option>
+                        <option value="Below ₹25,000">Below ₹25,000</option>
+                        <option value="₹25,000 – ₹50,000">₹25,000 – ₹50,000</option>
+                        <option value="₹50,000 – ₹1,00,000">₹50,000 – ₹1,00,000</option>
+                        <option value="₹1,00,000 – ₹5,00,000">₹1,00,000 – ₹5,00,000</option>
+                        <option value="Above ₹5,00,000">Above ₹5,00,000</option>
+                        <option value="Not decided yet">Not decided yet</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-sm font-bold text-slate-700">
+                        Tell Us About Your Project *
+                      </label>
+
+                      <textarea
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        rows={5}
+                        required
+                        placeholder="Describe your project, goals, requirements, and expectations..."
+                        className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="group flex w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-7 py-5 text-base font-bold text-white shadow-xl shadow-blue-600/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700"
+                    >
+                      Submit Your Enquiry
+                      <Send
+                        size={19}
+                        className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                      />
+                    </button>
+
+                    <p className="text-center text-xs leading-6 text-slate-400">
+                      By submitting this form, you agree to be contacted
+                      regarding your enquiry.
+                    </p>
+
+                  </form>
+                )}
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* BOTTOM CTA */}
+      <section className="px-6 pb-24 lg:px-8">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 px-7 py-16 text-center text-white sm:px-12 lg:py-20">
+
+          <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full border border-white/10" />
+          <div className="absolute -bottom-36 -right-16 h-96 w-96 rounded-full border border-white/10" />
+
+          <div className="relative z-10 mx-auto max-w-3xl">
+
+            <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
+              <Globe2 size={28} />
+            </div>
+
+            <h2 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              Have a Vision?
+              <span className="mt-2 block text-blue-100">
+                Let's Make It Real.
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-blue-50">
+              Great digital experiences begin with a conversation.
+              Let's create something meaningful together.
+            </p>
+
+            <Link
+              href="/services"
+              className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-white px-8 py-4 font-bold text-blue-700 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-blue-50"
+            >
+              Explore Our Services
+              <ArrowUpRight
+                size={20}
+                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+            </Link>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+  );
+}

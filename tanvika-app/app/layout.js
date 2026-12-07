@@ -1,7 +1,8 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import "./global.css";
-import { Poppins, Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,13 +24,6 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-poppins",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
   display: "swap",
 });
 // ==========================================
@@ -72,6 +66,7 @@ const services = [
 const navigation = [
   { title: "Home", href: "/" },
   { title: "About", href: "/about" },
+  {title: "Work/Case Studies", href: "/work" },
   { title: "Portfolio", href: "/portfolio" },
   { title: "Industries", href: "/industries" },
   { title: "Contact", href: "/contact" },
@@ -97,23 +92,25 @@ function BrandLogo({ dark = false }) {
       aria-label="Tanvika Software Home"
       className="group relative inline-flex shrink-0 items-center gap-1.5"
     >
-      <span
-        className={`text-[27px] font-black tracking-[-1.5px] transition-colors duration-300 group-hover:text-blue-500 ${
-          dark ? "text-white" : "text-[#0b1c35]"
-        }`}
-      >
-        Tanvika
-      </span>
-
-      <span
-        className={`text-[27px] font-medium tracking-[-1.5px] transition-colors duration-300 group-hover:text-blue-500 ${
-          dark ? "text-slate-400" : "text-slate-500"
-        }`}
-      >
-        Software
-      </span>
-
-      <span className="absolute -bottom-1 left-0 h-[3px] w-0 rounded-full bg-gradient-to-r from-blue-600 to-cyan-400 transition-all duration-500 group-hover:w-full" />
+      {dark ? (
+        <>
+          <span className="text-[27px] font-black tracking-[-1.5px] text-white transition-colors duration-300 group-hover:text-blue-500">
+            Tanvika
+          </span>
+          <span className="text-[27px] font-medium tracking-[-1.5px] text-slate-400 transition-colors duration-300 group-hover:text-blue-500">
+            Software
+          </span>
+          <span className="absolute -bottom-1 left-0 h-[3px] w-0 rounded-full bg-gradient-to-r from-blue-600 to-cyan-400 transition-all duration-500 group-hover:w-full" />
+        </>
+      ) : (
+        <Image
+          src="/images/Tanvika-logo.png"
+          alt=""
+          width={200}
+          height={100}
+          className="h-auto w-[115px] object-contain sm:w-[150px]"
+        />
+      )}
     </Link>
   );
 }
@@ -339,7 +336,7 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#081629] text-white">
+    <footer className="dark-dynamic relative overflow-hidden bg-[#081629] text-white">
 
       {/* FOOTER BACKGROUND */}
 
@@ -556,7 +553,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${poppins.variable} ${inter.variable} min-h-screen bg-white font-[family-name:var(--font-inter)] antialiased selection:bg-blue-100 selection:text-blue-900`}
+        className={`${poppins.variable} min-h-screen bg-[#f8faff] font-[family-name:var(--font-poppins)] antialiased selection:bg-blue-100 selection:text-blue-900`}
       >
         <Header />
 
