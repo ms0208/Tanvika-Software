@@ -156,11 +156,11 @@ function ServicesDropdown() {
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-bold text-slate-800 transition-colors group-hover/item:text-blue-600">
+                  <span className="block text-xs font-bold text-slate-800 transition-colors group-hover/item:text-blue-600">
                     {service.title}
                   </span>
 
-                  <span className="mt-1 block text-[11px] leading-5 text-slate-500">
+                  <span className="mt-1 block text-[10px] leading-4 text-slate-500">
                     {service.description}
                   </span>
                 </span>
@@ -177,7 +177,7 @@ function ServicesDropdown() {
         <div className="mt-2 border-t border-slate-100 px-3 pt-3">
           <Link
             href="/services"
-            className="flex items-center justify-between py-2 text-sm font-bold text-blue-600 hover:text-cyan-600"
+            className="flex items-center justify-between py-2 text-[13px] font-bold text-blue-600 hover:text-cyan-600"
           >
             Explore All Services
             <ArrowRight size={17} />
@@ -287,7 +287,7 @@ function Header() {
                       <Link
                         key={service.href}
                         href={service.href}
-                        className="flex items-center gap-3 rounded-lg px-3 py-3 text-[13px] font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-blue-600"
+                        className="flex items-center gap-3 rounded-lg px-3 py-3 text-xs font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-blue-600"
                       >
                         <Icon size={18} className="shrink-0 text-blue-600" />
                         {service.title}
@@ -297,7 +297,7 @@ function Header() {
 
                   <Link
                     href="/services"
-                    className="flex items-center gap-2 px-3 py-3 text-sm font-bold text-blue-600"
+                    className="flex items-center gap-2 px-3 py-3 text-[13px] font-bold text-blue-600"
                   >
                     All Services
                     <ArrowUpRight size={16} />
