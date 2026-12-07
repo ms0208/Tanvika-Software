@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -24,7 +25,6 @@ import {
   Cloud,
   Mail,
   ChevronRight,
-  BriefcaseBusiness,
   Layers3,
   GitBranch,
   Activity,
@@ -109,30 +109,6 @@ const leaders = [
       "Certified AWS Solutions Architect & CKA. Architect of zero-downtime multi-region Kubernetes clusters with automated canary rollbacks.",
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuBbF5bnRQS8-z0E91Gw-A3tigHYW-bcMqnPe-YEu-YNIrTY2SVSMeMLJPc2G7H6ZZVeds5sVaMSgQEwlJO4SXAVHEA1EDLMK_AmDXa1JeBakJaPZ-zXhBsTCuVTJDYNJTcxa3773D_okJPRWQSc00qejVOsYeRnUXCl_NOalQBXPYXde4EhdG9_Or_bC9Hdwwa6ZtUM-9C6x-ZWI981x51dKAJSLvxVOOg2MdNL_fXl",
-  },
-];
-
-const roles = [
-  {
-    title: "Staff Distributed Systems Engineer",
-    location: "San Francisco or Remote",
-    description:
-      "Deep experience in distributed KV stores, Raft consensus, Go microservices, and multi-region network failover.",
-    salary: "$210k – $260k • Equity",
-  },
-  {
-    title: "Principal AI Infrastructure Engineer",
-    location: "Hyderabad, HITEC City",
-    description:
-      "Architecting production RAG architectures, tensor caching, model fine-tuning with vLLM, and enterprise guardrail pipelines.",
-    salary: "Competitive INR • ESOPs",
-  },
-  {
-    title: "Lead Frontend Architect (Next.js 15)",
-    location: "Hybrid / Remote",
-    description:
-      "Expert in React Server Components, high-concurrency state synchronization, web workers, and zero-layout-shift UI components.",
-    salary: "$175k – $215k • Equity",
   },
 ];
 
@@ -761,87 +737,30 @@ export default function AboutPage() {
       </section>
 
       {/* =====================================================
-          SECTION 5 — OPEN ENGINEERING POSITIONS
+          SECTION 5 — CAREERS
       ===================================================== */}
 
       <section className="bg-[#eff4ff] py-20 sm:py-24 lg:py-28">
 
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
 
-          <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-
+          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-blue-100 bg-white p-7 shadow-sm sm:p-10 lg:flex-row lg:items-center">
             <div>
-
-              <SectionLabel>Careers & Open Roles</SectionLabel>
-
-              <SectionTitle>
-                Open Engineering Positions
-              </SectionTitle>
-
+              <SectionLabel>Careers</SectionLabel>
+              <SectionTitle>No current vacancies</SectionTitle>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+                We do not have any open positions listed right now. Visit our
+                Careers page to explore the teams and check for future openings.
+              </p>
             </div>
 
-            <p className="max-w-lg text-base leading-7 text-slate-600">
-              We hire thoughtful, experienced engineers who love deep
-              technical work and craft. Autonomous squads, candid
-              collaboration, and no bureaucratic red tape.
-            </p>
-
-          </div>
-
-          <div className="space-y-4">
-
-            {roles.map((role, index) => (
-              <div
-                key={role.title}
-                className="group flex flex-col justify-between gap-5 rounded-xl border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_15px_35px_-15px_rgba(37,99,235,0.2)] md:flex-row md:items-center md:p-7"
-              >
-
-                <div className="min-w-0 flex-1">
-
-                  <div className="mb-3 flex flex-wrap items-center gap-3">
-
-                    <span className="text-lg font-bold text-[#0b1c30] sm:text-xl">
-                      {role.title}
-                    </span>
-
-                    <span className="rounded-full border border-blue-100 bg-[#eff5ff] px-3 py-1 font-mono text-xs font-medium text-blue-700">
-                      {role.location}
-                    </span>
-
-                  </div>
-
-                  <p className="max-w-3xl text-xs leading-7 text-slate-600 sm:text-base">
-                    {role.description}
-                  </p>
-
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-blue-50 pt-4 md:border-0 md:pt-0">
-
-                  <span className="whitespace-nowrap font-mono text-xs font-medium text-slate-500">
-                    {role.salary}
-                  </span>
-
-                  <a
-                    href={`mailto:careers@tanvikasoftware.com?subject=${encodeURIComponent(
-                      `Application - ${role.title}`
-                    )}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#eff4ff] px-5 py-2.5 text-xs font-semibold text-blue-700 transition-all hover:bg-blue-600 hover:text-white"
-                  >
-                    Apply
-
-                    <ArrowRight
-                      size={14}
-                      className="transition-transform group-hover:translate-x-1"
-                    />
-
-                  </a>
-
-                </div>
-
-              </div>
-            ))}
-
+            <Link
+              href="/careers"
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
+            >
+              Explore Careers
+              <ArrowRight size={16} />
+            </Link>
           </div>
 
         </div>

@@ -66,6 +66,7 @@ const services = [
 const navigation = [
   { title: "Home", href: "/" },
   { title: "About", href: "/about" },
+  { title: "Careers", href: "/careers" },
   {title: "Work/Case Studies", href: "/work" },
   { title: "Portfolio", href: "/portfolio" },
   { title: "Industries", href: "/industries" },
@@ -75,6 +76,7 @@ const navigation = [
 const footerLinks = [
   { title: "Home", href: "/" },
   { title: "About Us", href: "/about" },
+  { title: "Careers", href: "/careers" },
   { title: "Our Services", href: "/services" },
   { title: "Portfolio", href: "/portfolio" },
   { title: "Industries", href: "/industries" },

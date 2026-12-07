@@ -1,0 +1,151 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Mail } from "lucide-react";
+
+export const metadata = {
+  title: "Careers | Tanvika Software",
+  description:
+    "Explore career areas at Tanvika Software and see current vacancies by service team.",
+};
+
+const careerTeams = [
+  {
+    title: "Web Development",
+    description:
+      "Web applications, cloud infrastructure, and scalable digital platforms.",
+    href: "/services/web-development",
+  },
+  {
+    title: "Digital Marketing & SEO",
+    description:
+      "Search strategy, digital campaigns, and performance-driven growth.",
+    href: "/services/digital-marketing",
+  },
+  {
+    title: "Graphic Design & UI Systems",
+    description:
+      "Brand identity, visual design, and user-centered digital experiences.",
+    href: "/services/graphic-design",
+  },
+  {
+    title: "AI Agents & Chatbots",
+    description:
+      "Intelligent automation, AI agents, and conversational systems.",
+    href: "/services/ai-agents",
+  },
+  {
+    title: "WordPress & WooCommerce",
+    description:
+      "Custom WordPress websites and e-commerce solutions.",
+    href: "/services/wordpress",
+  },
+];
+
+export default function CareersPage() {
+  return (
+    <main className="careers-page min-h-screen text-[#0b1c30]">
+      <section className="careers-dynamic relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+        <div
+          aria-hidden="true"
+          className="careers-orb pointer-events-none absolute -left-48 top-10 h-[500px] w-[500px] rounded-full bg-blue-200/40 blur-[120px]"
+        />
+        <div
+          aria-hidden="true"
+          className="careers-orb careers-orb-right pointer-events-none absolute -right-48 top-0 h-[450px] w-[450px] rounded-full bg-cyan-100/60 blur-[120px]"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            Careers at Tanvika
+          </p>
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            Do meaningful work with a team that builds for what&apos;s next.
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+            Explore the service teams you could grow with. We do not have
+            current vacancies listed; this page will show openings here when
+            they become available.
+          </p>
+          <a
+            href="#service-teams"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-900/10 transition hover:-translate-y-0.5 hover:bg-blue-700"
+          >
+            Explore service teams
+            <ArrowRight size={17} />
+          </a>
+        </div>
+      </section>
+
+      <section
+        id="service-teams"
+        className="bg-white"
+      >
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
+              Vacancies by service
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Find your area
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+              There are no current vacancies across these teams. Check back for
+              future roles or contact us with a general career enquiry.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {careerTeams.map((team, index) => (
+              <article
+                key={team.href}
+                style={{ animationDelay: `${index * 90}ms` }}
+                className="careers-team-card flex h-full flex-col rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <BriefcaseBusiness size={20} />
+                  </span>
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-500">
+                    No current vacancies
+                  </span>
+                </div>
+                <h3 className="mt-5 text-lg font-bold">{team.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                  {team.description}
+                </p>
+                <Link
+                  href={team.href}
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition hover:text-cyan-700"
+                >
+                  Explore this service
+                  <ArrowUpRight size={16} />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-blue-100 bg-gradient-to-b from-white to-[#edf4ff] px-5 py-14 sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
+              Stay in touch
+            </p>
+            <h2 className="mt-2 text-2xl font-bold">
+              Interested in working with us?
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Send a general enquiry to our careers team.
+            </p>
+          </div>
+          <a
+            href="mailto:careers@tanvikasoftware.com?subject=Career%20enquiry"
+            className="inline-flex items-center gap-2 rounded-lg border border-blue-200 px-5 py-3 text-sm font-bold text-blue-700 transition hover:border-blue-600 hover:bg-blue-50"
+          >
+            <Mail size={17} />
+            Email Careers
+          </a>
+        </div>
+      </section>
+    </main>
+  );
+}
