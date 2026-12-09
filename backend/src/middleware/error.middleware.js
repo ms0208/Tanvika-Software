@@ -7,6 +7,8 @@ export function errorHandler(error, _request, response, _next) {
 
   if (error.code === 11000) {
     status = 409;
+  } else if (error.name === "MulterError") {
+    status = error.code === "LIMIT_FILE_SIZE" ? 413 : 400;
   } else if (error.name === "ValidationError" || error.name === "CastError") {
     status = 400;
   }
@@ -21,6 +23,8 @@ export function errorHandler(error, _request, response, _next) {
         ? "Internal server error"
         : status === 409
           ? "A record with that value already exists."
-          : error.message,
+          : error.name === "MulterError" && status === 413
+            ? "Image files must be 5 MB or smaller."
+            : error.message,
   });
 }

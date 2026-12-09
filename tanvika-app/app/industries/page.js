@@ -1254,13 +1254,13 @@ export default function IndustriesPage() {
 
                 <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
                     <SectionLabel dark>
-                        LET'S ENGINEER YOUR NEXT BIG IDEA
+                        LET&apos;S ENGINEER YOUR NEXT BIG IDEA
                     </SectionLabel>
 
                     <h2 className="mx-auto max-w-4xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-6xl">
                         Have an Industry Challenge?{" "}
                         <span className="bg-gradient-to-r from-blue-300 via-indigo-300 to-cyan-300 bg-clip-text text-transparent">
-                            Let's Build the Solution.
+                            Let&apos;s Build the Solution.
                         </span>
                     </h2>
 

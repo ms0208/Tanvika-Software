@@ -19,7 +19,11 @@ export async function apiRequest<T = unknown>(
   }
 
   const headers = new Headers(options.headers);
-  if (options.body && !headers.has("Content-Type")) {
+  if (
+    options.body &&
+    !(typeof FormData !== "undefined" && options.body instanceof FormData) &&
+    !headers.has("Content-Type")
+  ) {
     headers.set("Content-Type", "application/json");
   }
 
@@ -54,4 +58,9 @@ export async function apiRequest<T = unknown>(
   }
 
   return data as T;
+}
+
+export function apiAssetUrl(path: string) {
+  if (!path.startsWith("/uploads/") || !API_URL) return path;
+  return new URL(path, API_URL).href;
 }

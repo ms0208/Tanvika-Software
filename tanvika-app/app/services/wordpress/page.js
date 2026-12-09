@@ -8,9 +8,7 @@ import { useServiceContent } from "../../../lib/use-service-content";
 import {
   ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp,
   Code2, Database, Gauge, Layers3, Zap, ShieldCheck, Globe2,
-  ShoppingCart, FileText, Blocks, Workflow, LockKeyhole, Activity,
-  Server, Search, Terminal, Cpu, ChartNoAxesCombined, RefreshCw,
-  CircleCheck, Menu, Monitor, Settings2, Sparkles
+  ShoppingCart, Blocks, LockKeyhole, Activity, CircleCheck, Server
 } from "lucide-react";
 
 const schemaFeatures = [
@@ -270,7 +268,7 @@ export default function HeadlessWordPressPage() {
                 <div className="flex items-center justify-between"><p className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">Live commerce telemetry</p><span className="text-xs text-emerald-300">● HEALTHY</span></div>
                 <div className="mt-4 rounded-lg bg-[#0B1424] p-4"><div className="flex justify-between text-xs text-slate-400"><span>Origin response vs edge cache</span><span>ms</span></div><div className="mt-4 space-y-3">{[["Origin response",82,"bg-rose-400"],["Edge cache response",24,"bg-cyan-300"],["API processing",38,"bg-blue-500"]].map(([l,v,c])=><div key={l}><div className="mb-1 flex justify-between text-xs"><span className="text-slate-300">{l}</span><span className="font-mono text-slate-400">{v}%</span></div><div className="h-2 overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${c}`} style={{width:`${v}%`}}/></div></div>)}</div></div>
                 <div className="mt-3 grid grid-cols-2 gap-2">{[["Cache hit ratio","94.6%"],["Checkout status","Protected"],["Image delivery","Optimized"],["Queue health","Normal"]].map(([l,v])=><div key={l} className="rounded-lg border border-white/10 bg-[#0B1424] p-3"><p className="text-xs text-slate-500">{l}</p><p className="mt-1 text-xs font-bold text-white">{v}</p></div>)}</div>
-                <div className="mt-3 rounded-lg bg-[#0B1424] p-3 font-mono text-xs leading-5 text-cyan-200"><p className="text-slate-500">// edge event stream</p><p>cache.revalidate(product_id) <span className="text-emerald-300">200 OK</span></p><p>checkout.session.validate() <span className="text-emerald-300">PASS</span></p><p>inventory.sync() <span className="text-emerald-300">QUEUED</span></p></div>
+                <div className="mt-3 rounded-lg bg-[#0B1424] p-3 font-mono text-xs leading-5 text-cyan-200"><p className="text-slate-500">{"// edge event stream"}</p><p>cache.revalidate(product_id) <span className="text-emerald-300">200 OK</span></p><p>checkout.session.validate() <span className="text-emerald-300">PASS</span></p><p>inventory.sync() <span className="text-emerald-300">QUEUED</span></p></div>
               </div>
             </div>
           </div>

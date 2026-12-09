@@ -6,6 +6,7 @@ import { env } from "./config/env.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 import { notFoundHandler } from "./middleware/not-found.middleware.js";
 import apiRouter from "./routes/index.js";
+import { uploadDirectory } from "./utils/upload-storage.js";
 
 const app = express();
 
@@ -24,6 +25,19 @@ app.use(
 );
 app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
+app.use(
+  "/uploads",
+  (_request, response, next) => {
+    response.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+    next();
+  },
+  express.static(uploadDirectory, {
+    dotfiles: "deny",
+    index: false,
+    immutable: true,
+    maxAge: "1d",
+  }),
+);
 app.use("/api", apiRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);

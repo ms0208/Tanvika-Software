@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
 import "./global.css";
-import { Poppins } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import {
   DesktopNavLink,
   MobileNavLink,
@@ -28,10 +28,17 @@ import {
   Layers3,
 } from "lucide-react";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-poppins",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
 });
 // ==========================================
@@ -324,11 +331,11 @@ function Footer() {
         <div className="grid gap-7 rounded-2xl border border-white/10 bg-white/[0.045] p-7 backdrop-blur-xl md:grid-cols-[1.2fr_0.8fr] md:items-center md:p-10">
           <div>
             <span className="text-[10px] font-bold tracking-[2px] text-cyan-400">
-              LET'S BUILD SOMETHING GREAT
+              LET&apos;S BUILD SOMETHING GREAT
             </span>
 
             <h2 className="mt-3 max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-white md:text-3xl">
-              Have an idea? Let's turn it into a powerful digital product.
+              Have an idea? Let&apos;s turn it into a powerful digital product.
             </h2>
 
             <p className="mt-3 max-w-lg text-sm leading-7 text-slate-400">
@@ -523,15 +530,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${poppins.variable} min-h-screen bg-[#f8faff] font-[family-name:var(--font-poppins)] antialiased selection:bg-blue-100 selection:text-blue-900`}
+        className={`${inter.variable} ${plusJakartaSans.variable} min-h-screen bg-[#f8faff] font-sans antialiased selection:bg-blue-100 selection:text-blue-900`}
       >
         <Suspense fallback={null}>
           <Header />
         </Suspense>
 
-        <main className="min-h-[60vh]">
+        <div className="min-h-[60vh]">
           {children}
-        </main>
+        </div>
 
         <Suspense fallback={null}>
           <Footer />

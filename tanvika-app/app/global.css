@@ -1,11 +1,18 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-poppins);
-  --font-mono: var(--font-poppins);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-inter);
+  --font-heading: var(--font-plus-jakarta-sans);
   --font-weight-bold: 600;
   --font-weight-extrabold: 700;
   --font-weight-black: 700;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-plus-jakarta-sans);
 }
 
 .dark-dynamic {

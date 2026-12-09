@@ -2,34 +2,23 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import HeroImage from "../components/hero-image";
-import { apiRequest, submitContactEnquiry } from "../../lib/api";
+import { apiAssetUrl, apiRequest, submitContactEnquiry } from "../../lib/api";
 import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Code2,
   ShieldCheck,
-  Users,
   Rocket,
   MessageSquare,
   Award,
   Terminal,
   Globe2,
-  MapPin,
-  Clock3,
   Send,
-  Cpu,
   Workflow,
-  Zap,
-  Database,
-  Cloud,
-  Mail,
-  ChevronRight,
-  Layers3,
-  GitBranch,
-  Activity,
 } from "lucide-react";
 
 const principles = [
@@ -68,49 +57,6 @@ const principles = [
       "100% test coverage benchmarks on core business logic, strict PR reviews, and automated security scans before anything merges into the main branch.",
     footer: "SAST & Zero CVE Mandate",
     number: "04",
-  },
-];
-
-const leaders = [
-  {
-    name: "Rajeshwar V.",
-    role: "Principal Systems Architect",
-    badge: "14+ yrs exp",
-    skills: "Go • Rust • Edge",
-    description:
-      "Ex-Cloudflare distributed systems engineer. Specializes in edge compute pipelines, zero-trust topologies, and low-latency financial settlement engines.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBCArBMLte84Eyv-kAAPhLj-Xa9zQfWwbuex38VkIwYEMrUL7cMKry105vke_pv-6EeQMOtQ7NQRC7dZKkRJujVz1daBE5Dm9eWk66rXWXOCEEBVpQ5koDzVEeNpquHMfomGNHFCJMuhhBBPFsN7sDdqaNqpR7vPUENjaGCCXodSS6P7sUAVGEjaMTD63G028ywJ7_XM_ObOrz2Fecjm489lIl7IDiezqHMGAnyv1tJ",
-  },
-  {
-    name: "Priya Sharma",
-    role: "VP of Engineering & AI Practice",
-    badge: "AI Practice Lead",
-    skills: "Python • PyTorch • Ray",
-    description:
-      "Active LangChain and vector database core contributor. Leads enterprise retrieval-augmented generation (RAG) deployments and agentic orchestration.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuA1ak_Dgq0K8zOyrws7nadc_43O2NHGzt6l1lXWNfSRc4kg8TGxnxmrCbOEDmP3VLUFuv3Ghg67lHWQ3gZew8dgVFf7aRDjOSyMUCQZLlQ3Kr8ARXLsn3xQ2q4AFs_I1HqA4m5ROMqbXrEZt_AzchmDEWlYEuK38QFjgeXolU1qJieybJ1aaESexpeMlRRzb6a1EPFNwCBUSU2oFmqkybob6O0nh8FPZ5Fnw85_vmUc",
-  },
-  {
-    name: "David Chen",
-    role: "Head of Design Systems & UX",
-    badge: "UX Architect",
-    skills: "Figma • React • Micro-UI",
-    description:
-      "Ex-Figma community contributor and design technologist. Bridges the boundary between high-fidelity component libraries and production React tokens.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAEyLWZtCR1gBQJ9FaDysC_sHuZnV-LfuUHRj5ExkyB3BJYFr_ix15E3hXODCSxCoYEZd7GnafoOuGhdymbLqhplIQ7o7JGBV9EZJreE_xWSQkA6Q_CG6NXMrRMcRW5r6Pb9cmahkM1DEbRq7kpK0whpZTp9Ydsql-urJgH8_NcHei_HIAoVf4IxApwIXaFofqjmvsWkwOSxc1-zubk9zaPUAK08oyLbswxD97VwaUU",
-  },
-  {
-    name: "Michael Santos",
-    role: "Lead DevOps & Cloud Infra",
-    badge: "Infra SRE",
-    skills: "Terraform • K8s • AWS",
-    description:
-      "Certified AWS Solutions Architect & CKA. Architect of zero-downtime multi-region Kubernetes clusters with automated canary rollbacks.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBbF5bnRQS8-z0E91Gw-A3tigHYW-bcMqnPe-YEu-YNIrTY2SVSMeMLJPc2G7H6ZZVeds5sVaMSgQEwlJO4SXAVHEA1EDLMK_AmDXa1JeBakJaPZ-zXhBsTCuVTJDYNJTcxa3773D_okJPRWQSc00qejVOsYeRnUXCl_NOalQBXPYXde4EhdG9_Or_bC9Hdwwa6ZtUM-9C6x-ZWI981x51dKAJSLvxVOOg2MdNL_fXl",
   },
 ];
 
@@ -226,6 +172,7 @@ export default function AboutPage() {
     typeof pageContent?.heroDescription === "string" && pageContent.heroDescription.trim()
       ? pageContent.heroDescription
       : "Founded by senior systems architects who were tired of bloated agency layers, opaque account managers, and junior developers learning on client budgets. At Tanvika, you collaborate directly with practitioners who write code, architect distributed infrastructure, and take end-to-end responsibility.";
+  const leadership = Array.isArray(pageContent?.leadership) ? pageContent.leadership : [];
 
   return (
     <main className="overflow-hidden bg-[#f8faff] text-[#0b1c30]">
@@ -507,20 +454,30 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
-            {leaders.map((person) => (
+            {leadership.map((person, index) => {
+              const teamImage = typeof person.imageUrl === "string" ? apiAssetUrl(person.imageUrl) : "";
+              return (
               <article
-                key={person.name}
+                key={person.id || person.name || index}
                 className="group overflow-hidden rounded-xl border border-blue-100 bg-white shadow-[0_10px_35px_-22px_rgba(15,23,42,0.3)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_55px_-22px_rgba(37,99,235,0.24)]"
               >
 
                 <div className="relative h-[280px] overflow-hidden bg-[#e5eeff]">
 
-                  <img
-                    src={person.image}
-                    alt={person.name}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                  />
+                  {teamImage ? (
+                    <Image
+                      src={teamImage}
+                      alt={person.name}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                  ) : (
+                      <div className="flex h-full items-center justify-center text-center text-sm font-medium text-slate-500">
+                        Add a profile image in Admin site settings.
+                    </div>
+                  )}
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/30 to-transparent opacity-60" />
 
@@ -564,7 +521,8 @@ export default function AboutPage() {
                 </div>
 
               </article>
-            ))}
+              );
+            })}
 
           </div>
 
@@ -605,7 +563,7 @@ export default function AboutPage() {
               </h2>
 
               <p className="mt-6 max-w-xl text-base leading-8 text-slate-400 sm:text-base">
-                We maintain physical engineering squads in the world's two
+                We maintain physical engineering squads in the world&apos;s two
                 most critical tech epicenters. San Francisco handles
                 architectural strategy and advisory; Hyderabad drives rigorous
                 24/7 core systems execution.
@@ -677,10 +635,13 @@ export default function AboutPage() {
 
             <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl lg:col-span-7">
 
-              <img
+              <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuKIBXajUgRJkFKECRGHAr6vGCszxW61Kwhhg1NimhnJJatEEm2owawBXrRncJfOHbBMeZwXUX6KVZMjOKhiTjlWHT8QEPz-i5FKkUoqErxxxqkAruHnY4HKT99ORUBoLEa-0e_Ma7Z3QD5GW52RtP1BJjEHA3m7WuxDGMNaAvLFdP0_-fGVcrkgwZDv7y1aF27GGXSHkuDURYutdWg6wq0RcFG_uicGvYFm5lNQRw"
                 alt="Senior engineers reviewing architecture together"
+                width={1200}
+                height={800}
                 loading="lazy"
+                unoptimized
                 className="h-[340px] w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-[430px]"
               />
 
@@ -783,274 +744,6 @@ export default function AboutPage() {
       </section>
 
       {/* =====================================================
-          SECTION 6 — START A PROJECT / CONSULTATION FORM
-      ===================================================== */}
-
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#f8faff] to-[#edf4ff] py-20 sm:py-24 lg:py-28">
-
-        <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-blue-300/20 blur-[100px]" />
-
-        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-
-          <div className="grid grid-cols-1 items-center gap-10 rounded-2xl border border-blue-100 bg-white p-6 shadow-[0_25px_80px_-35px_rgba(15,23,42,0.25)] sm:p-9 lg:grid-cols-12 lg:gap-12 lg:p-12">
-
-            {/* Left content */}
-
-            <div className="lg:col-span-5">
-
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-[#eff5ff] px-4 py-2">
-
-                <span className="h-2 w-2 rounded-full bg-blue-600" />
-
-                <span className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700">
-                  Direct Architectural Engagement
-                </span>
-
-              </div>
-
-              <h2 className="text-3xl font-extrabold leading-tight tracking-[-0.04em] text-[#0b1c30] sm:text-4xl lg:text-[46px]">
-
-                Start a Project with Our Senior Engineering Studio
-
-              </h2>
-
-              <p className="mt-6 text-base leading-8 text-slate-600">
-                Schedule an architectural scoping consultation. You will speak
-                with a principal engineer within 24 hours, not a business
-                development executive.
-              </p>
-
-              <div className="mt-8 space-y-5">
-
-                {[
-                  "Mutual NDA signed before detailed architecture review",
-                  "Written technical discovery scope within 48 hours",
-                  "Fixed-capacity sprint teams or dedicated retained pods",
-                ].map((item) => (
-                  <div key={item} className="flex items-start gap-3">
-
-                    <CheckCircle2
-                      size={19}
-                      className="mt-0.5 shrink-0 text-blue-600"
-                    />
-
-                    <span className="text-xs leading-6 text-slate-700">
-                      {item}
-                    </span>
-
-                  </div>
-                ))}
-
-              </div>
-
-            </div>
-
-            {/* Right form */}
-
-            <div className="rounded-xl border border-blue-100 bg-[#eff4ff] p-5 sm:p-7 lg:col-span-7 lg:p-8">
-
-              <div className="mb-7 flex items-center justify-between gap-3">
-
-                <div>
-
-                  <div className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
-                    Project Intake
-                  </div>
-
-                  <h3 className="mt-2 text-xl font-bold text-[#0b1c30]">
-                    Tell us about your project
-                  </h3>
-
-                </div>
-
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">
-                  <Code2 size={22} />
-                </div>
-
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-5">
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
-                  <div>
-
-                    <label className="mb-2 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
-                      Your Name
-                    </label>
-
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      placeholder="e.g. Alex Morgan"
-                      className={inputClass}
-                    />
-
-                  </div>
-
-                  <div>
-
-                    <label className="mb-2 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
-                      Work Email
-                    </label>
-
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      placeholder="alex@enterprise.com"
-                      className={inputClass}
-                    />
-
-                  </div>
-
-                </div>
-
-                <div>
-                  <label className="mb-2 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
-                    Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                    placeholder="+91 XXXXX XXXXX"
-                    className={inputClass}
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
-                  <div>
-
-                    <label className="mb-2 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
-                      Primary Discipline
-                    </label>
-
-                    <select
-                      name="discipline"
-                      value={formData.discipline}
-                      onChange={handleChange}
-                      className={inputClass}
-                    >
-
-                      <option value="cloud">
-                        Full-Stack Cloud & Web Platform
-                      </option>
-
-                      <option value="ai">
-                        AI Agent Orchestration & RAG
-                      </option>
-
-                      <option value="infra">
-                        Distributed Systems & Kubernetes SRE
-                      </option>
-
-                      <option value="ui">
-                        Design Systems & Product Redesign
-                      </option>
-
-                    </select>
-
-                  </div>
-
-                  <div>
-
-                    <label className="mb-2 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
-                      Target Timeline
-                    </label>
-
-                    <select
-                      name="timeline"
-                      value={formData.timeline}
-                      onChange={handleChange}
-                      className={inputClass}
-                    >
-
-                      <option value="immediate">
-                        Immediate (Next 14 Days)
-                      </option>
-
-                      <option value="quarter">
-                        Q3/Q4 Strategic Sprint
-                      </option>
-
-                      <option value="discovery">
-                        Exploratory Architecture Review
-                      </option>
-
-                    </select>
-
-                  </div>
-
-                </div>
-
-                <div>
-
-                  <label className="mb-2 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
-                    Brief Technical Objective
-                  </label>
-
-                  <textarea
-                    name="objective"
-                    value={formData.objective}
-                    onChange={handleChange}
-                    rows={4}
-                    placeholder="Describe your current tech stack, scale constraints, or architecture milestone..."
-                    className={`${inputClass} resize-none`}
-                  />
-
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="group flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-sm font-bold text-white shadow-[0_8px_25px_-8px_rgba(37,99,235,0.6)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_-8px_rgba(37,99,235,0.65)] disabled:opacity-60"
-                >
-
-                  {submitting ? "Sending..." : "Request Senior Architecture Review"}
-
-                  <ArrowRight
-                    size={17}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
-
-                </button>
-
-                {submitError && (
-                  <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700">
-                    {submitError}
-                  </p>
-                )}
-
-                {submitted && (
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-center text-sm font-semibold text-emerald-700">
-                    ✓ Your form has been submitted successfully.
-                  </div>
-                )}
-
-                <p className="text-center font-mono text-xs text-slate-400">
-                  YOUR INFORMATION IS HANDLED WITH CONFIDENTIALITY.
-                </p>
-
-              </form>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* =====================================================
           SECTION 7 — FOOTER / NEWSLETTER
       ===================================================== */}
 
@@ -1142,12 +835,12 @@ export default function AboutPage() {
                   "WordPress & Headless CMS",
                 ].map((item) => (
                   <li key={item}>
-                    <a
+                    <Link
                       href="/services"
                       className="transition-colors hover:text-cyan-300"
                     >
                       {item}
-                    </a>
+                    </Link>
                   </li>
                 ))}
 
@@ -1278,7 +971,7 @@ export default function AboutPage() {
           <div className="flex flex-col justify-between gap-5 pt-8 text-center sm:flex-row sm:items-center sm:text-left">
 
             <p className="text-xs text-slate-500">
-              © 2025 Tanvika Software Inc. All architectural rights reserved.
+              © 2026 Tanvika Software Inc. All architectural rights reserved.
             </p>
 
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-slate-500 sm:justify-end">

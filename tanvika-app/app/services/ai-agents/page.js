@@ -8,9 +8,8 @@ import { useServiceContent } from "../../../lib/use-service-content";
 import {
     ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp,
     Bot, Workflow, Network, ShieldCheck, Database, BrainCircuit,
-    Zap, Search, FileText, Headphones, ClipboardCheck, LockKeyhole,
-    Gauge, Activity, Cpu, Code2, Send, CircleCheck, Sparkles,
-    Layers, Terminal, Server, MessageSquare, GitBranch, Eye
+    Search, Headphones, ClipboardCheck, LockKeyhole, Gauge, Activity,
+    Code2, MessageSquare
 } from "lucide-react";
 
 const capabilities = [
@@ -134,36 +133,9 @@ function MetricCard({ item }) {
     );
 }
 
-function Field({ label, children }) {
-    return (
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-            {label}<span className="mt-2 block">{children}</span>
-        </label>
-    );
-}
-
-const inputClass = "w-full rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-sm font-normal normal-case tracking-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
-
 export default function AutonomousAIAgentsPage() {
     const { service: managedService, error: serviceError } = useServiceContent("ai-agents");
     const [openFaq, setOpenFaq] = useState(0);
-    const [form, setForm] = useState({
-        name: "",
-        email: "",
-        company: "",
-        deployment: "Private cloud / VPC",
-        useCase: "",
-    });
-    const [submitted, setSubmitted] = useState(false);
-
-    function updateForm(event) {
-        setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
-    }
-
-    function handleSubmit(event) {
-        event.preventDefault();
-        setSubmitted(true);
-    }
 
     return (
         <main className="w-full overflow-hidden bg-[#f8faff] font-sans text-[#0B1C30]">

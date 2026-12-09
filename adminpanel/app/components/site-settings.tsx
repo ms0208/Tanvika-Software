@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { apiRequest } from "../../lib/api";
+import LeadershipManager from "./leadership-manager";
 
 function PageContentEditor({ page }: { page: "home" | "about" }) {
   const [jsonText, setJsonText] = useState("{}");
@@ -218,6 +219,7 @@ export function SiteSettings() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-5 py-8">
       <ContactInformationEditor />
+      <LeadershipManager />
       <div className="grid gap-6 lg:grid-cols-2">
         <PageContentEditor page="home" />
         <PageContentEditor page="about" />

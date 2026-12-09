@@ -149,18 +149,18 @@ export default function ContactPage() {
 
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-5 py-2.5 text-sm font-semibold tracking-wide text-blue-200">
               <Sparkles size={16} />
-              LET'S BUILD SOMETHING GREAT
+              LET&apos;S BUILD SOMETHING GREAT
             </div>
 
             <h1 className="text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
-              Let's Start a
+              Let&apos;s Start a
               <span className="mt-2 block bg-gradient-to-r from-blue-400 via-cyan-300 to-white bg-clip-text text-transparent">
                 Conversation.
               </span>
             </h1>
 
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl lg:mx-0">
-              Have an idea, a challenge, or a project in mind? Let's connect
+              Have an idea, a challenge, or a project in mind? Let&apos;s connect
               and turn your vision into a powerful digital solution.
             </p>
 
@@ -376,7 +376,7 @@ export default function ContactPage() {
                   </h3>
 
                   <p className="mt-3 leading-7 text-slate-500">
-                    Fill out the form below and tell us what you're looking
+                    Fill out the form below and tell us what you&apos;re looking
                     to build.
                   </p>
                 </div>
@@ -592,13 +592,13 @@ export default function ContactPage() {
             <h2 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Have a Vision?
               <span className="mt-2 block text-blue-100">
-                Let's Make It Real.
+                Let&apos;s Make It Real.
               </span>
             </h2>
 
             <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-blue-50">
               Great digital experiences begin with a conversation.
-              Let's create something meaningful together.
+              Let&apos;s create something meaningful together.
             </p>
 
             <Link

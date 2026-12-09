@@ -39,7 +39,7 @@ The public website reads published content from these endpoints:
 - `GET /api/testimonials` and `GET /api/testimonials/:slug`
 - `GET /api/contact-info`
 
-Admins can create, edit, publish, and delete services, industries, portfolio items, and testimonials under `/api/admin/{services,industries,portfolio,testimonials}`. Page content is updated with `PUT /api/admin/content/:page` (`home` or `about`); company details use `PUT /api/admin/contact-info`. Image fields accept site-relative paths or HTTP(S) URLs. File uploads require a configured cloud storage provider and are not enabled in this deployment.
+Admins can create, edit, publish, and delete services, industries, portfolio items, and testimonials under `/api/admin/{services,industries,portfolio,testimonials}`. Page content is updated with `PUT /api/admin/content/:page` (`home` or `about`); company details use `PUT /api/admin/contact-info`. Founding Leadership profiles are managed in the admin panel's Site settings and saved in the About page content. Profile images can be uploaded before saving a profile using multipart form data with an `image` file field to `POST /api/admin/content/about/image`; the endpoint returns the image URL to include when the profile is saved. JPEG, PNG, and WebP files up to 5 MB are accepted, and uploads require an admin session. Uploaded files are served from `/uploads` and stored in `backend/uploads`, so deployments must provide persistent storage for that directory.
 
 ## Dashboard and enquiries
 

@@ -2,38 +2,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import HeroImage from "../components/hero-image";
 import { apiRequest, submitContactEnquiry } from "../../lib/api";
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  ChevronRight,
   Code2,
-  Database,
   Globe,
   Layers3,
   Lock,
-  Mail,
-  Menu,
-  Monitor,
   Network,
-  Palette,
   Search,
-  Send,
   ShieldCheck,
-  ShoppingCart,
-  Sparkles,
   Star,
-  TrendingUp,
   Workflow,
-  X,
-  Zap,
-  Bot,
-  Cpu,
-  Gauge,
-  Smartphone,
-  Cloud,
 } from "lucide-react";
 
 /* =========================================================
@@ -89,27 +72,6 @@ function SectionLabel({ children, light = false }) {
   );
 }
 
-function Metric({ value, label, dark = false }) {
-  return (
-    <div>
-      <div
-        className={`text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl ${
-          dark ? "text-white" : "text-blue-700"
-        }`}
-      >
-        {value}
-      </div>
-      <div
-        className={`mt-2 font-mono text-xs font-semibold tracking-[0.12em] sm:text-xs ${
-          dark ? "text-slate-400" : "text-slate-500"
-        }`}
-      >
-        {label}
-      </div>
-    </div>
-  );
-}
-
 /* =========================================================
    PROJECT IMAGE
 ========================================================= */
@@ -118,10 +80,12 @@ function ProjectImage({ project, className = "" }) {
   return (
     <div className={`group/image relative overflow-hidden bg-slate-200 ${className}`}>
       {project.image ? (
-        <img
+        <Image
           src={project.image}
           alt={project.imageAlt}
-          loading="lazy"
+          fill
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          unoptimized
           className="h-full w-full object-cover transition-transform duration-700 group-hover/image:scale-105"
         />
       ) : (
@@ -296,56 +260,6 @@ function FeaturedProject({ project }) {
 }
 
 /* =========================================================
-   FEATURED DARK PROJECT
-========================================================= */
-
-function DarkFeaturedProject({ project }) {
-  return (
-    <article className="group grid overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition-all duration-300 hover:shadow-xl lg:grid-cols-12">
-
-      <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7 lg:p-9">
-
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-slate-500">
-            {project.client}
-          </span>
-          <span className="rounded-full bg-blue-50 px-3 py-1.5 font-mono text-xs font-bold text-blue-700">
-            {project.label}
-          </span>
-        </div>
-
-        <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-[#0b1c30] sm:text-3xl">
-          {project.name}
-        </h3>
-
-        <p className="mt-4 text-xs leading-7 text-slate-600">
-          {project.description}
-        </p>
-
-        <ProjectTags tags={project.tags} />
-
-        <a
-          href={project.link}
-          className="group/link mt-6 inline-flex items-center gap-2 text-xs font-bold text-blue-700"
-        >
-          Explore Component Documentation
-          <ArrowRight
-            size={15}
-            className="transition-transform group-hover/link:translate-x-1"
-          />
-        </a>
-
-      </div>
-
-      <div className="relative min-h-[260px] lg:col-span-5 lg:min-h-[390px]">
-        <ProjectImage project={project} className="absolute inset-0" />
-      </div>
-
-    </article>
-  );
-}
-
-/* =========================================================
    TESTIMONIAL CARD
 ========================================================= */
 
@@ -359,7 +273,7 @@ function TestimonialCard({ item }) {
       </div>
 
       <p className="min-h-[135px] text-xs leading-7 text-slate-600">
-        "{item.quote}"
+        &quot;{item.quote}&quot;
       </p>
 
       <div className="mt-7 flex items-center gap-3 border-t border-blue-50 pt-5">
@@ -939,7 +853,7 @@ export default function PortfolioPage() {
                     <option value="15k-35k">$15k – $35k</option>
                     <option value="35k-75k">$35k – $75k</option>
                     <option value="75k-plus">$75k+</option>
-                    <option value="discuss">Let's Discuss</option>
+                    <option value="discuss">Let&apos;s Discuss</option>
                   </select>
                 </div>
 

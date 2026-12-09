@@ -9,35 +9,15 @@ import {
   Activity,
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
-  BarChart3,
-  CheckCircle2,
-  Clock3,
-  Cloud,
-  Code2,
-  Cpu,
-  Database,
-  Download,
   FileText,
   Gauge,
-  Globe,
-  Headphones,
   Layers3,
-  LockKeyhole,
   Mail,
   MessageSquare,
-  Monitor,
-  Network,
   RefreshCw,
   ShieldCheck,
-  ShoppingCart,
-  Smartphone,
-  Sparkles,
   TrendingUp,
   Workflow,
-  Zap,
-  Server,
-  CircleDot,
   Fingerprint,
 } from "lucide-react";
 
@@ -114,261 +94,6 @@ function Stat({ value, label, dark = false }) {
   );
 }
 
-function CaseButton({ children, href = "/contact" }) {
-  return (
-    <a
-      href={href}
-      className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-xs font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-1 hover:bg-blue-700"
-    >
-      {children}
-      <ArrowRight size={16} />
-    </a>
-  );
-}
-
-// FINTECH DASHBOARD VISUAL
-
-function FintechVisual() {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#07111f] p-3 shadow-2xl sm:p-4">
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-400">
-            <TrendingUp size={17} />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-white">APEX MARKETS</p>
-            <p className="text-xs text-slate-500">Institutional FX Terminal</p>
-          </div>
-        </div>
-        <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-xs font-bold text-emerald-400">
-          ● Live Market
-        </span>
-      </div>
-
-      <div className="mt-4 flex items-end justify-between">
-        <div>
-          <p className="text-xs text-slate-500">TOTAL TRADING VOLUME</p>
-          <p className="mt-1 text-xl font-extrabold text-white sm:text-2xl">
-            $12,845,900.50
-          </p>
-        </div>
-        <p className="text-xs font-bold text-emerald-400">+18.42%</p>
-      </div>
-
-      <div className="mt-5 rounded-xl bg-[#101e31] p-3">
-        <div className="mb-3 flex justify-between text-xs text-slate-400">
-          <span>Market performance</span>
-          <span>24H / USD</span>
-        </div>
-
-        <svg viewBox="0 0 420 170" className="w-full" fill="none">
-          {[30, 70, 110, 150].map((y) => (
-            <path
-              key={y}
-              d={`M0 ${y} H420`}
-              stroke="#334155"
-              strokeDasharray="3 5"
-            />
-          ))}
-          <path
-            d="M0 125 C30 120 30 95 65 100 S105 135 130 105 S165 35 200 68 S240 120 270 80 S310 115 340 45 S380 65 420 15"
-            stroke="#22d3ee"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <path
-            d="M0 125 C30 120 30 95 65 100 S105 135 130 105 S165 35 200 68 S240 120 270 80 S310 115 340 45 S380 65 420 15 V170 H0Z"
-            fill="url(#tradeGradient)"
-            opacity=".25"
-          />
-          <defs>
-            <linearGradient id="tradeGradient" x1="200" y1="15" x2="200" y2="170">
-              <stop stopColor="#22d3ee" />
-              <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div className="mt-4 grid grid-cols-3 gap-2">
-        {[
-          ["EUR/USD", "1.1242", "+0.42%"],
-          ["GBP/USD", "1.2742", "+0.28%"],
-          ["USD/JPY", "154.21", "-0.12%"],
-        ].map(([name, value, change]) => (
-          <div key={name} className="rounded-lg bg-white/[0.05] p-2">
-            <p className="text-xs text-slate-500">{name}</p>
-            <p className="mt-1 text-xs font-bold text-white">{value}</p>
-            <p className="mt-1 text-xs text-emerald-400">{change}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs text-slate-500">
-        <span>WEBSOCKET CONNECTION</span>
-        <span className="text-emerald-400">● CONNECTED</span>
-      </div>
-    </div>
-  );
-}
-
-// AI DASHBOARD VISUAL
-
-function AIDashboardVisual() {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101d30] p-4 shadow-2xl">
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
-        <div>
-          <p className="text-xs font-bold text-white">RAG COPILOT</p>
-          <p className="mt-1 text-xs text-slate-500">
-            Enterprise AI Knowledge Engine
-          </p>
-        </div>
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300">
-          <Sparkles size={19} />
-        </div>
-      </div>
-
-      <div className="mt-4 grid grid-cols-3 gap-2">
-        {[
-          ["8,000+", "Weekly tickets"],
-          ["68%", "Automation"],
-          ["1.1s", "Response time"],
-        ].map(([value, label]) => (
-          <div key={label} className="rounded-lg bg-white/[0.05] p-2">
-            <p className="text-base font-extrabold text-cyan-300">{value}</p>
-            <p className="mt-1 text-xs text-slate-400">{label}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-5 space-y-3">
-        <div className="flex gap-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-blue-300">
-            <MessageSquare size={14} />
-          </div>
-          <div className="rounded-xl bg-white/[0.06] p-3">
-            <p className="text-xs font-bold text-white">Customer Query</p>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
-              How can I integrate my account with the CRM platform?
-            </p>
-          </div>
-        </div>
-
-        <div className="flex gap-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-400/20 text-cyan-300">
-            <Sparkles size={14} />
-          </div>
-          <div className="flex-1 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3">
-            <p className="text-xs font-bold text-cyan-300">
-              AI Generated Response
-            </p>
-            <p className="mt-1 text-xs leading-5 text-slate-300">
-              Your account can be connected using our secure API integration.
-              Follow the documented authentication process.
-            </p>
-            <div className="mt-3 flex items-center gap-2 text-xs text-emerald-400">
-              <CheckCircle2 size={12} />
-              Source verified · Knowledge Base
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 rounded-lg border border-white/10 bg-black/20 p-3">
-        <div className="mb-3 flex items-center justify-between">
-          <p className="text-xs font-bold text-slate-300">
-            KNOWLEDGE RETRIEVAL
-          </p>
-          <span className="text-xs text-emerald-400">ACTIVE</span>
-        </div>
-        <div className="space-y-2">
-          {["Vector Search", "Context Retrieval", "CRM Synchronization"].map(
-            (item) => (
-              <div key={item} className="flex items-center gap-2 text-xs text-slate-400">
-                <CheckCircle2 size={12} className="text-emerald-400" />
-                {item}
-              </div>
-            )
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// E-COMMERCE DASHBOARD VISUAL
-
-function EcommerceVisual() {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-blue-100 bg-white p-3 shadow-xl sm:p-4">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div>
-          <p className="text-xs font-extrabold text-slate-900">LUMINA LIVING</p>
-          <p className="mt-1 text-xs text-slate-500">
-            Premium Home & Lifestyle
-          </p>
-        </div>
-        <ShoppingCart size={19} className="text-blue-700" />
-      </div>
-
-      <div className="mt-4 overflow-hidden rounded-xl bg-[#e9e5df]">
-        <div className="flex h-44 items-center justify-center bg-gradient-to-br from-[#e7e0d6] to-[#c9bba8] sm:h-52">
-          <div className="relative h-32 w-4/5 rounded-lg border border-white/60 bg-[#f7f4ef] shadow-xl">
-            <div className="absolute inset-x-4 top-4 h-2 rounded bg-slate-300/60" />
-            <div className="absolute bottom-0 left-0 h-2/3 w-full bg-[#c9bba8]/40" />
-            <div className="absolute bottom-0 left-1/2 h-20 w-24 -translate-x-1/2 rounded-t-full bg-[#b29e83] shadow-lg" />
-            <div className="absolute bottom-0 left-5 h-12 w-12 rounded-t-full bg-[#d8c7ac]" />
-            <div className="absolute right-5 top-9 h-10 w-10 rounded-full bg-[#e2d7c6]" />
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 flex items-center justify-between">
-        <div>
-          <p className="text-xs font-bold text-slate-900">
-            International Storefront
-          </p>
-          <p className="mt-1 text-xs text-slate-500">
-            Next.js Headless Commerce
-          </p>
-        </div>
-        <span className="rounded-full bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-600">
-          ● LIVE
-        </span>
-      </div>
-
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        {[
-          ["Page Performance", "99/100"],
-          ["Cache Hit Rate", "99.8%"],
-          ["Checkout Speed", "280ms"],
-          ["Global Coverage", "14 Countries"],
-        ].map(([label, value]) => (
-          <div key={label} className="rounded-lg bg-slate-50 p-3">
-            <p className="text-xs text-slate-500">{label}</p>
-            <p className="mt-1 text-xs font-extrabold text-blue-700">{value}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-3 flex items-center gap-2 rounded-lg border border-emerald-100 bg-emerald-50 p-3">
-        <ShieldCheck size={16} className="text-emerald-600" />
-        <p className="text-xs font-semibold text-emerald-700">
-          Secure global payment infrastructure
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function CaseVisual({ type }) {
-  if (type === "fintech") return <FintechVisual />;
-  if (type === "ai") return <AIDashboardVisual />;
-  return <EcommerceVisual />;
-}
-
 // CHALLENGE AND SOLUTION CARD
 
 function InfoCard({ icon: Icon, title, description, dark = false }) {
@@ -422,7 +147,7 @@ function Testimonial({ quote, author, designation, dark = false }) {
             dark ? "text-slate-300" : "text-slate-600"
           }`}
         >
-          "{quote}"
+          &quot;{quote}&quot;
         </p>
       </div>
       <div className="flex items-center gap-3">

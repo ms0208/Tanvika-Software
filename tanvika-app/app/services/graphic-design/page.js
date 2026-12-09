@@ -7,9 +7,7 @@ import ServiceApiStatus from "../../components/service-api-status";
 import { useServiceContent } from "../../../lib/use-service-content";
 import {
     ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp, Palette,
-    Component, Layers, Workflow, Box, Code2, ShieldCheck, Accessibility,
-    Sparkles, MonitorSmartphone, Braces, Eye, Send, CircleCheck,
-    FileCode2, PenTool, Grid2X2, ScanLine, WandSparkles
+    Component, Layers, Box, ShieldCheck, CircleCheck, PenTool, Grid2X2
 } from "lucide-react";
 
 const capabilities = [
@@ -157,7 +155,7 @@ export default function BrandIdentityDesignPage() {
                         <p className="max-w-lg text-base leading-7 text-slate-600 md:justify-self-end">Every asset is engineered for durability, global accessibility, and seamless integration into mission-critical development stacks.</p>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        {capabilities.map((item, index) => {
+                        {capabilities.map((item) => {
                             const Icon = item.icon;
                             return <article key={item.title} className="rounded-xl border border-white bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                                 <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><Icon size={19} /></div>
@@ -185,7 +183,7 @@ export default function BrandIdentityDesignPage() {
                                 <div className="mt-4 grid grid-cols-4 gap-2">{[["Brand 600", "#2563EB"], ["Surface 100", "#E2E8F0"], ["Cyan 400", "#22D3EE"], ["Deep Navy", "#172554"]].map(([name, color]) => <div key={name}><div style={{ backgroundColor: color }} className="h-12 rounded-md border border-white/10" /><p className="mt-2 text-xs text-slate-400">{name}</p></div>)}</div>
                             </div>
                             <div className="mt-4 rounded-xl border border-white/10 bg-[#0A1729] p-4"><p className="text-xs font-bold text-cyan-300">THEME VARIANTS</p><div className="mt-3 flex flex-wrap gap-2">{["Shared / Light", "Modern / Dark", "Full Contrast"].map((t, i) => <span key={t} className={`rounded-md px-3 py-2 text-xs font-semibold ${i === 1 ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`}>{t}</span>)}</div></div>
-                            <div className="mt-4 rounded-lg bg-[#07101F] p-3 font-mono text-xs leading-5 text-cyan-200"><p className="text-slate-500">// Variable mapping</p><p>--brand-primary: var(--blue-600);</p><p>--surface-card: var(--neutral-0);</p><p>--radius-control: 0.5rem;</p></div>
+                            <div className="mt-4 rounded-lg bg-[#07101F] p-3 font-mono text-xs leading-5 text-cyan-200"><p className="text-slate-500">{"// Variable mapping"}</p><p>--brand-primary: var(--blue-600);</p><p>--surface-card: var(--neutral-0);</p><p>--radius-control: 0.5rem;</p></div>
                             <p className="mt-5 text-xs leading-5 text-slate-500">Reusable tokens provide a consistent visual language across products and platforms.</p>
                         </div>
                         <div className="rounded-2xl border border-white/10 bg-[#111F34] p-5 sm:p-7">
@@ -197,7 +195,7 @@ export default function BrandIdentityDesignPage() {
                             </div>
                             <div className="mt-4 rounded-lg bg-[#07101F] p-3 font-mono text-xs leading-5 text-cyan-200">
                                 <p className="text-slate-500">
-                                // Generated component contract
+                                {"// Generated component contract"}
                                 </p>
                                 <p>{"export const Button = ({ variant, size }) => ("}</p>
                                 <p className="pl-3">
@@ -217,7 +215,7 @@ export default function BrandIdentityDesignPage() {
                     <h2 className="max-w-3xl text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Four Disciplined Sprints to Production Parity</h2>
                     <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">We replace subjective design churn with milestone-driven sprints, continuous developer validation, and automated accessibility CI checks.</p>
                     <div className="mt-11 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                        {sprints.map((sprint, i) => <article key={sprint.no} className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">
+                        {sprints.map((sprint) => <article key={sprint.no} className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">
                             <div className="flex items-center justify-between"><span className="rounded-md bg-blue-50 px-2.5 py-1.5 font-mono text-xs font-extrabold text-blue-700">Sprint {sprint.no}</span><span className="text-xs font-semibold text-slate-400">{sprint.time}</span></div>
                             <h3 className="mt-5 text-base font-extrabold leading-snug text-slate-950">{sprint.title}</h3>
                             <p className="mt-3 text-xs leading-6 text-slate-500">{sprint.text}</p>
@@ -234,7 +232,7 @@ export default function BrandIdentityDesignPage() {
                     <div className="space-y-3">
                         {questions.map((item, i) => <div key={item.q} className="overflow-hidden rounded-xl border border-blue-100 bg-white">
                             <button type="button" onClick={() => setOpenFaq(openFaq === i ? -1 : i)} aria-expanded={openFaq === i} className="flex w-full items-center gap-4 px-5 py-5 text-left text-xs font-bold text-slate-800 transition hover:text-blue-700 sm:px-6">
-                                <span className="font-mono text-xs text-blue-600">0{i + 1} //</span><span className="flex-1">{item.q}</span>{openFaq === i ? <ChevronUp size={16} className="text-blue-600" /> : <ChevronDown size={16} className="text-slate-400" />}
+                                <span className="font-mono text-xs text-blue-600">0{i + 1} {"//"}</span><span className="flex-1">{item.q}</span>{openFaq === i ? <ChevronUp size={16} className="text-blue-600" /> : <ChevronDown size={16} className="text-slate-400" />}
                             </button>
                             {openFaq === i && <div className="border-t border-blue-50 px-5 pb-5 pt-4 text-xs leading-6 text-slate-600 sm:px-6">{item.a}</div>}
                         </div>)}

@@ -60,6 +60,12 @@ test("page content is bounded and limited to supported pages", () => {
   );
 });
 
+test("page content accepts the backend-hosted About hero image path", () => {
+  assert.deepEqual(validatePageContent("about", { heroImageUrl: "/uploads/about-image.webp" }), {
+    heroImageUrl: "/uploads/about-image.webp",
+  });
+});
+
 test("contact information accepts only HTTP(S) social links", () => {
   assert.deepEqual(
     validateContactInformation({

@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import HeroImage from "../components/hero-image";
 import { apiRequest, submitContactEnquiry } from "../../lib/api";
@@ -10,8 +11,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Code2,
-  Cloud,
-  Cpu,
   Database,
   Globe,
   Layers3,
@@ -19,23 +18,13 @@ import {
   Palette,
   Search,
   ShieldCheck,
-  Sparkles,
   Workflow,
   Bot,
   Zap,
-  Monitor,
-  Server,
-  Terminal,
-  Gauge,
   PenTool,
   ShoppingCart,
-  FileCode2,
-  Lock,
-  ChevronRight,
   Send,
-  Menu,
   Braces,
-  Network,
   Rocket,
 } from "lucide-react";
 
@@ -203,10 +192,10 @@ function WebDashboard() {
       </div>
 
       <div className="mx-4 mb-4 rounded-lg bg-[#0b1120] p-4 font-mono text-xs leading-6 text-cyan-300">
-        <div className="text-slate-500">// Production deployment</div>
+        <div className="text-slate-500">{"// Production deployment"}</div>
         <div>
           <span className="text-purple-300">const</span> application ={" "}
-          <span className="text-emerald-300">"Tanvika Platform"</span>;
+          <span className="text-emerald-300">&quot;Tanvika Platform&quot;</span>;
         </div>
         <div>
           application.<span className="text-blue-300">deploy</span>
@@ -320,9 +309,12 @@ function DesignVisual() {
   return (
     <div className="grid grid-cols-2 gap-4">
       <div className="overflow-hidden rounded-xl border border-blue-100 bg-white shadow-lg">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700&q=85"
           alt="Modern collaborative design workspace"
+          width={700}
+          height={450}
+          unoptimized
           className="h-40 w-full object-cover sm:h-48"
           loading="lazy"
         />
@@ -1053,7 +1045,7 @@ export default function ServicesPage() {
               </h2>
 
               <p className="mt-6 text-base leading-8 text-slate-600">
-                Tell us what you're building. Our team will understand your
+                Tell us what you&apos;re building. Our team will understand your
                 technical requirements, identify the right engineering
                 approach, and help define your next milestone.
               </p>

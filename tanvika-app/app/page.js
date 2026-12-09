@@ -932,7 +932,7 @@ function TestimonialsSection({ items, loading, error }) {
                   </div>
 
                   <span className="text-4xl font-bold text-blue-100">
-                    "
+                    &quot;
                   </span>
                 </div>
 
@@ -1040,7 +1040,7 @@ function ContactSection({ services }) {
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl rounded-2xl border border-blue-100 bg-white p-6 shadow-[0_25px_80px_rgba(15,23,42,0.10)] sm:p-10 lg:p-12">
           <div className="text-center">
-            <SectionLabel>LET'S COLLABORATE</SectionLabel>
+            <SectionLabel>LET&apos;S COLLABORATE</SectionLabel>
 
             <h2 className="text-3xl font-bold tracking-tight text-[#102e60] sm:text-4xl lg:text-[50px]">
               Start a Project

@@ -15,6 +15,9 @@ test("health and protected user routes return expected security responses", asyn
     assert.equal(health.status, 200);
     assert.equal(health.headers.get("x-content-type-options"), "nosniff");
 
+    const uploadedAsset = await fetch(`${baseUrl}/uploads/nonexistent-image.webp`);
+    assert.equal(uploadedAsset.headers.get("cross-origin-resource-policy"), "cross-origin");
+
     const users = await fetch(`${baseUrl}/api/users`);
     assert.equal(users.status, 401);
     assert.deepEqual(await users.json(), { error: "Authentication required." });
@@ -22,6 +25,12 @@ test("health and protected user routes return expected security responses", asyn
     const inquiries = await fetch(`${baseUrl}/api/contact`);
     assert.equal(inquiries.status, 401);
     assert.deepEqual(await inquiries.json(), { error: "Authentication required." });
+
+    const aboutImageUpload = await fetch(`${baseUrl}/api/admin/content/about/image`, {
+      method: "POST",
+    });
+    assert.equal(aboutImageUpload.status, 401);
+    assert.deepEqual(await aboutImageUpload.json(), { error: "Authentication required." });
 
     const invalidInquiry = await fetch(`${baseUrl}/api/contact`, {
       method: "POST",

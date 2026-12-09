@@ -7,10 +7,8 @@ import ServiceApiStatus from "../../components/service-api-status";
 import { useServiceContent } from "../../../lib/use-service-content";
 import {
   ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp, Search,
-  MousePointerClick, BarChart3, TrendingUp, Target, LineChart, Layers3,
-  Code2, Globe2, ShieldCheck, Zap, Activity, Sparkles, Database,
-  Workflow, Megaphone, Gauge, CircleCheck, Send, ChartNoAxesCombined,
-  Users, ShoppingBag, Bot, FileSearch, RadioTower
+  TrendingUp, Target, ShieldCheck, Sparkles, Workflow, Gauge, CircleCheck,
+  Send, Users, ShoppingBag, Zap
 } from "lucide-react";
 
 const disciplines = [
@@ -103,24 +101,6 @@ const faqs = [
     question: "How do you interface with our existing in-house creative or engineering teams?",
     answer:
       "We can work alongside your internal teams through shared briefs, sprint planning, documented requirements and regular reviews. Responsibilities and approval workflows are agreed before execution begins.",
-  },
-];
-
-const growthSignals = [
-  {
-    icon: RadioTower,
-    title: "Full-funnel visibility",
-    text: "Connect discovery, engagement and conversion signals into one actionable view.",
-  },
-  {
-    icon: Bot,
-    title: "Server-side measurement",
-    text: "Build resilient event pipelines and improve the quality of marketing signals.",
-  },
-  {
-    icon: ChartNoAxesCombined,
-    title: "Experiment-led growth",
-    text: "Prioritize tests using impact, confidence and effort rather than guesswork.",
   },
 ];
 
