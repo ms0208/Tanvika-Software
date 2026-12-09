@@ -10,6 +10,7 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "create-admin": "node src/scripts/create-admin.js",
+    "seed-services": "node src/scripts/seed-services.js",
     "test": "node --test"
   },
   "dependencies": {

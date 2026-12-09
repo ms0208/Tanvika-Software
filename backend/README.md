@@ -20,6 +20,10 @@ The server listens on port `5000` by default. Override it with `PORT`.
 
 There is no public signup. Create the first admin interactively with `npm run create-admin`; subsequent users can be created by an admin. Passwords must be at least 12 characters and are hashed before storage. Authentication uses short-lived, HTTP-only, same-site cookies and server-side sessions. Set `CLIENT_ORIGIN` and `ADMIN_CLIENT_ORIGIN` to the public website and admin origins (respectively) for local and deployed environments.
 
+## Initial services
+
+Run `npm run seed-services` to add the website's five initial service entries to MongoDB. The command is safe to rerun: it does not replace existing service content, and publishes matching existing entries.
+
 ## Health check
 
 `GET /api/health` returns the API status.
