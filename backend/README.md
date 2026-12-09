@@ -18,11 +18,39 @@ The server listens on port `5000` by default. Override it with `PORT`.
 - `GET /api/users` - list users (admin only)
 - `POST /api/users` - create a user (admin only); accepts `email`, `password`, and optional `role` (`user` or `admin`)
 
-There is no public signup. Create the first admin interactively with `npm run create-admin`; subsequent users can be created by an admin. Passwords must be at least 12 characters and are hashed before storage. Authentication uses short-lived, HTTP-only, same-site cookies and server-side sessions. Set `CLIENT_ORIGIN` to the frontend origin when deployed.
+There is no public signup. Create the first admin interactively with `npm run create-admin`; subsequent users can be created by an admin. Passwords must be at least 12 characters and are hashed before storage. Authentication uses short-lived, HTTP-only, same-site cookies and server-side sessions. Set `CLIENT_ORIGIN` and `ADMIN_CLIENT_ORIGIN` to the public website and admin origins (respectively) for local and deployed environments.
 
 ## Health check
 
 `GET /api/health` returns the API status.
+
+## Public website content
+
+The public website reads published content from these endpoints:
+
+- `GET /api/content/home` and `GET /api/content/about`
+- `GET /api/services` and `GET /api/services/:slug`
+- `GET /api/industries` and `GET /api/industries/:slug`
+- `GET /api/portfolio` and `GET /api/portfolio/:slug`
+- `GET /api/testimonials` and `GET /api/testimonials/:slug`
+- `GET /api/contact-info`
+
+Admins can create, edit, publish, and delete services, industries, portfolio items, and testimonials under `/api/admin/{services,industries,portfolio,testimonials}`. Page content is updated with `PUT /api/admin/content/:page` (`home` or `about`); company details use `PUT /api/admin/contact-info`. Image fields accept site-relative paths or HTTP(S) URLs. File uploads require a configured cloud storage provider and are not enabled in this deployment.
+
+## Dashboard and enquiries
+
+- `GET /api/admin/dashboard/stats` - database-backed counts, recent enquiries, and recent record activity.
+- `GET /api/admin/enquiries` - searchable enquiries with an optional `status` filter.
+- `GET /api/admin/enquiries/:id` - enquiry details.
+- `PUT /api/admin/enquiries/:id` - update `status` and/or append an internal note.
+- `DELETE /api/admin/enquiries/:id` - delete an enquiry.
+
+Enquiry statuses are `New`, `Contacted`, `In Progress`, `Converted`, and `Closed`.
+
+## Contact enquiries
+
+- `POST /api/contact` - submit a public enquiry with `name`, `email`, `phone`, `service`, and `message`; `companyName` and `budget` are optional. Valid submissions are stored in MongoDB. Requests are limited to 10 per 15 minutes per client and duplicate submissions are rejected for 10 minutes.
+- `GET /api/contact` - list enquiries newest first (admin authentication required).
 
 ## Structure
 

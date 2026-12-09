@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { Suspense } from "react";
 import "./global.css";
 import { Poppins } from "next/font/google";
 import {
@@ -436,9 +437,12 @@ function Footer() {
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                     Phone
                   </p>
-                  <p className="mt-1 text-[13px] text-slate-300">
-                    Contact us for details
-                  </p>
+                  <a
+                    href="tel:+919911169001"
+                    className="mt-1 block text-[13px] text-slate-300 transition hover:text-cyan-400"
+                  >
+                    +91 9911169001
+                  </a>
                 </div>
               </div>
 
@@ -521,13 +525,17 @@ export default function RootLayout({ children }) {
       <body
         className={`${poppins.variable} min-h-screen bg-[#f8faff] font-[family-name:var(--font-poppins)] antialiased selection:bg-blue-100 selection:text-blue-900`}
       >
-        <Header />
+        <Suspense fallback={null}>
+          <Header />
+        </Suspense>
 
         <main className="min-h-[60vh]">
           {children}
         </main>
 
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

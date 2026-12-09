@@ -18,6 +18,21 @@ test("health and protected user routes return expected security responses", asyn
     const users = await fetch(`${baseUrl}/api/users`);
     assert.equal(users.status, 401);
     assert.deepEqual(await users.json(), { error: "Authentication required." });
+
+    const inquiries = await fetch(`${baseUrl}/api/contact`);
+    assert.equal(inquiries.status, 401);
+    assert.deepEqual(await inquiries.json(), { error: "Authentication required." });
+
+    const invalidInquiry = await fetch(`${baseUrl}/api/contact`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({}),
+    });
+    assert.equal(invalidInquiry.status, 400);
+    assert.deepEqual(
+      await invalidInquiry.json(),
+      { error: "Name is required and must be no more than 150 characters." },
+    );
   } finally {
     await new Promise((resolve, reject) => {
       server.close((error) => (error ? reject(error) : resolve()));

@@ -1,8 +1,10 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
+import { apiRequest } from "../lib/api";
+import ContentManager, { type ContentKind } from "./components/content-manager";
+import DashboardOverview from "./components/dashboard-overview";
+import { SiteSettings } from "./components/site-settings";
 
 type Career = {
   _id: string;
@@ -16,6 +18,22 @@ type Career = {
   isActive: boolean;
   createdAt: string;
 };
+
+type ContactInquiry = {
+  _id: string;
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  budget: string;
+  message: string;
+  companyName: string;
+  status: string;
+  internalNotes: { text: string; createdBy: string; createdAt: string }[];
+  createdAt: string;
+};
+
+type AdminView = "dashboard" | "careers" | "enquiries" | ContentKind | "settings";
 
 const emptyForm = {
   title: "",
@@ -32,43 +50,66 @@ export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [careers, setCareers] = useState<Career[]>([]);
+  const [inquiries, setInquiries] = useState<ContactInquiry[]>([]);
+  const [inquiriesLoading, setInquiriesLoading] = useState(false);
+  const [inquiriesError, setInquiriesError] = useState("");
+  const [activeView, setActiveView] = useState<AdminView>("dashboard");
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [login, setLogin] = useState({ email: "", password: "" });
   const [registrationMode, setRegistrationMode] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-
-  const apiRequest = useCallback(async (path: string, options: RequestInit = {}) => {
-    const response = await fetch(`${API_URL}${path}`, {
-      ...options,
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-        ...options.headers,
-      },
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      throw new Error(data.error ?? "Request failed.");
-    }
-    return data;
-  }, []);
+  const [enquirySearch, setEnquirySearch] = useState("");
+  const [enquiryStatus, setEnquiryStatus] = useState("");
+  const [enquiryNotes, setEnquiryNotes] = useState<Record<string, string>>({});
 
   const loadCareers = useCallback(async () => {
-    const data = await apiRequest("/careers?includeInactive=true");
-    setCareers(data.careers ?? []);
-  }, [apiRequest]);
+    try {
+      const data = await apiRequest<{ careers: Career[] }>("/careers?includeInactive=true");
+      setCareers(data.careers);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not load careers.");
+    }
+  }, []);
+
+  const loadInquiries = useCallback(async (search = "", status = "") => {
+    setInquiriesLoading(true);
+    setInquiriesError("");
+    try {
+      const params = new URLSearchParams();
+      if (search.trim()) params.set("q", search.trim());
+      if (status) params.set("status", status);
+      const suffix = params.size ? `?${params.toString()}` : "";
+      const data = await apiRequest<{ inquiries: ContactInquiry[] }>(`/admin/enquiries${suffix}`);
+      setInquiries(data.inquiries ?? []);
+    } catch (error) {
+      setInquiriesError(error instanceof Error ? error.message : "Could not load enquiries.");
+    } finally {
+      setInquiriesLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     apiRequest("/auth/me")
       .then(() => {
         setAuthenticated(true);
-        return loadCareers();
+        void Promise.all([loadCareers(), loadInquiries()]);
       })
       .catch(() => setAuthenticated(false))
       .finally(() => setCheckingSession(false));
-  }, [apiRequest, loadCareers]);
+  }, [loadCareers, loadInquiries]);
+
+  useEffect(() => {
+    function handleSessionExpired() {
+      setAuthenticated(false);
+      setCareers([]);
+      setInquiries([]);
+      setMessage("Your admin session expired. Please sign in again.");
+    }
+    window.addEventListener("tanvika:session-expired", handleSessionExpired);
+    return () => window.removeEventListener("tanvika:session-expired", handleSessionExpired);
+  }, []);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,7 +128,7 @@ export default function AdminPage() {
         body: JSON.stringify(login),
       });
       setAuthenticated(true);
-      await loadCareers();
+      await Promise.all([loadCareers(), loadInquiries()]);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Authentication failed.");
     } finally {
@@ -96,9 +137,15 @@ export default function AdminPage() {
   }
 
   async function handleLogout() {
-    await apiRequest("/auth/logout", { method: "POST" }).catch(() => null);
+    try {
+      await apiRequest("/auth/logout", { method: "POST" });
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not sign out.");
+    }
     setAuthenticated(false);
     setCareers([]);
+    setInquiries([]);
+    setActiveView("dashboard");
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -155,6 +202,33 @@ export default function AdminPage() {
       setMessage(error instanceof Error ? error.message : "Could not delete career.");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function updateEnquiry(
+    inquiry: ContactInquiry,
+    update: { status?: string; internalNote?: string },
+  ) {
+    try {
+      await apiRequest(`/admin/enquiries/${inquiry._id}`, {
+        method: "PUT",
+        body: JSON.stringify(update),
+      });
+      setInquiriesError("");
+      setEnquiryNotes((current) => ({ ...current, [inquiry._id]: "" }));
+      await loadInquiries(enquirySearch, enquiryStatus);
+    } catch (error) {
+      setInquiriesError(error instanceof Error ? error.message : "Could not update enquiry.");
+    }
+  }
+
+  async function deleteEnquiry(inquiry: ContactInquiry) {
+    if (!window.confirm(`Delete the enquiry from "${inquiry.name}"?`)) return;
+    try {
+      await apiRequest(`/admin/enquiries/${inquiry._id}`, { method: "DELETE" });
+      await loadInquiries(enquirySearch, enquiryStatus);
+    } catch (error) {
+      setInquiriesError(error instanceof Error ? error.message : "Could not delete enquiry.");
     }
   }
 
@@ -224,7 +298,7 @@ export default function AdminPage() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">Tanvika Admin</p>
-            <h1 className="mt-1 text-xl font-bold text-slate-900">Careers Management</h1>
+            <h1 className="mt-1 text-xl font-bold text-slate-900">Admin Dashboard</h1>
           </div>
           <button onClick={handleLogout} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">
             Sign out
@@ -232,6 +306,36 @@ export default function AdminPage() {
         </div>
       </header>
 
+      <nav className="mx-auto flex max-w-7xl flex-wrap gap-3 px-5 pt-6" aria-label="Admin sections">
+        {([
+          ["dashboard", "Overview"],
+          ["enquiries", `Enquiries (${inquiries.length})`],
+          ["services", "Services"],
+          ["industries", "Industries"],
+          ["portfolio", "Portfolio"],
+          ["testimonials", "Testimonials"],
+          ["settings", "Website content"],
+          ["careers", "Careers"],
+        ] as const).map(([view, label]) => (
+          <button
+            key={view}
+            type="button"
+            onClick={() => setActiveView(view)}
+            className={`rounded-lg px-4 py-2 text-sm font-bold ${activeView === view ? "bg-blue-600 text-white" : "border border-slate-300 bg-white text-slate-700"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      {activeView === "dashboard" && <DashboardOverview />}
+      {(activeView === "services" ||
+        activeView === "industries" ||
+        activeView === "portfolio" ||
+        activeView === "testimonials") && <ContentManager kind={activeView} />}
+      {activeView === "settings" && <SiteSettings />}
+
+      {activeView === "careers" && (
       <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8 lg:grid-cols-[420px_1fr]">
         <section className="h-fit rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-xl font-bold text-slate-900">{editingId ? "Edit career" : "Add new career"}</h2>
@@ -354,6 +458,162 @@ export default function AdminPage() {
           )}
         </section>
       </div>
+      )}
+
+      {activeView === "enquiries" && (
+        <section className="mx-auto max-w-7xl px-5 py-8">
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 px-6 py-5">
+              <div>
+                <h2 className="text-xl font-bold text-slate-900">
+                  Contact enquiries ({inquiries.length})
+                </h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  Search, update status, and add notes for each enquiry.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <input
+                  type="search"
+                  aria-label="Search enquiries"
+                  placeholder="Search name, email, company..."
+                  value={enquirySearch}
+                  onChange={(event) => setEnquirySearch(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") void loadInquiries(enquirySearch, enquiryStatus);
+                  }}
+                  className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                />
+                <select
+                  aria-label="Filter enquiries by status"
+                  value={enquiryStatus}
+                  onChange={(event) => {
+                    setEnquiryStatus(event.target.value);
+                    void loadInquiries(enquirySearch, event.target.value);
+                  }}
+                  className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                >
+                  <option value="">All statuses</option>
+                  <option>New</option>
+                  <option>Contacted</option>
+                  <option>In Progress</option>
+                  <option>Converted</option>
+                  <option>Closed</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => void loadInquiries(enquirySearch, enquiryStatus)}
+                  disabled={inquiriesLoading}
+                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                >
+                  {inquiriesLoading ? "Loading..." : "Search"}
+                </button>
+              </div>
+            </div>
+            {inquiriesError ? (
+              <p role="alert" className="m-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+                {inquiriesError}
+              </p>
+            ) : inquiriesLoading && inquiries.length === 0 ? (
+              <div className="px-6 py-12 text-center text-sm text-slate-500">
+                Loading enquiries...
+              </div>
+            ) : inquiries.length === 0 ? (
+              <div className="px-6 py-12 text-center text-sm text-slate-500">
+                No contact enquiries received yet.
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-100">
+                {inquiries.map((inquiry) => (
+                  <article key={inquiry._id} className="px-6 py-5">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-lg font-bold text-slate-900">{inquiry.name}</h3>
+                        <p className="mt-1 text-sm font-semibold text-blue-700">{inquiry.service}</p>
+                        {inquiry.companyName && <p className="mt-1 text-sm text-slate-500">{inquiry.companyName}</p>}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <select
+                          aria-label={`Status for ${inquiry.name}`}
+                          value={inquiry.status ?? "New"}
+                          onChange={(event) => void updateEnquiry(inquiry, { status: event.target.value })}
+                          className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700"
+                        >
+                          <option>New</option>
+                          <option>Contacted</option>
+                          <option>In Progress</option>
+                          <option>Converted</option>
+                          <option>Closed</option>
+                        </select>
+                        <time dateTime={inquiry.createdAt} className="text-sm text-slate-500">
+                          {new Date(inquiry.createdAt).toLocaleString()}
+                        </time>
+                        <button
+                          type="button"
+                          onClick={() => void deleteEnquiry(inquiry)}
+                          className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                      <a className="text-blue-700 hover:underline" href={`mailto:${inquiry.email}`}>
+                        {inquiry.email}
+                      </a>
+                      {inquiry.phone && (
+                        <a className="text-blue-700 hover:underline" href={`tel:${inquiry.phone}`}>
+                          {inquiry.phone}
+                        </a>
+                      )}
+                    </div>
+                    {inquiry.budget && (
+                      <p className="mt-3 text-sm text-slate-600">
+                        <span className="font-semibold">Budget:</span> {inquiry.budget}
+                      </p>
+                    )}
+                    <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">
+                      {inquiry.message}
+                    </p>
+                    {!!inquiry.internalNotes?.length && (
+                      <div className="mt-4 rounded-lg bg-slate-50 p-4">
+                        <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">Internal notes</h4>
+                        <ul className="mt-2 space-y-2">
+                          {inquiry.internalNotes.map((note, index) => (
+                            <li key={`${note.createdAt}-${index}`} className="text-sm text-slate-700">
+                              <p>{note.text}</p>
+                              <p className="mt-1 text-xs text-slate-500">
+                                {note.createdBy} · {new Date(note.createdAt).toLocaleString()}
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <input
+                        aria-label={`Internal note for ${inquiry.name}`}
+                        placeholder="Add an internal note"
+                        value={enquiryNotes[inquiry._id] ?? ""}
+                        onChange={(event) => setEnquiryNotes({ ...enquiryNotes, [inquiry._id]: event.target.value })}
+                        className="min-w-[220px] flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                      />
+                      <button
+                        type="button"
+                        disabled={!enquiryNotes[inquiry._id]?.trim()}
+                        onClick={() => void updateEnquiry(inquiry, { internalNote: enquiryNotes[inquiry._id] })}
+                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+                      >
+                        Add note
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

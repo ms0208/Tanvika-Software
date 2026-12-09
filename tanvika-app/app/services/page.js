@@ -2,7 +2,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import HeroImage from "../components/hero-image";
+import { apiRequest, submitContactEnquiry } from "../../lib/api";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -36,95 +38,6 @@ import {
   Network,
   Rocket,
 } from "lucide-react";
-
-const services = [
-  {
-    number: "01",
-    href: "/services/web-development",
-    eyebrow: "WEB & CLOUD ENGINEERING",
-    title: "High-Performance Web Development",
-    description:
-      "We build scalable, fast, and infrastructure-ready web applications. From complex SaaS platforms and enterprise dashboards to modern APIs, our engineering teams create digital products designed for real-world scale.",
-    points: [
-      "Custom Web Application Development",
-      "Next.js & React Architecture",
-      "Node.js Backend & API Engineering",
-      "Cloud Infrastructure & AWS Deployment",
-    ],
-    stack: ["Next.js", "React", "Node.js", "MongoDB", "AWS", "Docker"],
-    icon: Code2,
-    reverse: false,
-  },
-  {
-    number: "02",
-    href: "/services/digital-marketing",
-    eyebrow: "GROWTH & ACQUISITION",
-    title: "Programmatic SEO & Demand Generation",
-    description:
-      "Turn organic visibility into measurable business growth. We combine technical SEO, data-driven content strategy, conversion optimization, and performance marketing to generate qualified demand.",
-    points: [
-      "Technical SEO & Website Audits",
-      "Programmatic SEO & Content Architecture",
-      "Google Ads & Performance Marketing",
-      "Analytics, Tracking & Conversion Optimization",
-    ],
-    stack: ["Technical SEO", "Google Ads", "GA4", "GSC", "Analytics"],
-    icon: LineChart,
-    reverse: true,
-  },
-  {
-    number: "03",
-    href: "/services/graphic-design",
-    eyebrow: "BRAND & DIGITAL PRODUCT",
-    title: "Graphic Design & UI Systems",
-    description:
-      "Create a consistent digital identity with thoughtful visual design. We develop conversion-focused interfaces, scalable design systems, and brand experiences that connect your product with its audience.",
-    points: [
-      "Brand Identity & Visual Guidelines",
-      "UI/UX Design & Product Prototyping",
-      "Design Systems & Component Libraries",
-      "Marketing Creatives & Digital Assets",
-    ],
-    stack: ["Figma", "UI/UX", "Branding", "Prototyping", "Design Systems"],
-    icon: Palette,
-    reverse: false,
-  },
-  {
-    number: "04",
-    href: "/services/ai-agents",
-    eyebrow: "AI & INTELLIGENT AUTOMATION",
-    title: "Autonomous AI Agents & Enterprise RAG",
-    description:
-      "Move beyond basic chatbots. We engineer intelligent AI agents, retrieval-augmented generation systems, and workflow automation solutions that connect your business knowledge with actionable intelligence.",
-    points: [
-      "Custom AI Agents & Multi-Agent Workflows",
-      "Enterprise RAG & Knowledge Assistants",
-      "LLM Integration & Prompt Engineering",
-      "Business Process & API Automation",
-    ],
-    stack: ["Python", "LLMs", "RAG", "LangChain", "Vector DB", "APIs"],
-    icon: Bot,
-    reverse: true,
-    dark: true,
-  },
-  {
-    number: "05",
-    href: "/services/wordpress",
-    eyebrow: "CONTENT & COMMERCE PLATFORMS",
-    title: "Headless WordPress & WooCommerce",
-    description:
-      "Build flexible content platforms and scalable online stores. From custom WordPress experiences to WooCommerce integrations, we create fast, secure, and manageable digital commerce systems.",
-    points: [
-      "Custom WordPress Development",
-      "Headless CMS & API Integrations",
-      "WooCommerce Store Development",
-      "Custom Themes, Plugins & Optimization",
-    ],
-    stack: ["WordPress", "WooCommerce", "PHP", "REST API", "MySQL"],
-    icon: Globe,
-    reverse: false,
-  },
-];
 
 const principles = [
   {
@@ -631,15 +544,44 @@ function WordPressVisual() {
 ========================================================= */
 
 export default function ServicesPage() {
+  const [publishedServices, setPublishedServices] = useState([]);
+  const [servicesLoading, setServicesLoading] = useState(true);
+  const [servicesError, setServicesError] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
-    service: "Web Development & Cloud",
-    budget: "35k-75k",
+    phone: "",
+    companyName: "",
+    service: "Other",
+    budget: "",
     details: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    apiRequest("/services")
+      .then((data) => {
+        if (!Array.isArray(data.items)) throw new Error("The services API returned an invalid response.");
+        const icons = [Code2, LineChart, Palette, Bot, Globe];
+        setPublishedServices(
+          data.items.map((service, index) => ({
+            ...service,
+            number: String(index + 1).padStart(2, "0"),
+            href: `/services/${service.slug}`,
+            eyebrow: service.tags?.[0] || "SERVICE CAPABILITY",
+            points: service.features ?? [],
+            stack: service.tags ?? [],
+            icon: icons[index % icons.length],
+            reverse: index % 2 === 1,
+          })),
+        );
+      })
+      .catch((error) => setServicesError(error instanceof Error ? error.message : "Could not load services."))
+      .finally(() => setServicesLoading(false));
+  }, []);
 
   const handleChange = (e) => {
     setForm((prev) => ({
@@ -649,18 +591,22 @@ export default function ServicesPage() {
     setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    // Connect this handler to your backend API when ready.
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      await submitContactEnquiry({
+        ...form,
+        message: form.details,
+      });
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Unable to submit your enquiry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
-
-  const metrics = [
-    { value: "99.8%", label: "QUALITY & DELIVERY FOCUS" },
-    { value: "35+", label: "ENGINEERING EXPERTS" },
-    { value: "140+", label: "PROJECTS & SOLUTIONS" },
-    { value: "100%", label: "DIRECT ENGINEERING ACCESS" },
-  ];
 
   const visuals = [
     <WebDashboard key="web" />,
@@ -696,11 +642,11 @@ export default function ServicesPage() {
 
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-7">
 
               <h1 className="max-w-4xl text-[40px] font-extrabold leading-[1.12] tracking-[-0.055em] text-[#0b1c30] sm:text-5xl lg:text-[64px]">
 
-                Five Core Disciplines.
+                Service Capabilities.
 
                 <span className="mt-1 block bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
                   Zero Bloated Agency Layers.
@@ -715,13 +661,11 @@ export default function ServicesPage() {
                 engineering, design, and programmatic execution.
               </p>
 
-            </div>
-
-            <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
+              <div className="mt-8 flex flex-wrap gap-3">
 
               <a
                 href="#consultation"
-                className="group flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-sm font-bold text-white shadow-[0_8px_25px_-8px_rgba(37,99,235,0.55)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-8px_rgba(37,99,235,0.5)] sm:w-auto"
+                className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-sm font-bold text-white shadow-[0_8px_25px_-8px_rgba(37,99,235,0.55)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-8px_rgba(37,99,235,0.5)]"
               >
                 Start Engineering With Us
                 <ArrowRight
@@ -732,82 +676,44 @@ export default function ServicesPage() {
 
               <a
                 href="#capabilities"
-                className="flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white/80 px-6 py-3.5 text-xs font-semibold text-blue-700 transition-all hover:border-blue-500 hover:bg-blue-50"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white/80 px-6 py-3.5 text-xs font-semibold text-blue-700 transition-all hover:border-blue-500 hover:bg-blue-50"
               >
                 Explore Our Capabilities
                 <ArrowUpRight size={15} />
               </a>
 
+              </div>
             </div>
 
-          </div>
-
-          {/* Metrics */}
-
-          <div className="mt-12 grid grid-cols-2 gap-3 rounded-2xl border border-white bg-white/80 p-4 shadow-[0_15px_50px_-25px_rgba(37,99,235,0.2)] backdrop-blur-xl sm:grid-cols-4 sm:p-7">
-
-            {metrics.map((metric, index) => (
-              <div
-                key={metric.label}
-                className={`p-3 sm:px-5 ${
-                  index !== 0 ? "border-l border-blue-100" : ""
-                }`}
-              >
-                <div className="text-3xl font-extrabold tracking-tight text-blue-700 sm:text-4xl lg:text-5xl">
-                  {metric.value}
-                </div>
-                <div className="mt-3 font-mono text-xs font-semibold leading-5 tracking-wider text-slate-500 sm:text-xs">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
-
-          </div>
-
-          {/* Hero visual */}
-
-          <div className="dark-dynamic group relative mt-10 overflow-hidden rounded-2xl border border-white bg-[#0b1120] shadow-[0_30px_75px_-25px_rgba(15,23,42,0.35)]">
-
-            <img
-              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1800&q=90"
-              alt="Senior engineers collaborating on a software project"
-              className="h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.025] sm:h-[420px] lg:h-[470px]"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0b1120]/75 via-[#0b1120]/20 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/85 via-transparent to-transparent" />
-
-            <div className="absolute bottom-0 left-0 right-0 flex flex-col justify-between gap-5 p-5 sm:flex-row sm:items-end sm:p-8">
-
-              <div>
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-xs font-semibold text-cyan-300 backdrop-blur-md">
+            <div className="relative lg:col-span-5">
+              <HeroImage
+                src="/images/heroes/services-infrastructure.webp"
+                alt="Modern data center infrastructure representing connected software, cloud, and automation services"
+              />
+              <div className="absolute inset-x-0 bottom-0 rounded-b-[1.75rem] bg-gradient-to-t from-[#0b1120]/95 via-[#0b1120]/75 to-transparent p-5 pt-20 text-white sm:p-7 sm:pt-24">
+                <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-xs font-semibold text-cyan-300 backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
                   ENGINEERING-FIRST DELIVERY
                 </div>
-
-                <h2 className="text-xl font-bold text-white sm:text-2xl">
+                <h2 className="text-lg font-bold sm:text-xl">
                   Senior Engineers. Direct Repository Access.
                 </h2>
-
-                <p className="mt-2 max-w-xl text-xs leading-6 text-slate-300">
+                <p className="mt-2 text-xs leading-6 text-slate-300">
                   From technical discovery to production deployment, your
                   project stays in the hands of experienced practitioners.
                 </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {["GitHub PRs", "Live Demos", "Cloud Ready"].map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-md border border-white/20 bg-white/10 px-2.5 py-1.5 font-mono text-xs text-white backdrop-blur-md"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              <div className="flex flex-wrap gap-2">
-                {["GitHub PRs", "Live Demos", "Cloud Ready"].map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-md border border-white/20 bg-white/10 px-3 py-2 font-mono text-xs text-white backdrop-blur-md"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-
             </div>
-
           </div>
 
         </div>
@@ -815,7 +721,7 @@ export default function ServicesPage() {
       </section>
 
       {/* =====================================================
-          02 — FIVE SERVICE DISCIPLINES
+          02 — SERVICE CAPABILITIES
       ===================================================== */}
 
       <section id="capabilities" className="bg-[#f8faff] py-16 sm:py-24 lg:py-28">
@@ -825,18 +731,24 @@ export default function ServicesPage() {
           <div className="mb-14">
             <SectionHeading
               eyebrow="OUR ENGINEERING CAPABILITIES"
-              title="Five Disciplines."
+              title="Service Capabilities."
               highlight="One Engineering Partner."
               description="A connected set of technology capabilities designed to help ambitious businesses launch, scale, automate, and grow."
             />
           </div>
 
-          <div className="space-y-20 lg:space-y-28">
+          {servicesLoading ? (
+            <p role="status" className="text-center text-sm text-slate-500">Loading services...</p>
+          ) : servicesError ? (
+            <p role="alert" className="text-center text-sm text-red-600">{servicesError}</p>
+          ) : publishedServices.length === 0 ? (
+            <p className="text-center text-sm text-slate-500">No services have been published yet.</p>
+          ) : <div className="space-y-20 lg:space-y-28">
 
-            {services.map((service, index) => {
+            {publishedServices.map((service, index) => {
               const Icon = service.icon;
-              const dark = service.dark;
-              const visual = visuals[index];
+              const dark = service.dark ?? false;
+              const visual = visuals[index % visuals.length];
 
               return (
                 <div
@@ -955,14 +867,20 @@ export default function ServicesPage() {
                       service.reverse ? "lg:order-1" : ""
                     }`}
                   >
-                    {visual}
+                    {service.imageUrl ? (
+                      <HeroImage
+                        src={service.imageUrl}
+                        alt={`${service.title} service image`}
+                        unoptimized={service.imageUrl.startsWith("http")}
+                      />
+                    ) : visual}
                   </div>
 
                 </div>
               );
             })}
 
-          </div>
+          </div>}
 
         </div>
 
@@ -1226,6 +1144,35 @@ export default function ServicesPage() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="mb-2 block font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Phone Number *
+                    </span>
+                    <input
+                      name="phone"
+                      type="tel"
+                      required
+                      value={form.phone}
+                      onChange={handleChange}
+                      placeholder="+91 XXXXX XXXXX"
+                      className="w-full rounded-lg border border-slate-200 bg-[#f8faff] px-4 py-3.5 text-xs outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 block font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Company Name (optional)
+                    </span>
+                    <input
+                      name="companyName"
+                      value={form.companyName}
+                      onChange={handleChange}
+                      placeholder="Your company"
+                      className="w-full rounded-lg border border-slate-200 bg-[#f8faff] px-4 py-3.5 text-xs outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label className="mb-2 block font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
                       Primary Service
@@ -1236,12 +1183,10 @@ export default function ServicesPage() {
                       onChange={handleChange}
                       className="w-full rounded-lg border border-slate-200 bg-[#f8faff] px-4 py-3.5 text-xs outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     >
-                      <option>Web Development & Cloud</option>
-                      <option>Digital Marketing & SEO</option>
-                      <option>Graphic Design & UI Systems</option>
-                      <option>AI Agents & Enterprise RAG</option>
-                      <option>WordPress & WooCommerce</option>
-                      <option>Multiple Services</option>
+                      {publishedServices.map((service) => (
+                        <option key={service._id} value={service.title}>{service.title}</option>
+                      ))}
+                      <option value="Other">Other / Multiple services</option>
                     </select>
                   </div>
 
@@ -1255,11 +1200,11 @@ export default function ServicesPage() {
                       onChange={handleChange}
                       className="w-full rounded-lg border border-slate-200 bg-[#f8faff] px-4 py-3.5 text-xs outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     >
+                      <option value="">Let&apos;s discuss</option>
                       <option value="under-15k">Under $15k</option>
                       <option value="15k-35k">$15k – $35k</option>
                       <option value="35k-75k">$35k – $75k</option>
                       <option value="75k-plus">$75k+</option>
-                      <option value="discuss">Let's Discuss</option>
                     </select>
                   </div>
                 </div>
@@ -1271,6 +1216,7 @@ export default function ServicesPage() {
                   <textarea
                     name="details"
                     rows={4}
+                    required
                     value={form.details}
                     onChange={handleChange}
                     placeholder="Describe your product, current technology stack, business objectives, or technical challenges..."
@@ -1280,22 +1226,28 @@ export default function ServicesPage() {
 
                 <button
                   type="submit"
-                  className="group flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-sm font-bold text-white shadow-[0_8px_25px_-8px_rgba(37,99,235,0.5)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_-8px_rgba(37,99,235,0.5)]"
+                  disabled={submitting}
+                  className="group flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-sm font-bold text-white shadow-[0_8px_25px_-8px_rgba(37,99,235,0.5)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_-8px_rgba(37,99,235,0.5)] disabled:opacity-60"
                 >
-                  Request Engineering Discovery
+                  {submitting ? "Sending..." : "Request Engineering Discovery"}
                   <ArrowRight
                     size={17}
                     className="transition-transform group-hover:translate-x-1"
                   />
                 </button>
 
+                {submitError && (
+                  <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-center text-xs font-semibold text-red-700">
+                    {submitError}
+                  </p>
+                )}
+
                 {submitted && (
                   <div
                     role="status"
                     className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-center text-xs font-semibold text-emerald-700"
                   >
-                    Your details have been captured in this demo. Connect the
-                    form to your backend to receive real submissions.
+                    Your enquiry was received. Our team will be in touch soon.
                   </div>
                 )}
 
@@ -1353,8 +1305,8 @@ export default function ServicesPage() {
                 01 / Core Services
               </div>
               <ul className="space-y-4 text-xs text-slate-400">
-                {services.map((service) => (
-                  <li key={service.number}>
+                {publishedServices.map((service) => (
+                  <li key={service._id}>
                     <Link
                       href={service.href}
                       className="transition-colors hover:text-cyan-300"

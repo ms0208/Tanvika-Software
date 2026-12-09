@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import CurrentYear from "../../components/current-year";
+import HeroImage from "../../components/hero-image";
+import ServiceApiStatus from "../../components/service-api-status";
+import { useServiceContent } from "../../../lib/use-service-content";
 import {
     ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp,
     Bot, Workflow, Network, ShieldCheck, Database, BrainCircuit,
@@ -142,6 +145,7 @@ function Field({ label, children }) {
 const inputClass = "w-full rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-sm font-normal normal-case tracking-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
 
 export default function AutonomousAIAgentsPage() {
+    const { service: managedService, error: serviceError } = useServiceContent("ai-agents");
     const [openFaq, setOpenFaq] = useState(0);
     const [form, setForm] = useState({
         name: "",
@@ -171,13 +175,17 @@ export default function AutonomousAIAgentsPage() {
                     <div>
                         <Eyebrow>AI orchestration & RAG systems</Eyebrow>
                         <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-[-.035em] text-[#0B1120] sm:text-5xl lg:text-[3.55rem]">
-                            Autonomous AI Agents & <span className="bg-gradient-to-r from-blue-700 to-cyan-500 bg-clip-text text-transparent">Enterprise RAG</span> for Mission-Critical Workflows
+                            {managedService?.title || (
+                                <>
+                                    Autonomous AI Agents & <span className="bg-gradient-to-r from-blue-700 to-cyan-500 bg-clip-text text-transparent">Enterprise RAG</span> for Mission-Critical Workflows
+                                </>
+                            )}
                         </h1>
                         <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-base">
-                            Engineer intelligent agents that execute complex, secure enterprise
-                            workflows autonomously—retrieving context, coordinating specialized
-                            tools, and validating every action before it reaches real systems.
+                            {managedService?.description ||
+                                "Engineer intelligent agents that execute complex, secure enterprise workflows autonomously—retrieving context, coordinating specialized tools, and validating every action before it reaches real systems."}
                         </p>
+                        <ServiceApiStatus error={serviceError} />
                         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                             <PrimaryButton>Book Technical Architecture Brief</PrimaryButton>
                             <a href="#architecture" className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white/80 px-5 py-3 text-xs font-bold text-blue-700 transition hover:border-blue-400">
@@ -191,36 +199,11 @@ export default function AutonomousAIAgentsPage() {
                         </div>
                     </div>
 
-                    {/* HERO VISUAL */}
-                    <div className="relative mx-auto w-full max-w-xl">
-                        <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-200/60 to-cyan-100/70 blur-2xl" />
-                        <div className="relative overflow-hidden rounded-2xl border border-white bg-white p-3 shadow-[0_30px_90px_-35px_rgba(37,99,235,.4)]">
-                            <div className="flex items-center justify-between border-b border-slate-100 px-2 pb-3 pt-1">
-                                <div className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-rose-400" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /></div>
-                                <span className="font-mono text-xs text-slate-400">AGENT CONTROL PLANE / LIVE</span>
-                                <span className="flex items-center gap-1 text-xs font-bold text-emerald-600"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> ACTIVE</span>
-                            </div>
-                            <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 p-5">
-                                <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(37,99,235,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.13) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
-                                <div className="relative rounded-xl border border-white bg-white/90 p-4 shadow-xl backdrop-blur">
-                                    <div className="flex items-center justify-between"><div><p className="font-mono text-xs font-bold uppercase tracking-widest text-blue-700">Autonomous agent workspace</p><p className="mt-1 text-base font-extrabold">Mission Control</p></div><div className="rounded-lg bg-blue-50 p-2 text-blue-700"><Bot size={19} /></div></div>
-                                    <div className="mt-5 grid grid-cols-3 gap-2">
-                                        {[["842ms", "Avg. latency"], ["1536", "Docs indexed"], ["71.4%", "Task success"]].map(([v, l]) => <div key={l} className="rounded-lg bg-slate-50 p-2.5"><p className="text-base font-extrabold text-slate-900">{v}</p><p className="mt-1 text-xs text-slate-500">{l}</p></div>)}
-                                    </div>
-                                    <div className="mt-4 space-y-2">
-                                        {[["Knowledge retrieval", "Complete", "bg-emerald-500"], ["Policy validation", "Passed", "bg-emerald-500"], ["Tool execution", "Running", "bg-blue-500"]].map(([name, status, color]) => <div key={name} className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2"><span className="text-xs font-semibold text-slate-600">{name}</span><span className="flex items-center gap-1.5 text-xs font-bold text-slate-500"><span className={`h-1.5 w-1.5 rounded-full ${color}`} />{status}</span></div>)}
-                                    </div>
-                                </div>
-                                <div className="relative mt-3 rounded-lg bg-[#0B172B] p-3 font-mono text-xs leading-5 text-cyan-200">
-                                    <div className="mb-1 flex justify-between text-slate-400"><span>agent_runtime.py</span><span>TRACE 0042</span></div>
-                                    <p><span className="text-purple-300">await</span> agent.plan(task)</p>
-                                    <p><span className="text-purple-300">await</span> rag.retrieve(context)</p>
-                                    <p><span className="text-purple-300">await</span> policy.validate(action)</p>
-                                    <p><span className="text-emerald-300">return</span> execute_with_trace()</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <HeroImage
+                        src={managedService?.imageUrl || "/images/heroes/ai-agents.webp"}
+                        alt={`${managedService?.title || "AI agents"} service`}
+                        unoptimized={managedService?.imageUrl?.startsWith("http")}
+                    />
                 </div>
             </section>
 

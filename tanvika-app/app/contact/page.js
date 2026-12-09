@@ -1,7 +1,9 @@
 
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import HeroImage from "../components/hero-image";
+import { apiRequest, submitContactEnquiry } from "../../lib/api";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -30,8 +32,8 @@ const contactDetails = [
     icon: Phone,
     title: "Call Us",
     description: "Let's discuss your next big idea.",
-    value: "+91 XXXXX XXXXX",
-    href: "tel:+91XXXXXXXXXX",
+    value: "+91 9911169001",
+    href: "tel:+919911169001",
   },
   {
     icon: MapPin,
@@ -42,49 +44,84 @@ const contactDetails = [
   },
 ];
 
-const services = [
-  "Web Development",
-  "Digital Marketing",
-  "Graphic Design & UI/UX",
-  "AI Agents & Chatbots",
-  "WordPress Development",
-  "Other",
-];
-
 export default function ContactPage() {
+  const [contactInfo, setContactInfo] = useState(null);
+  const [contactInfoError, setContactInfoError] = useState("");
+  const [serviceOptions, setServiceOptions] = useState([]);
+  const [serviceLoading, setServiceLoading] = useState(true);
+  const [serviceLoadError, setServiceLoadError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
+    companyName: "",
     service: "",
     budget: "",
     message: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    apiRequest("/contact-info")
+      .then((data) => setContactInfo(data.contactInfo))
+      .catch((error) => setContactInfoError(error instanceof Error ? error.message : "Contact information could not be loaded."));
+    apiRequest("/services")
+      .then((data) => setServiceOptions(Array.isArray(data.items) ? data.items : []))
+      .catch((error) => setServiceLoadError(error instanceof Error ? error.message : "Services could not be loaded."))
+      .finally(() => setServiceLoading(false));
+  }, []);
+
+  const displayedContactDetails = contactDetails.map((item) => {
+    if (item.title === "Email Us" && contactInfo?.email) {
+      return { ...item, value: contactInfo.email, href: `mailto:${contactInfo.email}` };
+    }
+    if (item.title === "Call Us" && contactInfo?.phone) {
+      return { ...item, value: contactInfo.phone, href: `tel:${contactInfo.phone.replace(/[^\d+]/g, "")}` };
+    }
+    if (item.title === "Our Location" && contactInfo?.address) {
+      return { ...item, value: contactInfo.address, href: "#" };
+    }
+    return item;
+  });
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
+    setSubmitError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
+    setSubmitError("");
 
-    // Frontend demonstration only.
-    // Connect this handler to your backend/API to send real enquiries.
-    setSubmitted(true);
+    try {
+      await submitContactEnquiry(formData);
 
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      service: "",
-      budget: "",
-      message: "",
-    });
+      setSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        companyName: "",
+        service: "",
+        budget: "",
+        message: "",
+      });
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Unable to submit your enquiry. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -107,7 +144,8 @@ export default function ContactPage() {
 
         <div className="mx-auto max-w-7xl">
 
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="max-w-4xl text-center lg:text-left">
 
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-5 py-2.5 text-sm font-semibold tracking-wide text-blue-200">
               <Sparkles size={16} />
@@ -121,12 +159,12 @@ export default function ContactPage() {
               </span>
             </h1>
 
-            <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+            <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl lg:mx-0">
               Have an idea, a challenge, or a project in mind? Let's connect
               and turn your vision into a powerful digital solution.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
               <a
                 href="#contact-form"
                 className="group inline-flex items-center gap-3 rounded-xl bg-blue-600 px-7 py-4 text-base font-bold text-white shadow-xl shadow-blue-600/30 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500"
@@ -146,7 +184,12 @@ export default function ContactPage() {
                 <ArrowRight size={19} />
               </a>
             </div>
+          </div>
 
+            <HeroImage
+              src="/images/heroes/contact-meeting.webp"
+              alt="Business professionals discussing a project during an office meeting"
+            />
           </div>
 
           {/* Hero bottom stats */}
@@ -212,7 +255,7 @@ export default function ContactPage() {
               </div>
 
               <div className="space-y-5">
-                {contactDetails.map((item, index) => {
+                {displayedContactDetails.map((item, index) => {
                   const Icon = item.icon;
 
                   return (
@@ -247,6 +290,11 @@ export default function ContactPage() {
                   );
                 })}
               </div>
+              {contactInfoError && (
+                <p role="status" className="mt-4 text-sm text-slate-500">
+                  Live contact details are unavailable. Showing the current contact information.
+                </p>
+              )}
 
               {/* Working hours */}
               <div className="dark-dynamic mt-7 rounded-2xl bg-[#07152f] p-7 text-white">
@@ -259,7 +307,7 @@ export default function ContactPage() {
 
                 <div className="mt-6 flex items-center justify-between border-b border-white/10 pb-4">
                   <span className="text-slate-300">Monday – Friday</span>
-                  <span className="font-semibold">Business Hours</span>
+                  <span className="font-semibold">{contactInfo?.businessHours || "Business Hours"}</span>
                 </div>
 
                 <div className="mt-4 flex items-center justify-between">
@@ -269,10 +317,11 @@ export default function ContactPage() {
                   </span>
                 </div>
 
-                <p className="mt-5 text-base leading-6 text-slate-400">
-                  Update these timings according to your company's actual
-                  availability.
-                </p>
+                {!contactInfo?.businessHours && (
+                  <p className="mt-5 text-base leading-6 text-slate-400">
+                    Contact us to confirm our current availability.
+                  </p>
+                )}
               </div>
 
               {/* Social links */}
@@ -283,7 +332,7 @@ export default function ContactPage() {
 
                 <div className="flex gap-3">
                   <a
-                    href="#"
+                    href={contactInfo?.socialLinks?.linkedin || "#"}
                     aria-label="LinkedIn"
                     className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all hover:border-blue-600 hover:bg-blue-600 hover:text-white"
                   >
@@ -291,7 +340,7 @@ export default function ContactPage() {
                   </a>
 
                   <a
-                    href="#"
+                    href={contactInfo?.socialLinks?.github || "#"}
                     aria-label="GitHub"
                     className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all hover:border-slate-900 hover:bg-slate-900 hover:text-white"
                   >
@@ -344,9 +393,7 @@ export default function ContactPage() {
                     </h4>
 
                     <p className="mt-3 leading-7 text-slate-600">
-                      Your form has been submitted in this frontend demo.
-                      Connect the form to your backend to receive real
-                      enquiries.
+                      Your enquiry has been received. Our team will be in touch soon.
                     </p>
 
                     <button
@@ -399,7 +446,7 @@ export default function ContactPage() {
 
                       <div>
                         <label className="mb-2 block text-sm font-bold text-slate-700">
-                          Phone Number
+                          Phone Number *
                         </label>
 
                         <input
@@ -408,6 +455,22 @@ export default function ContactPage() {
                           value={formData.phone}
                           onChange={handleChange}
                           placeholder="+91 XXXXX XXXXX"
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="mb-2 block text-sm font-bold text-slate-700">
+                          Company Name (optional)
+                        </label>
+                        <input
+                          type="text"
+                          name="companyName"
+                          value={formData.companyName}
+                          onChange={handleChange}
+                          maxLength={150}
+                          placeholder="Your company"
                           className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
                         />
                       </div>
@@ -426,12 +489,19 @@ export default function ContactPage() {
                         >
                           <option value="">Select a service</option>
 
-                          {services.map((service) => (
-                            <option key={service} value={service}>
-                              {service}
+                          {serviceOptions.map((service) => (
+                            <option key={service._id} value={service.title}>
+                              {service.title}
                             </option>
                           ))}
+                          <option value="Other">Other / Not sure</option>
                         </select>
+                        {serviceLoadError && (
+                          <p role="status" className="mt-2 text-xs text-slate-500">
+                            Service list unavailable; you can still choose Other.
+                          </p>
+                        )}
+                        {serviceLoading && <p className="mt-2 text-xs text-slate-500">Loading services...</p>}
                       </div>
 
                     </div>
@@ -475,14 +545,21 @@ export default function ContactPage() {
 
                     <button
                       type="submit"
+                      disabled={submitting}
                       className="group flex w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-7 py-5 text-base font-bold text-white shadow-xl shadow-blue-600/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700"
                     >
-                      Submit Your Enquiry
+                      {submitting ? "Sending..." : "Submit Your Enquiry"}
                       <Send
                         size={19}
                         className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
                       />
                     </button>
+
+                    {submitError && (
+                      <p role="alert" className="text-center text-sm font-medium text-red-600">
+                        {submitError}
+                      </p>
+                    )}
 
                     <p className="text-center text-xs leading-6 text-slate-400">
                       By submitting this form, you agree to be contacted

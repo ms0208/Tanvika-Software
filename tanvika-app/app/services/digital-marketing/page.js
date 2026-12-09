@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import CurrentYear from "../../components/current-year";
+import HeroImage from "../../components/hero-image";
+import ServiceApiStatus from "../../components/service-api-status";
+import { useServiceContent } from "../../../lib/use-service-content";
 import {
   ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp, Search,
   MousePointerClick, BarChart3, TrendingUp, Target, LineChart, Layers3,
@@ -132,6 +135,7 @@ function SectionLabel({ children, light = false }) {
 }
 
 export default function DigitalMarketingServicesPage() {
+  const { service: managedService, error: serviceError } = useServiceContent("digital-marketing");
   const [openFaq, setOpenFaq] = useState(0);
   const [form, setForm] = useState({
     name: "",
@@ -162,17 +166,20 @@ export default function DigitalMarketingServicesPage() {
           <div>
             <SectionLabel>Growth & performance marketing</SectionLabel>
             <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.7rem]">
-              Data-Driven Digital Marketing &
-              <span className="block bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
-                Programmatic Acquisition
-              </span>
+              {managedService?.title || (
+                <>
+                  Data-Driven Digital Marketing &
+                  <span className="block bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
+                    Programmatic Acquisition
+                  </span>
+                </>
+              )}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-base">
-              We unite scalable content systems, performance media, engineering
-              precision and measurable insights to turn attention into predictable
-              business growth. Build acquisition engines that produce accountable,
-              sustainable results.
+              {managedService?.description ||
+                "We unite scalable content systems, performance media, engineering precision and measurable insights to turn attention into predictable business growth. Build acquisition engines that produce accountable, sustainable results."}
             </p>
+            <ServiceApiStatus error={serviceError} />
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700">
                 Request a Growth Audit <ArrowRight size={16} />
@@ -188,45 +195,11 @@ export default function DigitalMarketingServicesPage() {
             </div>
           </div>
 
-          {/* Marketing dashboard visual */}
-          <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-200/70 to-cyan-100/70 blur-2xl" />
-            <div className="relative overflow-hidden rounded-2xl border border-white bg-white p-3 shadow-[0_30px_90px_-35px_rgba(37,99,235,0.4)]">
-              <div className="flex items-center justify-between border-b border-slate-100 px-3 py-3">
-                <div className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-rose-400" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /></div>
-                <span className="rounded-md bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-400">growth.analytics / overview</span>
-                <Activity size={15} className="text-blue-600" />
-              </div>
-              <div className="grid gap-3 p-3 sm:grid-cols-[1fr_0.8fr] sm:p-5">
-                <div className="rounded-xl bg-[#0C1830] p-4 text-white">
-                  <div className="flex items-center justify-between text-xs font-semibold text-cyan-200"><span>ACQUISITION OVERVIEW</span><span>LIVE</span></div>
-                  <p className="mt-7 text-3xl font-extrabold tracking-tight">Growth<span className="text-cyan-300">.</span></p>
-                  <p className="mt-1 text-xs text-slate-400">Performance at a glance</p>
-                  <div className="mt-8 flex h-24 items-end gap-2">
-                    {[32, 48, 39, 60, 52, 74, 65, 88, 72, 100, 82, 112].map((height, i) => <div key={i} style={{ height: `${height / 1.2}px` }} className="flex-1 rounded-t-sm bg-gradient-to-t from-blue-700 to-cyan-300 opacity-90" />)}
-                  </div>
-                  <div className="mt-4 flex justify-between text-xs text-slate-400"><span>WEEK 01</span><span>WEEK 12</span></div>
-                </div>
-                <div className="space-y-3">
-                  <div className="rounded-xl border border-slate-100 p-4">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-400"><span>CONVERSION RATE</span><TrendingUp size={14} className="text-emerald-500" /></div>
-                    <p className="mt-3 text-3xl font-extrabold text-slate-950">4.1x</p>
-                    <p className="mt-1 text-xs text-emerald-600">Illustrative performance metric</p>
-                  </div>
-                  <div className="rounded-xl border border-slate-100 p-4">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-400"><span>CHANNEL MIX</span><Layers3 size={14} className="text-blue-600" /></div>
-                    <div className="mt-4 space-y-3">
-                      {[["Organic", "78%"], ["Paid media", "62%"], ["Referral", "43%"]].map(([name, width]) => <div key={name}><div className="mb-1 flex justify-between text-xs font-semibold text-slate-600"><span>{name}</span><span>{width}</span></div><div className="h-1.5 rounded-full bg-slate-100"><div style={{ width }} className="h-full rounded-full bg-gradient-to-r from-blue-600 to-cyan-400" /></div></div>)}
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="mx-3 mb-3 flex items-center justify-between rounded-lg bg-blue-50 px-4 py-3 text-xs">
-                <span className="font-bold text-slate-600">Campaign intelligence</span>
-                <span className="flex items-center gap-1 font-bold text-emerald-600"><CircleCheck size={13} /> Tracking preview</span>
-              </div>
-            </div>
-          </div>
+          <HeroImage
+            src={managedService?.imageUrl || "/images/heroes/digital-marketing.webp"}
+            alt={`${managedService?.title || "Digital marketing"} service`}
+            unoptimized={managedService?.imageUrl?.startsWith("http")}
+          />
         </div>
       </section>
 

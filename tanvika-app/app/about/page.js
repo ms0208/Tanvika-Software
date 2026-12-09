@@ -2,7 +2,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import HeroImage from "../components/hero-image";
+import { apiRequest, submitContactEnquiry } from "../../lib/api";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -147,17 +149,28 @@ function SectionTitle({ children, light = false }) {
 }
 
 export default function AboutPage() {
+  const [pageContent, setPageContent] = useState(null);
+  const [pageContentError, setPageContentError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     discipline: "cloud",
     timeline: "immediate",
     objective: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [newsletter, setNewsletter] = useState("");
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+
+  useEffect(() => {
+    apiRequest("/content/about")
+      .then((data) => setPageContent(data.pageContent?.content ?? null))
+      .catch((error) => setPageContentError(error instanceof Error ? error.message : "About page content could not be loaded."));
+  }, []);
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -167,16 +180,30 @@ export default function AboutPage() {
     setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormData({
-      name: "",
-      email: "",
-      discipline: "cloud",
-      timeline: "immediate",
-      objective: "",
-    });
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      await submitContactEnquiry({
+        ...formData,
+        service: formData.discipline,
+        message: `Target timeline: ${formData.timeline}\n\n${formData.objective}`,
+      });
+      setSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        discipline: "cloud",
+        timeline: "immediate",
+        objective: "",
+      });
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Unable to submit your enquiry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleNewsletter = (e) => {
@@ -186,6 +213,19 @@ export default function AboutPage() {
       setNewsletter("");
     }
   };
+
+  const heroTitle =
+    typeof pageContent?.heroTitle === "string" && pageContent.heroTitle.trim()
+      ? pageContent.heroTitle
+      : "We are senior engineers, architects, and designers who build for";
+  const heroHighlight =
+    typeof pageContent?.heroHighlight === "string" && pageContent.heroHighlight.trim()
+      ? pageContent.heroHighlight
+      : "production.";
+  const heroDescription =
+    typeof pageContent?.heroDescription === "string" && pageContent.heroDescription.trim()
+      ? pageContent.heroDescription
+      : "Founded by senior systems architects who were tired of bloated agency layers, opaque account managers, and junior developers learning on client budgets. At Tanvika, you collaborate directly with practitioners who write code, architect distributed infrastructure, and take end-to-end responsibility.";
 
   return (
     <main className="overflow-hidden bg-[#f8faff] text-[#0b1c30]">
@@ -215,33 +255,30 @@ export default function AboutPage() {
 
           </div>
 
-          <div className="mb-14 grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
 
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-7">
 
               <h1 className="max-w-4xl text-[38px] font-extrabold leading-[1.12] tracking-[-0.055em] text-[#0b1c30] sm:text-5xl lg:text-[62px]">
 
-                We are senior engineers, architects, and designers who build for{" "}
+                {heroTitle}{" "}
 
                 <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
-                  production.
+                  {heroHighlight}
                 </span>
 
               </h1>
 
               <p className="mt-7 max-w-2xl text-[15px] leading-8 text-slate-600 sm:text-base">
-                Founded by senior systems architects who were tired of bloated
-                agency layers, opaque account managers, and junior developers
-                learning on client budgets. At Tanvika, you collaborate directly
-                with practitioners who write code, architect distributed
-                infrastructure, and take end-to-end responsibility.
+                {heroDescription}
               </p>
+              {pageContentError && (
+                <p role="status" className="mt-3 text-xs text-slate-500">
+                  Live About page content is unavailable; showing the current introduction.
+                </p>
+              )}
 
-            </div>
-
-            <div className="lg:col-span-4">
-
-              <div className="group relative overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-[0_20px_60px_-20px_rgba(37,99,235,0.18)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_28px_65px_-20px_rgba(37,99,235,0.25)]">
+              <div className="group relative mt-8 max-w-md overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-[0_20px_60px_-20px_rgba(37,99,235,0.18)]">
 
                 <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-blue-100/70 blur-3xl" />
 
@@ -278,56 +315,34 @@ export default function AboutPage() {
                 </div>
 
               </div>
-
             </div>
 
-          </div>
-
-          {/* Hero image */}
-
-          <div className="group relative overflow-hidden rounded-2xl border border-white/80 bg-[#0b1120] shadow-[0_30px_80px_-20px_rgba(15,23,42,0.3)]">
-
-            <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuATeKkRNjS5Esf7hGrp2BsO1H6--lZcV0XU9oh_Fs6kYbmGEq67hBVsjNWwZzVeOvPLdKFLXVdkZP-UclvSJccMAUmYoLpGlM_qkQrfLT2ngOTFlYpbvUDQ4sAln6a7BtF8P7xbmvL_SmXxbCla5L8hGfx18D8iyU0q6igy3rl3FkUcn0DN7wAldzDBsrvp256fMpWY0lhfbSOM1-RRWmE-hyo_9T39y7iVRHowplnp"
-              alt="Engineering team collaborating in a modern technology office"
-              className="h-[320px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.025] sm:h-[440px] lg:h-[530px]"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/95 via-[#0b1120]/10 to-transparent" />
-
-            <div className="absolute bottom-0 left-0 right-0 z-10 flex flex-col justify-between gap-5 p-5 sm:flex-row sm:items-end sm:p-8">
-
-              <div>
-
+            <div className="relative lg:col-span-5">
+              <HeroImage
+                src="/images/heroes/about-team.webp"
+                alt="Software engineers collaborating around a laptop in a modern technology office"
+              />
+              <div className="absolute inset-x-0 bottom-0 rounded-b-[1.75rem] bg-gradient-to-t from-[#0b1120]/95 via-[#0b1120]/75 to-transparent p-5 pt-20 text-white sm:p-7 sm:pt-24">
                 <div className="mb-2 flex items-center gap-2">
-
-                  <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-cyan-400" />
-
+                  <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
                   <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-300">
                     Daily Engineering Cadence
                   </span>
-
                 </div>
-
-                <h3 className="max-w-2xl text-lg font-bold leading-snug text-white sm:text-xl">
+                <h3 className="text-base font-bold leading-snug sm:text-lg">
                   Direct GitHub PR Dispatches & Live Architectural Walkthroughs
                 </h3>
-
+                <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs text-slate-200">
+                  {["TypeScript 5.6", "Go 1.23", "Kubernetes"].map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-md border border-white/10 bg-white/10 px-2.5 py-1.5 backdrop-blur-md"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              <div className="flex flex-wrap gap-2 font-mono text-xs text-slate-200">
-
-                {["TypeScript 5.6", "Go 1.23", "Kubernetes"].map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-md border border-white/10 bg-white/10 px-3 py-2 backdrop-blur-md"
-                  >
-                    {item}
-                  </span>
-                ))}
-
-              </div>
-
             </div>
 
           </div>
@@ -896,6 +911,21 @@ export default function AboutPage() {
 
                 </div>
 
+                <div>
+                  <label className="mb-2 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
+                    Phone Number *
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                    placeholder="+91 XXXXX XXXXX"
+                    className={inputClass}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                   <div>
@@ -981,10 +1011,11 @@ export default function AboutPage() {
 
                 <button
                   type="submit"
-                  className="group flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-sm font-bold text-white shadow-[0_8px_25px_-8px_rgba(37,99,235,0.6)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_-8px_rgba(37,99,235,0.65)]"
+                  disabled={submitting}
+                  className="group flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-sm font-bold text-white shadow-[0_8px_25px_-8px_rgba(37,99,235,0.6)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_-8px_rgba(37,99,235,0.65)] disabled:opacity-60"
                 >
 
-                  Request Senior Architecture Review
+                  {submitting ? "Sending..." : "Request Senior Architecture Review"}
 
                   <ArrowRight
                     size={17}
@@ -992,6 +1023,12 @@ export default function AboutPage() {
                   />
 
                 </button>
+
+                {submitError && (
+                  <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700">
+                    {submitError}
+                  </p>
+                )}
 
                 {submitted && (
                   <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-center text-sm font-semibold text-emerald-700">

@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 
-"use client";
-
+import HeroImage from "../components/hero-image";
+import { apiRequest } from "../../lib/api";
 import {
     ArrowRight,
     ArrowUpRight,
@@ -733,7 +734,7 @@ function IndustrySection({ industry, reverse = false }) {
                     </p>
 
                     <div className="mt-7 flex flex-wrap gap-2">
-                        {badges.map((badge) => (
+                        {(badges ?? []).map((badge) => (
                             <Badge key={badge} dark={dark}>
                                 {badge}
                             </Badge>
@@ -741,7 +742,7 @@ function IndustrySection({ industry, reverse = false }) {
                     </div>
 
                     <div className="mt-9 grid gap-4 sm:grid-cols-2">
-                        {features.map((feature) => (
+                        {(features ?? []).map((feature) => (
                             <FeatureCard
                                 key={feature.title}
                                 feature={feature}
@@ -788,7 +789,15 @@ function IndustrySection({ industry, reverse = false }) {
                                 }`}
                         />
                         <div className="relative transition duration-500 hover:-translate-y-2">
-                            <IndustryVisual type={visual} />
+                            {industry.imageUrl ? (
+                                <HeroImage
+                                    src={industry.imageUrl}
+                                    alt={`${title} industry`}
+                                    unoptimized={industry.imageUrl.startsWith("http")}
+                                />
+                            ) : (
+                                <IndustryVisual type={visual} />
+                            )}
                         </div>
                         <div
                             className={`absolute -bottom-5 -right-3 hidden rounded-xl border px-5 py-4 shadow-xl sm:block ${dark
@@ -867,6 +876,48 @@ function ComplianceCard({ item }) {
 }
 
 export default function IndustriesPage() {
+    const [industryRecords, setIndustryRecords] = useState([]);
+    const [industryLoading, setIndustryLoading] = useState(true);
+    const [industryError, setIndustryError] = useState("");
+
+    useEffect(() => {
+        let active = true;
+        apiRequest("/industries")
+            .then((response) => {
+                if (!active) return;
+                if (!Array.isArray(response.items)) {
+                    throw new Error("The industries API returned an invalid response.");
+                }
+                setIndustryRecords(response.items);
+            })
+            .catch((error) => {
+                if (active) {
+                    setIndustryError(
+                        error instanceof Error ? error.message : "Could not load industries."
+                    );
+                }
+            })
+            .finally(() => {
+                if (active) setIndustryLoading(false);
+            });
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    const publishedIndustries = industryRecords.map((item, index) => ({
+        ...item,
+        number: String(index + 1).padStart(2, "0"),
+        category: item.title.toUpperCase(),
+        badges: [],
+        features: [],
+        highlight: item.title,
+        highlightText: item.description,
+        visual: "finance",
+        dark: false,
+    }));
+
     return (
         <main className="w-full overflow-hidden bg-[#f8faff] font-sans">
 
@@ -878,6 +929,7 @@ export default function IndustriesPage() {
                 <div className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-indigo-600/10 blur-[120px]" />
 
                 <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
                     <div className="max-w-4xl">
                         <SectionLabel dark>
                             INDUSTRY SOLUTIONS & ENGINEERING EXPERTISE
@@ -929,6 +981,11 @@ export default function IndustriesPage() {
                                 SCALABLE DIGITAL SYSTEMS
                             </span>
                         </div>
+                    </div>
+                    <HeroImage
+                        src="/images/heroes/industries-network.webp"
+                        alt="Blue digital network connecting healthcare, finance, retail, and technology industries"
+                    />
                     </div>
 
                     {/* HERO METRICS */}
@@ -1012,13 +1069,36 @@ export default function IndustriesPage() {
 
             {/* INDUSTRY SECTIONS */}
 
-            {industries.map((industry, index) => (
-                <IndustrySection
-                    key={industry.number}
-                    industry={industry}
-                    reverse={index % 2 === 1}
-                />
-            ))}
+            {industryLoading ? (
+                <p role="status" className="bg-white py-10 text-center text-sm text-slate-500">
+                    Loading published industries...
+                </p>
+            ) : industryRecords.length > 0 ? (
+                publishedIndustries.map((industry, index) => (
+                    <IndustrySection
+                        key={industry._id}
+                        industry={industry}
+                        reverse={index % 2 === 1}
+                    />
+                ))
+            ) : industryError ? (
+                <>
+                    <p role="alert" className="bg-white py-4 text-center text-sm text-red-600">
+                        Published industries could not be loaded. Showing the existing page content.
+                    </p>
+                    {industries.map((industry, index) => (
+                        <IndustrySection
+                            key={industry.number}
+                            industry={industry}
+                            reverse={index % 2 === 1}
+                        />
+                    ))}
+                </>
+            ) : (
+                <p className="bg-white py-10 text-center text-sm text-slate-500">
+                    No industries have been published yet.
+                </p>
+            )}
 
             {/* COMPLIANCE SECTION */}
 

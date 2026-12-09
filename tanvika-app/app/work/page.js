@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import HeroImage from "../components/hero-image";
 
 import {
   Activity,
@@ -706,8 +707,12 @@ export default function WorkCaseStudiesPage() {
             </div>
 
             <div className="lg:col-span-4">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl backdrop-blur-xl">
-                <div className="mb-4 flex items-center justify-between">
+              <HeroImage
+                src="/images/heroes/work-code.webp"
+                alt="Software professional reviewing a digital project dashboard on a laptop"
+              />
+              <div className="relative mx-3 -mt-12 rounded-xl border border-white/10 bg-[#101d32]/95 p-5 shadow-xl backdrop-blur-xl">
+                <div className="mb-3 flex items-center justify-between">
                   <span className="text-xs font-bold tracking-widest text-slate-400">
                     AGGREGATE CLIENT VALUE
                   </span>

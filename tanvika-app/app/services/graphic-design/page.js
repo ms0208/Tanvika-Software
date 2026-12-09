@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import CurrentYear from "../../components/current-year";
+import HeroImage from "../../components/hero-image";
+import ServiceApiStatus from "../../components/service-api-status";
+import { useServiceContent } from "../../../lib/use-service-content";
 import {
     ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp, Palette,
     Component, Layers, Workflow, Box, Code2, ShieldCheck, Accessibility,
@@ -94,6 +97,7 @@ function Field({ label, children }) {
 const inputClass = "w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-normal normal-case tracking-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
 
 export default function BrandIdentityDesignPage() {
+    const { service: managedService, error: serviceError } = useServiceContent("graphic-design");
     const [openFaq, setOpenFaq] = useState(0);
     const [form, setForm] = useState({
         name: "", email: "", company: "", project: "Full Tokenized Design System",
@@ -120,13 +124,12 @@ export default function BrandIdentityDesignPage() {
                     <div>
                         <Eyebrow>Brand identity & UI / UX systems</Eyebrow>
                         <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.07] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.65rem]">
-                            Bespoke Brand Identity & Tokenized Design Systems
+                            {managedService?.title || "Bespoke Brand Identity & Tokenized Design Systems"}
                         </h1>
                         <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-base">
-                            We create distinctive brand identities and rigorous, accessible UI
-                            component systems that bridge the gap between Figma creativity
-                            and production code.
+                            {managedService?.description || "We create distinctive brand identities and rigorous, accessible UI component systems that bridge the gap between Figma creativity and production code."}
                         </p>
+                        <ServiceApiStatus error={serviceError} />
                         <div className="mt-7 grid max-w-xl grid-cols-3 gap-3 border-y border-blue-100 py-5">
                             {[["ACCESSIBILITY", "120+ WCAG AAA", "Modular Components"], ["DESIGN TOKENS", "100% Tokenized", "UI Basis & Variables"], ["CODE PARITY", "Zero Friction", "Developer Handoff"]].map(([label, value, sub]) => (
                                 <div key={label}><p className="text-xs font-bold uppercase tracking-wider text-blue-600">{label}</p><p className="mt-2 text-base font-extrabold text-slate-900 sm:text-base">{value}</p><p className="mt-1 text-xs text-slate-500">{sub}</p></div>
@@ -138,36 +141,11 @@ export default function BrandIdentityDesignPage() {
                         </div>
                     </div>
 
-                    {/* DESIGN STUDIO / TOKEN PREVIEW */}
-                    <div className="relative mx-auto w-full max-w-xl">
-                        <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-200/60 to-cyan-100/60 blur-2xl" />
-                        <div className="relative overflow-hidden rounded-2xl border border-white bg-white p-3 shadow-[0_30px_90px_-35px_rgba(37,99,235,.38)]">
-                            <div className="flex items-center justify-between border-b border-slate-100 px-2 pb-3 pt-1">
-                                <div className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-rose-400" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /></div>
-                                <span className="text-xs font-semibold text-slate-400">Live Studio Session / Design Tokens v2.4</span>
-                                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                            </div>
-                            <div className="relative flex min-h-48 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 p-5 sm:min-h-56">
-                                <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(37,99,235,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.15) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
-                                <div className="relative w-full max-w-sm rounded-xl border border-white bg-white/90 p-5 shadow-xl backdrop-blur">
-                                    <div className="flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-widest text-blue-700">Creative workspace</span><Sparkles size={15} className="text-blue-600" /></div>
-                                    <div className="mt-5 grid grid-cols-[1fr_0.8fr] gap-3">
-                                        <div className="space-y-2"><div className="h-3 w-4/5 rounded bg-slate-800" /><div className="h-2 w-full rounded bg-slate-200" /><div className="h-2 w-3/4 rounded bg-slate-200" /><div className="mt-4 flex gap-1.5">{["#2563EB", "#111827", "#22D3EE"].map((c) => <span key={c} style={{ backgroundColor: c }} className="h-7 flex-1 rounded-md" />)}</div></div>
-                                        <div className="rounded-lg bg-slate-100 p-3"><div className="flex h-full items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-cyan-400"><PenTool size={27} className="text-white" /></div></div>
-                                    </div>
-                                    <div className="mt-4 flex items-center justify-between"><span className="text-xs font-bold text-slate-500">DESIGN SYSTEM / 04</span><span className="rounded-full bg-blue-600 px-3 py-1.5 text-xs font-bold text-white">Tokenized</span></div>
-                                </div>
-                                <div className="absolute bottom-3 right-3 rounded-lg border border-white bg-white/95 px-3 py-2 shadow-lg"><p className="flex items-center gap-1.5 text-xs font-bold text-slate-800"><ShieldCheck size={12} className="text-blue-600" /> Design-to-Code Parity</p><p className="mt-1 text-xs text-slate-500">Consistent experiences from Figma variables to UI components</p></div>
-                            </div>
-                            <div className="mt-3 rounded-lg bg-[#0B172B] p-4 font-mono text-xs leading-5 text-cyan-200">
-                                <div className="mb-2 flex items-center justify-between text-slate-400"><span>tokens.config.json</span><span>SYNCED</span></div>
-                                <p><span className="text-blue-300">"color-primary"</span>: <span className="text-emerald-300">"#2563EB"</span>,</p>
-                                <p><span className="text-blue-300">"radius-card"</span>: <span className="text-emerald-300">"12px"</span>,</p>
-                                <p><span className="text-blue-300">"spacing-unit"</span>: <span className="text-emerald-300">"4px"</span>,</p>
-                                <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2"><span className="text-slate-400">Figma → Tailwind → React</span><span className="text-cyan-300">● Live sync</span></div>
-                            </div>
-                        </div>
-                    </div>
+                    <HeroImage
+                        src={managedService?.imageUrl || "/images/heroes/graphic-design.webp"}
+                        alt={`${managedService?.title || "Graphic design"} service`}
+                        unoptimized={managedService?.imageUrl?.startsWith("http")}
+                    />
                 </div>
             </section>
 

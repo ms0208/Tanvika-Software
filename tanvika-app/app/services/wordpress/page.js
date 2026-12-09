@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import CurrentYear from "../../components/current-year";
+import HeroImage from "../../components/hero-image";
+import ServiceApiStatus from "../../components/service-api-status";
+import { useServiceContent } from "../../../lib/use-service-content";
 import {
   ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp,
   Code2, Database, Gauge, Layers3, Zap, ShieldCheck, Globe2,
@@ -158,6 +161,7 @@ function MetricCard({ item }) {
 }
 
 export default function HeadlessWordPressPage() {
+  const { service: managedService, error: serviceError } = useServiceContent("wordpress");
   const [openFaq, setOpenFaq] = useState(-1);
   const [openStep, setOpenStep] = useState(-1);
   const [form, setForm] = useState({ name: "", email: "", website: "", traffic: "100k–500k monthly visits", goals: "" });
@@ -182,13 +186,18 @@ export default function HeadlessWordPressPage() {
           <div>
             <Eyebrow dark>Headless commerce & enterprise WordPress</Eyebrow>
             <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-[-.035em] sm:text-5xl lg:text-[3.5rem]">
-              Headless WordPress & <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">High-Scale WooCommerce</span>
+              {managedService?.title || (
+                <>
+                  Headless WordPress &{" "}
+                  <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">High-Scale WooCommerce</span>
+                </>
+              )}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-base">
-              Transform WordPress from a monolithic CMS into a high-performance,
-              decoupled content and commerce platform—engineered for speed,
-              resilience, and uncompromising scale.
+              {managedService?.description ||
+                "Transform WordPress from a monolithic CMS into a high-performance, decoupled content and commerce platform—engineered for speed, resilience, and uncompromising scale."}
             </p>
+            <ServiceApiStatus error={serviceError} />
             <div className="mt-7 flex flex-wrap gap-3">
               <PrimaryButton>Explore Architecture</PrimaryButton>
               <a href="#comparison" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-5 py-3 text-xs font-bold text-slate-200 transition hover:bg-white/10"><Code2 size={13} /> Compare legacy vs headless</a>
@@ -200,29 +209,11 @@ export default function HeadlessWordPressPage() {
             </div>
           </div>
 
-          {/* Architecture preview visual */}
-          <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -inset-5 rounded-[2rem] bg-blue-500/20 blur-2xl" />
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#111D30] p-3 shadow-[0_30px_90px_-35px_rgba(37,99,235,.55)]">
-              <div className="flex items-center justify-between border-b border-white/10 px-2 pb-3 pt-1"><div className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-rose-400" /><span className="h-2 w-2 rounded-full bg-amber-400" /><span className="h-2 w-2 rounded-full bg-emerald-400" /></div><span className="font-mono text-xs text-slate-400">TANVIKA / COMMERCE CONTROL PLANE</span><span className="rounded-full bg-emerald-400/10 px-2 py-1 font-mono text-xs text-emerald-300">● HEALTHY</span></div>
-              <div className="grid gap-3 p-3 sm:grid-cols-[.85fr_1.15fr]">
-                <div className="rounded-xl border border-white/10 bg-[#0B1424] p-3">
-                  <p className="font-mono text-xs uppercase tracking-widest text-cyan-300">Content layer</p>
-                  <div className="mt-4 rounded-lg border border-white/10 bg-[#14243A] p-3"><div className="flex items-center gap-2"><div className="rounded-md bg-blue-500/20 p-2 text-blue-300"><Database size={14} /></div><div><p className="text-xs font-bold">WordPress CMS</p><p className="text-xs text-slate-500">Editorial & content</p></div></div></div>
-                  <div className="my-2 flex justify-center text-cyan-300"><ArrowDownIcon /></div>
-                  <div className="rounded-lg border border-cyan-300/20 bg-cyan-300/[0.06] p-3"><div className="flex items-center gap-2"><div className="rounded-md bg-cyan-300/10 p-2 text-cyan-200"><Code2 size={14} /></div><div><p className="text-xs font-bold">WPGraphQL API</p><p className="text-xs text-slate-500">Typed data contracts</p></div></div></div>
-                  <div className="my-2 flex justify-center text-cyan-300"><ArrowDownIcon /></div>
-                  <div className="rounded-lg border border-white/10 bg-[#14243A] p-3"><div className="flex items-center gap-2"><div className="rounded-md bg-indigo-400/10 p-2 text-indigo-300"><Layers3 size={14} /></div><div><p className="text-xs font-bold">Next.js Frontend</p><p className="text-xs text-slate-500">ISR · Edge rendering</p></div></div></div>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-[#0B1424] p-3">
-                  <div className="flex items-center justify-between"><p className="font-mono text-xs uppercase tracking-widest text-cyan-300">Storefront telemetry</p><Activity size={13} className="text-emerald-300" /></div>
-                  <div className="mt-3 grid grid-cols-2 gap-2">{[["99.9%", "Availability"], ["<400ms", "API response"], ["10k+", "Sessions"], ["0.8s", "LCP target"]].map(([v, l]) => <div key={l} className="rounded-lg bg-[#14243A] p-2"><p className="text-base font-extrabold text-white">{v}</p><p className="mt-1 text-xs text-slate-400">{l}</p></div>)}</div>
-                  <div className="mt-3 rounded-lg border border-white/10 bg-[#14243A] p-3"><div className="flex items-center justify-between text-xs"><span className="font-bold">Edge delivery</span><span className="text-emerald-300">Operational</span></div><div className="mt-3 flex h-12 items-end gap-1">{[32,45,40,60,52,72,65,90,74,100,86,95].map((v,i)=><div key={i} style={{height:`${v}%`}} className={`flex-1 rounded-t-sm ${i>8?"bg-cyan-300":"bg-blue-600"}`}/>)}</div><div className="mt-2 flex justify-between font-mono text-xs text-slate-500"><span>ORIGIN</span><span>EDGE CACHE</span><span>USER</span></div></div>
-                  <div className="mt-3 rounded-lg bg-[#14243A] p-3 font-mono text-xs leading-5 text-cyan-200"><p className="text-slate-500">// delivery pipeline</p><p>content.fetch() <span className="text-emerald-300">✓</span></p><p>cache.revalidate() <span className="text-emerald-300">✓</span></p><p>storefront.render() <span className="text-emerald-300">✓</span></p></div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <HeroImage
+            src={managedService?.imageUrl || "/images/heroes/wordpress-commerce.webp"}
+            alt={`${managedService?.title || "WordPress and WooCommerce"} service`}
+            unoptimized={managedService?.imageUrl?.startsWith("http")}
+          />
         </div>
       </section>
 
@@ -327,8 +318,4 @@ export default function HeadlessWordPressPage() {
       </section>
     </main>
   );
-}
-
-function ArrowDownIcon() {
-  return <ArrowRight size={13} className="rotate-90" />;
 }

@@ -1,8 +1,11 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import HeroImage from "./components/hero-image";
+import { apiRequest, submitContactEnquiry } from "../lib/api";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -22,66 +25,13 @@ import {
   Play,
   TrendingUp,
   Building2,
-  GraduationCap,
-  HeartPulse,
-  ShoppingBag,
-  Landmark,
-  Factory,
-  Truck,
-  Plane,
 } from "lucide-react";
 
 /* --------------------------------
    DATA
 --------------------------------- */
 
-const services = [
-  {
-    number: "01",
-    icon: Code2,
-    title: "Web & Cloud Platforms",
-    description:
-      "Modern web applications, scalable architectures and cloud-native platforms engineered for performance, reliability and growth.",
-    tags: ["Web Applications", "Cloud Infrastructure", "API Development"],
-    href: "/services/web-development",
-  },
-  {
-    number: "02",
-    icon: TrendingUp,
-    title: "Digital Marketing & SEO",
-    description:
-      "Data-driven digital strategies that improve search visibility, generate qualified leads and accelerate business growth.",
-    tags: ["SEO Strategy", "Performance Marketing", "Analytics"],
-    href: "/services/digital-marketing",
-  },
-  {
-    number: "03",
-    icon: Palette,
-    title: "Graphic Design & UI Systems",
-    description:
-      "Distinctive brand identities and intuitive digital experiences designed to connect with customers and strengthen your brand.",
-    tags: ["UI/UX Design", "Brand Identity", "Design Systems"],
-    href: "/services/graphic-design",
-  },
-  {
-    number: "04",
-    icon: Bot,
-    title: "AI Agents & Chatbots",
-    description:
-      "Intelligent AI agents and conversational systems that automate workflows and make business operations smarter.",
-    tags: ["AI Automation", "AI Chatbots", "LLM Integration"],
-    href: "/services/ai-agents",
-  },
-  {
-    number: "05",
-    icon: Layers3,
-    title: "WordPress & WooCommerce",
-    description:
-      "Flexible WordPress websites and e-commerce platforms built to deliver excellent user experiences and easy management.",
-    tags: ["WordPress", "WooCommerce", "Custom Themes"],
-    href: "/services/wordpress",
-  },
-];
+const serviceIcons = [Code2, TrendingUp, Palette, Bot, Layers3];
 
 const advantages = [
   {
@@ -107,42 +57,6 @@ const advantages = [
     description:
       "We build maintainable software with scalable architecture, thoughtful testing and security-conscious engineering practices.",
     metric: "Quality focused",
-  },
-];
-
-const projects = [
-  {
-    category: "FULL-STACK DEVELOPMENT",
-    title: "High-Performance Trading Platform",
-    description:
-      "A modern trading experience with streamlined workflows, real-time information and a responsive user interface.",
-    result: "3.4x",
-    resultLabel: "Faster workflows",
-    second: "200k+",
-    secondLabel: "Data points",
-    tech: ["Next.js", "Node.js", "MongoDB"],
-  },
-  {
-    category: "AI & AUTOMATION",
-    title: "Customer Intelligence AI Platform",
-    description:
-      "An intelligent customer support and automation platform designed to improve response quality and operational efficiency.",
-    result: "68%",
-    resultLabel: "Less manual work",
-    second: "<1.1s",
-    secondLabel: "Response time",
-    tech: ["AI Agents", "Python", "APIs"],
-  },
-  {
-    category: "E-COMMERCE",
-    title: "Headless WooCommerce Experience",
-    description:
-      "A high-conversion commerce experience with flexible product discovery and a seamless shopping journey.",
-    result: "+42%",
-    resultLabel: "Conversion uplift",
-    second: "4.1k",
-    secondLabel: "Monthly orders",
-    tech: ["WordPress", "React", "WooCommerce"],
   },
 ];
 
@@ -178,89 +92,6 @@ const process = [
     description:
       "We deploy, monitor and continuously improve your digital product after launch.",
     time: "Ongoing",
-  },
-];
-
-const testimonials = [
-  {
-    name: "Product Manager",
-    company: "Technology Company",
-    initials: "PM",
-    quote:
-      "The team brought excellent technical clarity to our project. Communication was transparent, and the delivery process was structured from the beginning.",
-  },
-  {
-    name: "Technology Lead",
-    company: "Enterprise Business",
-    initials: "TL",
-    quote:
-      "We appreciated the engineering-first approach. The solution was thoughtfully designed, scalable and aligned with our business requirements.",
-  },
-  {
-    name: "Business Founder",
-    company: "Digital Commerce",
-    initials: "BF",
-    quote:
-      "A collaborative team with a strong focus on execution. They understood our goals and helped turn our product vision into a practical solution.",
-  },
-];
-
-const industries = [
-  {
-    title: "Technology & SaaS",
-    description:
-      "Scalable digital platforms and intelligent software solutions.",
-    icon: Building2,
-    number: "01",
-  },
-  {
-    title: "Education & EdTech",
-    description:
-      "Modern learning experiences built for the next generation.",
-    icon: GraduationCap,
-    number: "02",
-  },
-  {
-    title: "Healthcare",
-    description:
-      "Connected healthcare experiences powered by technology.",
-    icon: HeartPulse,
-    number: "03",
-  },
-  {
-    title: "E-commerce & Retail",
-    description:
-      "Digital shopping experiences that drive business growth.",
-    icon: ShoppingBag,
-    number: "04",
-  },
-  {
-    title: "Finance & FinTech",
-    description:
-      "Secure and efficient financial technology solutions.",
-    icon: Landmark,
-    number: "05",
-  },
-  {
-    title: "Manufacturing",
-    description:
-      "Smarter operations through automation and digital systems.",
-    icon: Factory,
-    number: "06",
-  },
-  {
-    title: "Logistics",
-    description:
-      "Connected supply chains and intelligent logistics platforms.",
-    icon: Truck,
-    number: "07",
-  },
-  {
-    title: "Travel & Hospitality",
-    description:
-      "Seamless digital journeys for modern travelers.",
-    icon: Plane,
-    number: "08",
   },
 ];
 
@@ -471,14 +302,45 @@ function DashboardPreview() {
    HERO SECTION
 --------------------------------- */
 
-function Hero() {
+function Hero({ content, error }) {
+  const textValue = (value, fallback) =>
+    typeof value === "string" && value.trim() ? value : fallback;
+  const heroTitle = textValue(
+    content?.heroTitle,
+    "We engineer digital products and software platforms that drive",
+  );
+  const heroHighlight = textValue(content?.heroHighlight, "real business growth.");
+  const heroDescription = textValue(
+    content?.heroDescription,
+    "Tanvika Software partners with ambitious startups and modern enterprises to build custom web applications, scalable cloud infrastructure, intelligent workflows and next-generation digital systems.",
+  );
+  const primaryCtaLabel = textValue(content?.primaryCtaLabel, "Book a Project");
+  const secondaryCtaLabel = textValue(content?.secondaryCtaLabel, "Explore Solutions");
+  const heroImage =
+    typeof content?.heroImageUrl === "string" &&
+    (content.heroImageUrl.startsWith("/") || content.heroImageUrl.startsWith("https://") || content.heroImageUrl.startsWith("http://"))
+      ? content.heroImageUrl
+      : "/images/heroes/home-cloud.webp";
+  const primaryCtaUrl =
+    typeof content?.primaryCtaUrl === "string" && content.primaryCtaUrl.startsWith("/")
+      ? content.primaryCtaUrl
+      : "/contact";
+  const stats = Array.isArray(content?.stats)
+    ? content.stats.filter(
+        (item) =>
+          item &&
+          typeof item.value === "string" &&
+          typeof item.label === "string",
+      )
+    : [];
   return (
-    <section className="relative overflow-hidden bg-[#f8faff]">
-      <div className="pointer-events-none absolute -left-48 top-10 h-[500px] w-[500px] rounded-full bg-blue-200/40 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-48 top-0 h-[450px] w-[450px] rounded-full bg-cyan-100/60 blur-[120px]" />
+    <section className="careers-dynamic relative overflow-hidden">
+      <div className="careers-orb pointer-events-none absolute -left-48 top-10 h-[500px] w-[500px] rounded-full bg-blue-200/40 blur-[120px]" />
+      <div className="careers-orb careers-orb-right pointer-events-none absolute -right-48 top-0 h-[450px] w-[450px] rounded-full bg-cyan-100/60 blur-[120px]" />
 
       <div className="relative mx-auto max-w-[1280px] px-5 pb-24 pt-20 sm:px-8 sm:pt-28 lg:px-10 lg:pb-28">
-        <div className="mx-auto max-w-5xl text-center">
+      <div className="grid items-center gap-8 md:grid-cols-[1.05fr_.95fr] lg:gap-16">
+          <div>
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-5 py-2.5 shadow-sm">
             <Sparkles size={16} className="text-blue-600" />
             <span className="text-[11px] font-bold uppercase tracking-[1.5px] text-slate-600 sm:text-xs">
@@ -486,28 +348,30 @@ function Hero() {
             </span>
           </div>
 
-          <h1 className="text-[38px] font-bold leading-[1.15] tracking-[-1.8px] text-[#0b1c30] sm:text-5xl md:text-6xl lg:text-[68px] lg:leading-[1.12]">
-            We engineer digital products and software platforms that drive{" "}
+          <h1 className="text-[38px] font-bold leading-[1.15] tracking-[-1.8px] text-[#0b1c30] sm:text-5xl md:text-4xl lg:text-5xl xl:text-[68px] xl:leading-[1.12]">
+            {heroTitle}{" "}
             <span className="bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-500 bg-clip-text text-transparent">
-              real business growth.
+              {heroHighlight}
             </span>
           </h1>
 
-          <p className="mx-auto mt-8 max-w-3xl text-base leading-8 text-slate-500 sm:text-lg sm:leading-9">
-            Tanvika Software partners with ambitious startups and modern
-            enterprises to build custom web applications, scalable cloud
-            infrastructure, intelligent workflows and next-generation digital
-            systems.
+          <p className="mt-8 max-w-3xl text-base leading-8 text-slate-500 sm:text-lg sm:leading-9">
+            {heroDescription}
           </p>
+          {error && (
+            <p role="status" className="mt-3 text-sm text-slate-500">
+              Homepage settings are currently unavailable; displaying the existing page introduction.
+            </p>
+          )}
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <PrimaryButton href="/contact">Book a Project</PrimaryButton>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <PrimaryButton href={primaryCtaUrl}>{primaryCtaLabel}</PrimaryButton>
 
             <Link
               href="/portfolio"
               className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-lg border border-blue-200 bg-white px-7 py-3.5 text-[15px] font-bold text-blue-700 transition-all hover:-translate-y-1 hover:border-blue-400 hover:bg-blue-50"
             >
-              Explore Solutions
+              {secondaryCtaLabel}
               <ArrowRight
                 size={19}
                 className="transition-transform group-hover:translate-x-1"
@@ -516,19 +380,17 @@ function Hero() {
           </div>
         </div>
 
-        <div className="mt-20 sm:mt-24">
-          <DashboardPreview />
+        <HeroImage
+          src={heroImage}
+          unoptimized={heroImage.startsWith("http")}
+          alt="White cloud computing concept with blue data charts and connected systems"
+        />
         </div>
 
-        <div className="mx-auto mt-20 grid max-w-5xl grid-cols-2 gap-6 rounded-2xl border border-blue-100/80 bg-white/80 p-7 shadow-[0_12px_45px_rgba(37,99,235,0.04)] backdrop-blur-md sm:grid-cols-4 sm:gap-8 sm:p-9">
-          {[
-            ["120+", "Projects Delivered"],
-            ["99.8%", "Platform Reliability"],
-            ["35+", "Technology Experts"],
-            ["$140M+", "Client Business Impact"],
-          ].map((item, index) => (
+        <div className="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-6 rounded-2xl border border-blue-100/80 bg-white/80 p-7 shadow-[0_12px_45px_rgba(37,99,235,0.04)] backdrop-blur-md sm:grid-cols-4 sm:gap-8 sm:p-9">
+          {stats.map((item, index) => (
             <div
-              key={item[0]}
+              key={`${item.value}-${item.label}`}
               className={
                 index % 2 === 1
                   ? "sm:border-l sm:border-slate-100 sm:pl-8"
@@ -536,13 +398,17 @@ function Hero() {
               }
             >
               <h3 className="text-3xl font-bold tracking-tight text-blue-700 sm:text-4xl">
-                {item[0]}
+                {item.value}
               </h3>
               <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400 sm:text-xs">
-                {item[1]}
+                {item.label}
               </p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-20 sm:mt-24">
+          <DashboardPreview />
         </div>
       </div>
     </section>
@@ -553,7 +419,7 @@ function Hero() {
    SERVICES
 --------------------------------- */
 
-function ServicesSection() {
+function ServicesSection({ items, loading, error }) {
   return (
     <section className="bg-white py-24 sm:py-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
@@ -572,13 +438,28 @@ function ServicesSection() {
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => {
-            const Icon = service.icon;
+          {loading ? (
+            <p role="status" className="md:col-span-2 lg:col-span-3 text-center text-sm text-slate-500">
+              Loading services...
+            </p>
+          ) : error ? (
+            <p role="alert" className="md:col-span-2 lg:col-span-3 text-center text-sm text-red-600">
+              {error}
+            </p>
+          ) : items.length === 0 ? (
+            <p className="md:col-span-2 lg:col-span-3 text-center text-sm text-slate-500">
+              Service information will appear here when available.
+            </p>
+          ) : items.map((service, index) => {
+            const Icon = serviceIcons[index % serviceIcons.length];
+            const serviceNumber = service.number || String(index + 1).padStart(2, "0");
+            const href = service.href || `/services/${service.slug}`;
+            const tags = service.tags || service.features || [];
 
             return (
               <Link
-                key={service.number}
-                href={service.href}
+                key={service._id || service.slug}
+                href={href}
                 className="group relative flex min-h-[310px] flex-col overflow-hidden rounded-xl border border-blue-100/80 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-[0_20px_50px_rgba(37,99,235,0.10)] sm:p-8"
               >
                 <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-blue-50 opacity-0 blur-2xl transition group-hover:opacity-100" />
@@ -588,7 +469,7 @@ function ServicesSection() {
                     <Icon size={26} />
                   </span>
                   <span className="text-sm font-semibold text-slate-300">
-                    {service.number}
+                    {serviceNumber}
                   </span>
                 </div>
 
@@ -601,7 +482,7 @@ function ServicesSection() {
                 </p>
 
                 <div className="relative mt-5 flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
+                  {tags.map((tag) => (
                     <span
                       key={tag}
                       className="rounded-md border border-slate-100 bg-slate-50 px-3 py-2 text-[10px] font-semibold text-slate-500"
@@ -699,8 +580,8 @@ function AdvantagesSection() {
    DYNAMIC CLIENT PROJECTS
 --------------------------------- */
 
-function ProjectsSection() {
-  const repeatedProjects = [...projects, ...projects];
+function ProjectsSection({ items, loading, error }) {
+  const repeatedProjects = items.length ? [...items, ...items] : [];
 
   return (
     <section className="relative overflow-hidden bg-white py-24 sm:py-28">
@@ -729,14 +610,30 @@ function ProjectsSection() {
         </div>
       </div>
 
-      <div className="group relative mt-14 overflow-hidden">
+      {loading ? (
+        <p role="status" className="mt-14 text-center text-sm text-slate-500">Loading projects...</p>
+      ) : error ? (
+        <p role="alert" className="mt-14 text-center text-sm text-red-600">{error}</p>
+      ) : items.length === 0 ? (
+        <p className="mt-14 text-center text-sm text-slate-500">Featured projects will appear here when available.</p>
+      ) : <div className="group relative mt-14 overflow-hidden">
         <div className="flex w-max animate-[projectMarquee_45s_linear_infinite] gap-6 px-5 group-hover:[animation-play-state:paused]">
           {repeatedProjects.map((project, index) => (
             <article
-              key={`${project.title}-${index}`}
+              key={`${project.slug}-${index}`}
               className="group/card w-[310px] shrink-0 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_12px_40px_rgba(16,46,96,0.06)] transition-all duration-500 hover:-translate-y-3 hover:border-blue-300 hover:shadow-[0_25px_60px_rgba(37,99,235,0.14)] sm:w-[390px]"
             >
               <div className="relative flex h-60 items-center justify-center overflow-hidden bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200">
+                {project.imageUrl && (
+                  <Image
+                    src={project.imageUrl}
+                    alt={`${project.title} project preview`}
+                    fill
+                    unoptimized={project.imageUrl.startsWith("http")}
+                    sizes="(max-width: 640px) 310px, 390px"
+                    className="object-cover"
+                  />
+                )}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(37,99,235,0.18),transparent_65%)] transition-transform duration-700 group-hover/card:scale-125" />
 
                 <div className="relative w-[78%] rounded-xl border border-white bg-white/85 p-4 shadow-xl backdrop-blur-lg transition-transform duration-500 group-hover/card:scale-105">
@@ -783,7 +680,7 @@ function ProjectsSection() {
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tech.map((tag) => (
+                  {(project.technologies ?? []).map((tag) => (
                     <span
                       key={tag}
                       className="rounded-md border border-blue-100 bg-blue-50/70 px-3 py-2 text-[10px] font-semibold text-blue-700"
@@ -793,28 +690,8 @@ function ProjectsSection() {
                   ))}
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5">
-                  <div>
-                    <p className="text-3xl font-bold text-blue-700">
-                      {project.result}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {project.resultLabel}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-3xl font-bold text-[#102e60]">
-                      {project.second}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {project.secondLabel}
-                    </p>
-                  </div>
-                </div>
-
                 <Link
-                  href="/portfolio"
+                  href={`/portfolio?project=${encodeURIComponent(project.slug)}`}
                   className="mt-5 flex items-center justify-between border-t border-slate-100 pt-5 text-sm font-bold text-blue-700"
                 >
                   Explore Case Study
@@ -830,7 +707,7 @@ function ProjectsSection() {
 
         <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent sm:w-32" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent sm:w-32" />
-      </div>
+      </div>}
 
       <p className="mt-10 text-center text-xs font-semibold uppercase tracking-widest text-slate-400">
         Hover over projects to pause the animation
@@ -924,8 +801,8 @@ function ProcessSection() {
    INDUSTRIES
 --------------------------------- */
 
-function IndustriesSection() {
-  const repeatedIndustries = [...industries, ...industries];
+function IndustriesSection({ items, loading, error }) {
+  const repeatedIndustries = items.length ? [...items, ...items] : [];
 
   return (
     <section className="relative overflow-hidden bg-[#f7faff] py-24 md:py-32">
@@ -941,24 +818,28 @@ function IndustriesSection() {
         />
       </div>
 
-      <div className="group relative overflow-hidden">
+      {loading ? (
+        <p role="status" className="text-center text-sm text-slate-500">Loading industries...</p>
+      ) : error ? (
+        <p role="alert" className="text-center text-sm text-red-600">{error}</p>
+      ) : items.length === 0 ? (
+        <p className="text-center text-sm text-slate-500">Industry solutions will appear here when available.</p>
+      ) : <div className="group relative overflow-hidden">
         <div className="flex w-max animate-[industryScroll_35s_linear_infinite] gap-6 px-3 group-hover:[animation-play-state:paused]">
           {repeatedIndustries.map((industry, index) => {
-            const Icon = industry.icon;
-
             return (
               <div
-                key={`${industry.number}-${index}`}
+                key={`${industry.slug}-${index}`}
                 className="group/card relative flex w-[290px] shrink-0 flex-col justify-between overflow-hidden rounded-[28px] border border-blue-100 bg-white p-7 shadow-[0_12px_40px_rgba(16,46,96,0.06)] transition-all duration-500 hover:-translate-y-3 hover:border-blue-300 hover:shadow-[0_25px_60px_rgba(37,99,235,0.14)] md:w-[340px] md:p-9"
               >
                 <div>
                   <div className="mb-10 flex items-center justify-between">
                     <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-200 transition-transform duration-500 group-hover/card:rotate-6 group-hover/card:scale-110">
-                      <Icon size={30} strokeWidth={1.8} />
+                      <Building2 size={30} strokeWidth={1.8} />
                     </div>
 
                     <span className="text-sm font-semibold tracking-widest text-slate-300">
-                      {industry.number}
+                      {String(index % items.length + 1).padStart(2, "0")}
                     </span>
                   </div>
 
@@ -989,7 +870,7 @@ function IndustriesSection() {
 
         <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#f7faff] to-transparent md:w-32" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#f7faff] to-transparent md:w-32" />
-      </div>
+      </div>}
 
       <div className="relative mt-12 flex items-center justify-center gap-3 text-sm font-medium text-slate-400">
         <span className="h-px w-10 bg-slate-300" />
@@ -1004,8 +885,8 @@ function IndustriesSection() {
    DYNAMIC TESTIMONIALS
 --------------------------------- */
 
-function TestimonialsSection() {
-  const repeatedTestimonials = [...testimonials, ...testimonials];
+function TestimonialsSection({ items, loading, error }) {
+  const repeatedTestimonials = items.length ? [...items, ...items] : [];
 
   return (
     <section className="relative overflow-hidden bg-[#f4f8ff] py-24 sm:py-28">
@@ -1022,7 +903,13 @@ function TestimonialsSection() {
         />
       </div>
 
-      <div className="group relative mt-16 overflow-hidden">
+      {loading ? (
+        <p role="status" className="mt-16 text-center text-sm text-slate-500">Loading testimonials...</p>
+      ) : error ? (
+        <p role="alert" className="mt-16 text-center text-sm text-red-600">{error}</p>
+      ) : items.length === 0 ? (
+        <p className="mt-16 text-center text-sm text-slate-500">Client testimonials will appear here when available.</p>
+      ) : <div className="group relative mt-16 overflow-hidden">
         <div className="flex w-max animate-[reviewMarquee_38s_linear_infinite] gap-6 px-5 group-hover:[animation-play-state:paused]">
           {repeatedTestimonials.map((item, index) => (
             <article
@@ -1056,7 +943,7 @@ function TestimonialsSection() {
 
               <div className="relative mt-9 flex items-center gap-4 border-t border-slate-100 pt-6">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-lg font-bold text-white shadow-lg shadow-blue-200 transition-transform duration-500 group-hover:scale-105">
-                  {item.initials}
+                  {item.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
                 </div>
 
                 <div>
@@ -1065,7 +952,7 @@ function TestimonialsSection() {
                   </h3>
 
                   <p className="mt-1 text-xs font-medium text-slate-400">
-                    {item.company}
+                    {[item.designation, item.company].filter(Boolean).join(" · ")}
                   </p>
 
                   <div className="mt-2 flex items-center gap-1.5">
@@ -1084,7 +971,7 @@ function TestimonialsSection() {
 
         <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#f4f8ff] to-transparent sm:w-32" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#f4f8ff] to-transparent sm:w-32" />
-      </div>
+      </div>}
 
       <p className="relative mt-10 text-center text-xs font-semibold uppercase tracking-widest text-slate-400">
         Hover over reviews to pause the animation
@@ -1097,17 +984,20 @@ function TestimonialsSection() {
    CONTACT FORM
 --------------------------------- */
 
-function ContactSection() {
+function ContactSection({ services }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    company: "",
+    phone: "",
+    companyName: "",
     service: "",
     budget: "",
     message: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const handleChange = (event) => {
     setFormData((previous) => ({
@@ -1116,20 +1006,27 @@ function ContactSection() {
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-
-    const subject = encodeURIComponent(
-      `Project Inquiry - ${formData.name}`
-    );
-
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company}\nService: ${formData.service}\nBudget: ${formData.budget}\n\nProject Details:\n${formData.message}`
-    );
-
-    window.location.href = `mailto:info@tanvikasoftware.com?subject=${subject}&body=${body}`;
-
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      await submitContactEnquiry(formData);
+      setSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        companyName: "",
+        service: "",
+        budget: "",
+        message: "",
+      });
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Unable to submit your enquiry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputClass =
@@ -1166,12 +1063,11 @@ function ContactSection() {
               />
 
               <h3 className="mt-4 text-xl font-bold text-slate-800">
-                Your email draft is ready!
+                Your enquiry was received!
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                Please send the email from your email application to complete
-                your inquiry.
+                Our team will be in touch soon.
               </p>
             </div>
           ) : (
@@ -1203,10 +1099,23 @@ function ContactSection() {
                 </label>
 
                 <label className="text-sm font-bold text-slate-700">
-                  Company Name
+                  Phone Number *
                   <input
-                    name="company"
-                    value={formData.company}
+                    required
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+91 XXXXX XXXXX"
+                    className={inputClass}
+                  />
+                </label>
+
+                <label className="text-sm font-bold text-slate-700">
+                  Company Name (optional)
+                  <input
+                    name="companyName"
+                    value={formData.companyName}
                     onChange={handleChange}
                     placeholder="Your company"
                     className={inputClass}
@@ -1223,11 +1132,9 @@ function ContactSection() {
                     className={inputClass}
                   >
                     <option value="">Select a service</option>
-                    <option>Web Development</option>
-                    <option>Digital Marketing & SEO</option>
-                    <option>Graphic Design & UI/UX</option>
-                    <option>AI Agents & Chatbots</option>
-                    <option>WordPress & WooCommerce</option>
+                    {services.map((service) => (
+                      <option key={service._id} value={service.title}>{service.title}</option>
+                    ))}
                     <option>Other</option>
                   </select>
                 </label>
@@ -1272,15 +1179,17 @@ function ContactSection() {
 
                 <button
                   type="submit"
-                  className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:shadow-xl sm:w-auto"
+                  disabled={submitting}
+                  className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:shadow-xl disabled:opacity-60 sm:w-auto"
                 >
-                  Send Project Inquiry
+                  {submitting ? "Sending..." : "Send Project Inquiry"}
                   <Send
                     size={17}
                     className="transition-transform group-hover:translate-x-1"
                   />
                 </button>
               </div>
+              {submitError && <p role="alert" className="mt-4 text-center text-sm text-red-600">{submitError}</p>}
             </form>
           )}
         </div>
@@ -1294,16 +1203,87 @@ function ContactSection() {
 --------------------------------- */
 
 export default function HomePage() {
+  const [contentData, setContentData] = useState({
+    home: null,
+    services: [],
+    industries: [],
+    portfolio: [],
+    testimonials: [],
+  });
+  const [contentErrors, setContentErrors] = useState({});
+  const [contentLoading, setContentLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    const keys = ["home", "services", "industries", "portfolio", "testimonials"];
+    const paths = ["/content/home", "/services", "/industries", "/portfolio", "/testimonials"];
+
+    Promise.allSettled(paths.map((path) => apiRequest(path))).then((results) => {
+      if (!active) return;
+      const nextData = {
+        home: null,
+        services: [],
+        industries: [],
+        portfolio: [],
+        testimonials: [],
+      };
+      const nextErrors = {};
+
+      results.forEach((result, index) => {
+        const key = keys[index];
+        if (result.status === "rejected") {
+          nextErrors[key] =
+            result.reason instanceof Error
+              ? result.reason.message
+              : `Could not load ${key} content.`;
+          return;
+        }
+
+        if (key === "home") {
+          nextData.home = result.value.pageContent?.content ?? null;
+        } else if (Array.isArray(result.value.items)) {
+          nextData[key] = result.value.items;
+        } else {
+          nextErrors[key] = `The ${key} API returned an invalid response.`;
+        }
+      });
+
+      setContentData(nextData);
+      setContentErrors(nextErrors);
+      setContentLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="overflow-hidden">
-      <Hero />
-      <ServicesSection />
+      <Hero content={contentData.home} error={contentErrors.home} />
+      <ServicesSection
+        items={contentData.services}
+        loading={contentLoading}
+        error={contentErrors.services}
+      />
       <AdvantagesSection />
-      <ProjectsSection />
+      <ProjectsSection
+        items={contentData.portfolio}
+        loading={contentLoading}
+        error={contentErrors.portfolio}
+      />
       <ProcessSection />
-      <IndustriesSection />
-      <TestimonialsSection />
-      <ContactSection />
+      <IndustriesSection
+        items={contentData.industries}
+        loading={contentLoading}
+        error={contentErrors.industries}
+      />
+      <TestimonialsSection
+        items={contentData.testimonials}
+        loading={contentLoading}
+        error={contentErrors.testimonials}
+      />
+      <ContactSection services={contentData.services} />
 
       <style jsx global>{`
         @keyframes projectMarquee {

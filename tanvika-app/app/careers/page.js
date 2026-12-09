@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Mail } from "lucide-react";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
+import HeroImage from "../components/hero-image";
+import { apiRequest } from "../../lib/api";
 
 const careerTeams = [
   {
@@ -42,12 +42,12 @@ const careerTeams = [
 export default function CareersPage() {
   const [careers, setCareers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
-    fetch(`${API_URL}/careers`)
-      .then((response) => response.ok ? response.json() : Promise.reject())
+    apiRequest("/careers")
       .then((data) => setCareers(data.careers ?? []))
-      .catch(() => setCareers([]))
+      .catch((error) => setLoadError(error instanceof Error ? error.message : "Could not load career opportunities."))
       .finally(() => setLoading(false));
   }, []);
 
@@ -63,6 +63,8 @@ export default function CareersPage() {
           className="careers-orb careers-orb-right pointer-events-none absolute -right-48 top-0 h-[450px] w-[450px] rounded-full bg-cyan-100/60 blur-[120px]"
         />
         <div className="relative z-10 mx-auto max-w-7xl">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
           <p className="text-base font-extrabold uppercase tracking-[0.2em] text-blue-700 sm:text-lg">
             Careers at Tanvika
           </p>
@@ -80,6 +82,12 @@ export default function CareersPage() {
             Explore service teams
             <ArrowRight size={17} />
           </a>
+          </div>
+          <HeroImage
+            src="/images/heroes/careers-office.webp"
+            alt="Professionals collaborating around a table in a bright, modern office"
+          />
+          </div>
         </div>
       </section>
 
@@ -96,7 +104,9 @@ export default function CareersPage() {
               {loading ? "Loading opportunities" : careers.length > 0 ? "Open opportunities" : "Find your area"}
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-              {loading
+              {loadError
+                ? loadError
+                : loading
                 ? "Checking current vacancies."
                 : careers.length > 0
                   ? "Explore roles currently open at Tanvika Software."
@@ -105,7 +115,7 @@ export default function CareersPage() {
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {!loading && careers.map((career, index) => (
+            {!loading && !loadError && careers.map((career, index) => (
               <article
                 key={career._id}
                 style={{ animationDelay: `${index * 90}ms` }}

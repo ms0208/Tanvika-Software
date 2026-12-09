@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import CurrentYear from "../../components/current-year";
+import HeroImage from "../../components/hero-image";
+import ServiceApiStatus from "../../components/service-api-status";
+import { useServiceContent } from "../../../lib/use-service-content";
 import {
   ArrowRight, ArrowUpRight, Check, ChevronRight, Code2, Database,
-  Gauge, Layers3, LockKeyhole, MonitorSmartphone, Server, ShieldCheck,
-  Sparkles, Workflow, Zap, Cloud, GitBranch, Activity, Send, Menu,
-  Globe2, Braces, Rocket, CircleCheck, TerminalSquare
+  Gauge, LockKeyhole, MonitorSmartphone, Server, ShieldCheck,
+  Sparkles, Workflow, Cloud, GitBranch, Send,
+  Globe2, Rocket, CircleCheck, TerminalSquare
 } from "lucide-react";
 
 const stack = [
@@ -100,6 +103,7 @@ const plans = [
 ];
 
 export default function WebDevelopmentServicesPage() {
+  const { service: managedService, error: serviceError } = useServiceContent("web-development");
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -132,17 +136,21 @@ export default function WebDevelopmentServicesPage() {
               Web development services
             </div>
             <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-              Digital experiences
-              <span className="block bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
-                built to move
-              </span>
-              your business forward.
+              {managedService?.title || (
+                <>
+                  Digital experiences
+                  <span className="block bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
+                    built to move
+                  </span>
+                  your business forward.
+                </>
+              )}
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-              From high-performing websites to powerful web applications, Tanvika
-              Software turns complex ideas into secure, scalable and intuitive
-              digital products.
+              {managedService?.description ||
+                "From high-performing websites to powerful web applications, Tanvika Software turns complex ideas into secure, scalable and intuitive digital products."}
             </p>
+            <ServiceApiStatus error={serviceError} />
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#contact"
@@ -173,70 +181,11 @@ export default function WebDevelopmentServicesPage() {
             </div>
           </div>
 
-          {/* Abstract product / browser visual */}
-          <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-200/70 to-cyan-100/70 blur-2xl" />
-            <div className="relative rounded-2xl border border-white bg-white p-3 shadow-[0_30px_90px_-35px_rgba(37,99,235,0.38)]">
-              <div className="flex items-center justify-between rounded-t-xl border-b border-slate-100 px-4 py-3">
-                <div className="flex gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                </div>
-                <div className="rounded-md bg-slate-50 px-4 py-1.5 text-xs font-medium text-slate-400">
-                  app.tanvika.com
-                </div>
-                <div className="h-5 w-5" />
-              </div>
-              <div className="grid gap-3 p-4 sm:grid-cols-[1fr_0.8fr] sm:p-6">
-                <div className="rounded-xl bg-gradient-to-br from-blue-700 to-indigo-600 p-5 text-white">
-                  <div className="mb-8 flex items-center gap-2 text-xs font-semibold text-blue-100">
-                    <span className="h-2 w-2 rounded-full bg-cyan-300" /> PRODUCT OVERVIEW
-                  </div>
-                  <p className="text-2xl font-extrabold leading-tight">Build something remarkable.</p>
-                  <p className="mt-3 text-xs leading-5 text-blue-100">
-                    A connected digital experience designed around your customers.
-                  </p>
-                  <div className="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-bold text-blue-700">
-                    Explore platform <ArrowRight size={12} />
-                  </div>
-                </div>
-                <div className="space-y-3">
-                  <div className="rounded-xl border border-slate-100 p-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-400">SYSTEM STATUS</span>
-                      <Activity size={15} className="text-emerald-500" />
-                    </div>
-                    <p className="mt-3 text-xl font-extrabold text-slate-900">Operational</p>
-                    <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
-                      <div className="h-full w-[88%] rounded-full bg-emerald-400" />
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-slate-100 p-4">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
-                      <Braces size={14} className="text-blue-600" /> TECH STACK
-                    </div>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {["React", "Node.js", "API", "MongoDB"].map((tag) => (
-                        <span key={tag} className="rounded-md bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700">{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="mx-4 mb-4 flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-xs">
-                <span className="font-semibold text-slate-600">Development pipeline</span>
-                <span className="flex items-center gap-1.5 font-semibold text-emerald-600"><CircleCheck size={14} /> On track</span>
-              </div>
-            </div>
-            <div className="absolute -bottom-6 -left-5 hidden items-center gap-3 rounded-xl border border-blue-100 bg-white p-4 shadow-xl sm:flex">
-              <div className="rounded-lg bg-cyan-50 p-2 text-cyan-700"><Zap size={20} /></div>
-              <div>
-                <p className="text-xs font-bold text-slate-900">Performance focused</p>
-                <p className="mt-0.5 text-xs text-slate-500">Speed, stability and scale</p>
-              </div>
-            </div>
-          </div>
+          <HeroImage
+            src={managedService?.imageUrl || "/images/heroes/web-development.webp"}
+            alt={`${managedService?.title || "Web development"} service`}
+            unoptimized={managedService?.imageUrl?.startsWith("http")}
+          />
         </div>
       </section>
 

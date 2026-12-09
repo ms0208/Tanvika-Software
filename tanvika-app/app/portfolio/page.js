@@ -1,7 +1,9 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import HeroImage from "../components/hero-image";
+import { apiRequest, submitContactEnquiry } from "../../lib/api";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -37,165 +39,6 @@ import {
 /* =========================================================
    PORTFOLIO DATA
 ========================================================= */
-
-const categories = [
-  "All Projects",
-  "Web Applications",
-  "Mobile Apps",
-  "AI & LLMs",
-  "Headless Commerce",
-  "Brand Systems",
-];
-
-const projects = [
-  {
-    id: 1,
-    name: "Apex Markets FX",
-    client: "Apex Financial Global",
-    category: "Web Applications",
-    label: "Featured Project",
-    type: "FinTech Platform",
-    description:
-      "A responsive foreign exchange platform engineered for high-volume financial transactions, real-time market interactions, and intuitive portfolio analytics.",
-    image:
-      "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=90",
-    imageAlt: "Financial trading dashboard and market analytics",
-    metric: "200k+",
-    metricLabel: "DAILY ACTIVE TRADERS",
-    secondaryMetric: "99.9%",
-    secondaryLabel: "PLATFORM UPTIME",
-    tags: ["React.js", "Next.js", "WebSockets", "Trading APIs", "Node.js"],
-    link: "/work/apex-markets-fx",
-    layout: "featured",
-  },
-  {
-    id: 2,
-    name: "HealthPulse Telehealth Mobile Ecosystem",
-    client: "HealthPulse Systems",
-    category: "Mobile Apps",
-    label: "Mobile Healthcare",
-    type: "Healthcare Platform",
-    description:
-      "An empathetic patient companion application connecting remote patients with specialists through encrypted HD video consultations, seamless health record synchronization, and secure medical workflows.",
-    image:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=90",
-    imageAlt: "Healthcare professional working with digital medical technology",
-    metric: "4.9 / 5.0",
-    metricLabel: "PATIENT SATISFACTION",
-    secondaryMetric: "24/7",
-    secondaryLabel: "CARE ACCESS",
-    tags: ["React Native", "FHIR", "Secure APIs", "Telehealth", "Node.js"],
-    link: "/work/healthpulse",
-    layout: "dark",
-  },
-  {
-    id: 3,
-    name: "DataSync Support Copilot",
-    client: "Enterprise R&D",
-    category: "AI & LLMs",
-    label: "Intelligent AI Assistant",
-    type: "Enterprise RAG",
-    description:
-      "An intelligent AI support copilot trained on enterprise technical documentation, helping customer support teams retrieve precise contextual information in seconds.",
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=90",
-    imageAlt: "Artificial intelligence digital technology",
-    metric: "8,000+",
-    metricLabel: "KNOWLEDGE DOCUMENTS",
-    secondaryMetric: "84.2%",
-    secondaryLabel: "ANSWER RELEVANCE",
-    tags: ["LLMs", "RAG", "LangChain", "Vector DB", "Python"],
-    link: "/work/datasync-copilot",
-    layout: "dark",
-  },
-  {
-    id: 4,
-    name: "Lumina Living Headless Commerce",
-    client: "Lumina Living Worldwide",
-    category: "Headless Commerce",
-    label: "E-Commerce",
-    type: "Headless Commerce",
-    description:
-      "A bespoke digital storefront created for an international Scandinavian furniture retailer, serving fast edge-rendered experiences with interactive 3D room styling.",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=90",
-    imageAlt: "Premium Scandinavian furniture and modern living room",
-    metric: "$14,200,000",
-    metricLabel: "ANNUAL PROCESSED GMV",
-    secondaryMetric: "3.2x",
-    secondaryLabel: "CONVERSION LIFT",
-    tags: ["Next.js", "WooCommerce", "Headless CMS", "Stripe", "GraphQL"],
-    link: "/work/lumina-commerce",
-    layout: "standard",
-  },
-  {
-    id: 5,
-    name: "Vanguard Logistics & Dispatch ERP",
-    client: "Vanguard Freight Systems",
-    category: "Web Applications",
-    label: "Enterprise Portal",
-    type: "Logistics Platform",
-    description:
-      "A unified operations workspace for freight coordinators, combining live GPS vehicle telemetry, smart route scheduling, and instant driver notifications.",
-    image:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=90",
-    imageAlt: "Logistics warehouse and freight management operations",
-    metric: "99.99%",
-    metricLabel: "SERVER SLA UPTIME",
-    secondaryMetric: "24/7",
-    secondaryLabel: "FLEET VISIBILITY",
-    tags: ["TypeScript", "Next.js", "PostgreSQL", "AWS", "Map APIs"],
-    link: "/work/vanguard-logistics",
-    layout: "standard",
-  },
-  {
-    id: 6,
-    name: "Starlight Tokenized Design System",
-    client: "Starlight Media Labs",
-    category: "Brand Systems",
-    label: "Brand Architecture",
-    type: "Design System",
-    description:
-      "A shared multi-brand design foundation unifying 14 distinct digital products, bridging Figma libraries directly into reusable React components and an accessible pattern kit.",
-    image:
-      "https://images.unsplash.com/photo-1558655146-d09347e92766?w=1200&q=90",
-    imageAlt: "Modern design system and creative brand workspace",
-    metric: "120+",
-    metricLabel: "REUSABLE UI COMPONENTS",
-    secondaryMetric: "14",
-    secondaryLabel: "PRODUCT BRANDS",
-    tags: ["Figma", "React", "Storybook", "Design Tokens", "Accessibility"],
-    link: "/work/starlight-design",
-    layout: "standard",
-  },
-];
-
-const testimonials = [
-  {
-    quote:
-      "Tanvika Software felt like a natural extension of our in-house team from day one. They simplified complex real-time data flows into an exceptionally smooth experience our traders now use every day.",
-    name: "Alexei Morozov",
-    role: "CTO, Apex Capital Global",
-    initials: "AM",
-    color: "bg-blue-600",
-  },
-  {
-    quote:
-      "The engineers built our healthcare platform with impressive technical depth, maintaining our security standards and giving our operations team complete confidence in the product.",
-    name: "Sarah Lindqvist",
-    role: "VP Operations, Health Systems",
-    initials: "SL",
-    color: "bg-teal-600",
-  },
-  {
-    quote:
-      "Finding a team that cares equally about elegant design and solid engineering performance is rare. Our entire conversation rate climbed by 28% right after release.",
-    name: "Elena Wahlström",
-    role: "Head of Commerce, Lumina Living",
-    initials: "EW",
-    color: "bg-indigo-600",
-  },
-];
 
 const footerGroups = [
   {
@@ -274,14 +117,21 @@ function Metric({ value, label, dark = false }) {
 function ProjectImage({ project, className = "" }) {
   return (
     <div className={`group/image relative overflow-hidden bg-slate-200 ${className}`}>
-      <img
-        src={project.image}
-        alt={project.imageAlt}
-        loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-700 group-hover/image:scale-105"
-      />
-
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/40 via-transparent to-transparent opacity-70" />
+      {project.image ? (
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover/image:scale-105"
+        />
+      ) : (
+        <div
+          role="img"
+          aria-label={`${project.name} project image not provided`}
+          className="h-full w-full bg-gradient-to-br from-blue-100 via-slate-100 to-cyan-100"
+        />
+      )}
+      {project.image && <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/40 via-transparent to-transparent opacity-70" />}
 
       <div className="absolute left-4 top-4 flex flex-wrap gap-2">
         <span className="rounded-full border border-white/20 bg-[#0b1120]/70 px-3 py-1.5 font-mono text-xs font-bold text-white backdrop-blur-md">
@@ -289,7 +139,7 @@ function ProjectImage({ project, className = "" }) {
         </span>
 
         <span className="rounded-full bg-blue-600 px-3 py-1.5 font-mono text-xs font-bold text-white">
-          Live Production
+          Portfolio project
         </span>
       </div>
 
@@ -303,33 +153,6 @@ function ProjectImage({ project, className = "" }) {
 /* =========================================================
    PROJECT METRICS
 ========================================================= */
-
-function ProjectMetric({ value, label, secondary = false, dark = false }) {
-  return (
-    <div
-      className={`rounded-lg p-3 sm:p-4 ${
-        dark
-          ? "bg-white/[0.06]"
-          : "border border-blue-50 bg-[#f0f5ff]"
-      }`}
-    >
-      <div
-        className={`text-xl font-extrabold tracking-tight sm:text-2xl ${
-          dark ? "text-cyan-300" : "text-blue-700"
-        }`}
-      >
-        {value}
-      </div>
-      <div
-        className={`mt-1 font-mono text-xs font-semibold tracking-wider ${
-          dark ? "text-slate-400" : "text-slate-500"
-        }`}
-      >
-        {label}
-      </div>
-    </div>
-  );
-}
 
 /* =========================================================
    PROJECT TAGS
@@ -403,14 +226,6 @@ function StandardProject({ project }) {
           {project.description}
         </p>
 
-        <div className="mt-5">
-          <ProjectMetric
-            value={project.metric}
-            label={project.metricLabel}
-            dark={dark}
-          />
-        </div>
-
         <ProjectTags tags={project.tags} dark={dark} />
 
         <a
@@ -463,10 +278,6 @@ function FeaturedProject({ project }) {
           {project.description}
         </p>
 
-        <div className="mt-5">
-          <ProjectMetric value={project.metric} label={project.metricLabel} />
-        </div>
-
         <ProjectTags tags={project.tags} />
 
         <a
@@ -511,10 +322,6 @@ function DarkFeaturedProject({ project }) {
           {project.description}
         </p>
 
-        <div className="mt-5">
-          <ProjectMetric value={project.metric} label={project.metricLabel} />
-        </div>
-
         <ProjectTags tags={project.tags} />
 
         <a
@@ -557,13 +364,15 @@ function TestimonialCard({ item }) {
 
       <div className="mt-7 flex items-center gap-3 border-t border-blue-50 pt-5">
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-white ${item.color}`}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white"
         >
-          {item.initials}
+          {item.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
         </div>
         <div>
           <div className="text-xs font-bold text-[#0b1c30]">{item.name}</div>
-          <div className="mt-1 text-xs text-slate-500">{item.role}</div>
+          <div className="mt-1 text-xs text-slate-500">
+            {[item.designation, item.company].filter(Boolean).join(" · ")}
+          </div>
         </div>
       </div>
     </article>
@@ -576,10 +385,16 @@ function TestimonialCard({ item }) {
 
 export default function PortfolioPage() {
   const [activeCategory, setActiveCategory] = useState("All Projects");
+  const [projects, setProjects] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
+  const [contentLoading, setContentLoading] = useState(true);
+  const [contentErrors, setContentErrors] = useState({});
+  const categories = ["All Projects", ...new Set(projects.map((project) => project.category))];
 
   const [form, setForm] = useState({
     name: "",
     email: "",
+    phone: "",
     company: "",
     project: "Web Application",
     budget: "35k-75k",
@@ -587,6 +402,60 @@ export default function PortfolioPage() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    Promise.allSettled([apiRequest("/portfolio"), apiRequest("/testimonials")]).then(
+      ([portfolioResult, testimonialResult]) => {
+        if (!active) return;
+        const nextErrors = {};
+        if (portfolioResult.status === "fulfilled" && Array.isArray(portfolioResult.value.items)) {
+          setProjects(
+            portfolioResult.value.items.map((item) => ({
+              id: item._id,
+              slug: item.slug,
+              name: item.title,
+              client: "Case study",
+              category: item.category,
+              label: item.featured ? "Featured project" : "Portfolio project",
+              type: item.category,
+              description: item.description,
+              image: item.imageUrl,
+              imageAlt: `${item.title} project image`,
+              tags: item.technologies ?? [],
+              link: item.projectUrl || "/work",
+              layout: item.featured ? "featured" : "standard",
+            })),
+          );
+        } else {
+          nextErrors.portfolio =
+            portfolioResult.status === "rejected"
+              ? portfolioResult.reason instanceof Error
+                ? portfolioResult.reason.message
+                : "Could not load projects."
+              : "The portfolio API returned an invalid response.";
+        }
+
+        if (testimonialResult.status === "fulfilled" && Array.isArray(testimonialResult.value.items)) {
+          setTestimonials(testimonialResult.value.items);
+        } else {
+          nextErrors.testimonials =
+            testimonialResult.status === "rejected"
+              ? testimonialResult.reason instanceof Error
+                ? testimonialResult.reason.message
+                : "Could not load testimonials."
+              : "The testimonials API returned an invalid response.";
+        }
+        setContentErrors(nextErrors);
+        setContentLoading(false);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredProjects =
     activeCategory === "All Projects"
@@ -601,10 +470,26 @@ export default function PortfolioPage() {
     setSubmitted(false);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSubmitted(true);
-    // Connect this handler to your Node.js backend API.
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      await submitContactEnquiry({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        companyName: form.company,
+        service: form.project,
+        budget: form.budget,
+        message: form.details,
+      });
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Unable to submit your enquiry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -674,38 +559,40 @@ export default function PortfolioPage() {
 
             </div>
 
-            <div className="grid grid-cols-2 gap-3 lg:col-span-5">
-
-              <div className="rounded-xl border border-white/10 bg-white/[0.055] p-5 backdrop-blur-xl sm:p-7">
-                <div className="text-3xl font-extrabold tracking-tight text-cyan-300 sm:text-4xl lg:text-5xl">
-                  $140M+
-                </div>
-                <div className="mt-3 font-mono text-xs font-semibold tracking-widest text-slate-400">
-                  CLIENT BUSINESS IMPACT
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-white/10 bg-white/[0.055] p-5 backdrop-blur-xl sm:p-7">
-                <div className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                  99.99%
-                </div>
-                <div className="mt-3 font-mono text-xs font-semibold tracking-widest text-slate-400">
-                  RELIABILITY & SLA TARGET
-                </div>
-              </div>
-
-              <div className="col-span-2 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.035] px-5 py-4">
-                <div>
-                  <div className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">
-                    ENGINEERING PHILOSOPHY
+            <div className="lg:col-span-5">
+              <HeroImage
+                src="/images/heroes/portfolio-dashboard.webp"
+                alt="Modern software project dashboard showing analytics and product performance"
+              />
+              <div className="relative mx-3 -mt-12 grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-[#101d32]/95 p-4 shadow-xl backdrop-blur-xl sm:p-5">
+                <div className="rounded-lg border border-white/10 bg-white/[0.055] p-4">
+                  <div className="text-2xl font-extrabold tracking-tight text-cyan-300 sm:text-3xl">
+                    {contentLoading ? "—" : projects.length}
                   </div>
-                  <div className="mt-2 text-xs font-semibold text-white">
-                    Build for performance. Engineer for scale.
+                  <div className="mt-2 font-mono text-xs font-semibold tracking-widest text-slate-400">
+                    PUBLISHED PROJECTS
                   </div>
                 </div>
-                <Network size={24} className="text-blue-300" />
+                <div className="rounded-lg border border-white/10 bg-white/[0.055] p-4">
+                  <div className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                    {contentLoading ? "—" : projects.filter((project) => project.featured).length}
+                  </div>
+                  <div className="mt-2 font-mono text-xs font-semibold tracking-widest text-slate-400">
+                    FEATURED CASE STUDIES
+                  </div>
+                </div>
+                <div className="col-span-2 flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.035] px-4 py-3">
+                  <div>
+                    <div className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">
+                      ENGINEERING PHILOSOPHY
+                    </div>
+                    <div className="mt-2 text-xs font-semibold text-white">
+                      Build for performance. Engineer for scale.
+                    </div>
+                  </div>
+                  <Network size={24} className="text-blue-300" />
+                </div>
               </div>
-
             </div>
 
           </div>
@@ -778,51 +665,22 @@ export default function PortfolioPage() {
 
           <div className="space-y-5">
 
-            {filteredProjects.length > 0 ? (
-              filteredProjects.map((project, index) => {
-                if (project.layout === "featured") {
-                  return (
-                    <FeaturedProject
-                      key={project.id}
-                      project={project}
-                    />
-                  );
-                }
-
-                if (project.id === 2) {
-                  return (
-                    <div
-                      key={project.id}
-                      className="grid grid-cols-1 gap-5 lg:grid-cols-2"
-                    >
-                      <StandardProject project={project} />
-                      <StandardProject
-                        project={projects.find((item) => item.id === 3)}
-                      />
-                    </div>
-                  );
-                }
-
-                if (project.id === 3) {
-                  return null;
-                }
-
-                if (project.id === 6) {
-                  return (
-                    <DarkFeaturedProject
-                      key={project.id}
-                      project={project}
-                    />
-                  );
-                }
-
-                return (
-                  <StandardProject
-                    key={project.id}
-                    project={project}
-                  />
-                );
-              })
+            {contentLoading ? (
+              <p role="status" className="rounded-xl border border-blue-100 bg-white p-12 text-center text-sm text-slate-500">
+                Loading projects...
+              </p>
+            ) : contentErrors.portfolio ? (
+              <p role="alert" className="rounded-xl border border-red-100 bg-white p-12 text-center text-sm text-red-600">
+                {contentErrors.portfolio}
+              </p>
+            ) : filteredProjects.length > 0 ? (
+              filteredProjects.map((project) => (
+                project.layout === "featured" ? (
+                  <FeaturedProject key={project.id} project={project} />
+                ) : (
+                  <StandardProject key={project.id} project={project} />
+                )
+              ))
             ) : (
               <div className="rounded-xl border border-blue-100 bg-white p-12 text-center">
                 <Search size={32} className="mx-auto text-blue-500" />
@@ -863,7 +721,13 @@ export default function PortfolioPage() {
 
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
 
-            {testimonials.map((item) => (
+            {contentLoading ? (
+              <p role="status" className="col-span-full text-center text-sm text-slate-500">Loading testimonials...</p>
+            ) : contentErrors.testimonials ? (
+              <p role="alert" className="col-span-full text-center text-sm text-red-600">{contentErrors.testimonials}</p>
+            ) : testimonials.length === 0 ? (
+              <p className="col-span-full text-center text-sm text-slate-500">No testimonials have been published yet.</p>
+            ) : testimonials.map((item) => (
               <TestimonialCard key={item.name} item={item} />
             ))}
 
@@ -996,6 +860,21 @@ export default function PortfolioPage() {
 
                 <div>
                   <label className="mb-2 block font-mono text-xs font-semibold uppercase tracking-widest text-slate-400">
+                    Phone Number *
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    value={form.phone}
+                    onChange={handleChange}
+                    placeholder="+91 XXXXX XXXXX"
+                    className="w-full rounded-lg border border-white/10 bg-[#111e32] px-4 py-3.5 text-xs text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block font-mono text-xs font-semibold uppercase tracking-widest text-slate-400">
                     Work Email
                   </label>
                   <input
@@ -1073,6 +952,7 @@ export default function PortfolioPage() {
                 <textarea
                   name="details"
                   rows={4}
+                  required
                   value={form.details}
                   onChange={handleChange}
                   placeholder="Describe your technical requirements, business goals, preferred technology stack, or current challenges..."
@@ -1082,22 +962,28 @@ export default function PortfolioPage() {
 
               <button
                 type="submit"
-                className="group flex w-full items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-4 text-xs font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-blue-500"
+                disabled={submitting}
+                className="group flex w-full items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-4 text-xs font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-blue-500 disabled:opacity-60"
               >
-                Submit Technical Brief
+                {submitting ? "Sending..." : "Submit Technical Brief"}
                 <ArrowRight
                   size={16}
                   className="transition-transform group-hover:translate-x-1"
                 />
               </button>
 
+              {submitError && (
+                <p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/10 p-4 text-center text-xs text-red-200">
+                  {submitError}
+                </p>
+              )}
+
               {submitted && (
                 <div
                   role="status"
                   className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 p-4 text-center text-xs text-emerald-300"
                 >
-                  Demo submission captured. Connect your backend API to
-                  process real project inquiries.
+                  Your enquiry was received. Our team will be in touch soon.
                 </div>
               )}
 
