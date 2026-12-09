@@ -1,8 +1,9 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import HeroImage from "../components/hero-image";
+import { apiRequest } from "../../lib/api";
 
 import {
   Activity,
@@ -39,96 +40,6 @@ import {
   CircleDot,
   Fingerprint,
 } from "lucide-react";
-
-// CASE STUDY DATA
-
-const caseStudies = [
-  {
-    id: 1,
-    category: "FinTech & High-Frequency Trading",
-    filter: "fintech",
-    client: "Apex Markets",
-    title:
-      "Migrating a legacy FX trading platform to Next.js 14 & WebSockets with zero downtime",
-    description:
-      "Apex Markets executes over 1.2M daily currency orders. Their legacy PHP/Angular monolith suffered from distribution delays, socket disconnections, and dropped trading frames during non-market-hour deployments.",
-    challenge:
-      "2.8-second order execution latency under peak volatility. Frequent frame loss led to slippage disputes and significant client churn across institutional liquidity providers.",
-    solution:
-      "Refactored core services into isolated Next.js micro-frontends with edge-rendered data delivery. Deployed a no-downtime migration between legacy and modern WebSocket architecture.",
-    stats: [
-      { value: "3.4x", label: "Faster execution" },
-      { value: "100%", label: "Zero downtime" },
-      { value: "$45M", label: "Daily transaction volume" },
-    ],
-    quote:
-      "Tanvika engineered our core financial platform from scratch in under four months with zero downtime. Our app execution latency fell below 280ms, outperforming vendor benchmarks.",
-    author: "Vikram Rao",
-    designation: "Chief Technology Officer, Apex Markets",
-    visual: "fintech",
-    theme: "light",
-  },
-  {
-    id: 2,
-    category: "Enterprise AI & Automation",
-    filter: "ai",
-    client: "DataSync Labs",
-    title:
-      "Custom enterprise RAG copilot resolving 8,000+ support tickets weekly with CRM bidirectional sync",
-    description:
-      "DataSync Labs serves over 650 SaaS brands. Exponential customer growth created their support queue to bottleneck at a 35-minute response time, requiring a knowledge-grounded automation framework for immediate case resolution.",
-    challenge:
-      "Support queues grew by 65%, with fragmented knowledge repositories and manual CRM updates creating operational bottlenecks.",
-    solution:
-      "Implemented an enterprise RAG architecture with vector-based retrieval, contextual reasoning, and real-time bidirectional CRM synchronization.",
-    stats: [
-      { value: "68%", label: "Support automation" },
-      { value: "<1.1s", label: "Response latency" },
-      { value: "8,000+", label: "Weekly resolutions" },
-    ],
-    quote:
-      "The AI copilot handles the majority of our tier-one enquiries without sacrificing accuracy. It has completely transformed our engineering support team's focus and saved us hundreds of hours annually.",
-    author: "Sarah Lin",
-    designation: "VP of Digital Operations, DataSync Labs",
-    visual: "ai",
-    theme: "dark",
-  },
-  {
-    id: 3,
-    category: "E-Commerce Transformation",
-    filter: "ecommerce",
-    client: "Lumina Living",
-    title:
-      "Headless WooCommerce transformation boosting international checkout conversions by 42%",
-    description:
-      "Lumina Living is an upscale Scandinavian furniture and decor retailer selling in 14 countries. Their legacy monolithic WordPress setup crumbled under peak marketing campaigns, with cart abandonment surging past 78% due to its checkout loading constraints.",
-    challenge:
-      "A 2.8-second mobile navigation delay and sluggish checkout flows resulted in lost revenue during seasonal campaigns.",
-    solution:
-      "Decoupled the WooCommerce CMS into a Next.js storefront with an edge-first architecture, optimized payment processing, and global caching.",
-    stats: [
-      { value: "+42%", label: "Checkout conversion" },
-      { value: "99.8%", label: "Edge cache hit rate" },
-      { value: "4.1x", label: "Faster page loads" },
-    ],
-    quote:
-      "The transformed storefront gave our international customers a significantly faster shopping experience and helped us improve conversion across all major markets.",
-    author: "Elena Martin",
-    designation: "Director of E-Commerce, Lumina Living",
-    visual: "ecommerce",
-    theme: "light",
-  },
-];
-
-const filters = [
-  { label: "All Work", value: "all" },
-  { label: "Data Development", value: "data" },
-  { label: "FinTech & High-Frequency", value: "fintech" },
-  { label: "AI & RAG Workflows", value: "ai" },
-  { label: "Healthcare Workflows", value: "healthcare" },
-  { label: "Digital Marketing", value: "marketing" },
-  { label: "E-Commerce", value: "ecommerce" },
-];
 
 const principles = [
   {
@@ -566,7 +477,7 @@ function CaseStudySection({ item, reverse = false }) {
                 dark ? "text-slate-500" : "text-slate-400"
               }`}
             >
-              {item.client}
+              PROJECT CASE STUDY
             </span>
           </div>
 
@@ -575,27 +486,7 @@ function CaseStudySection({ item, reverse = false }) {
               dark ? "text-white" : "text-slate-950"
             }`}
           >
-            {item.title.split(" ").map((word, index, words) => {
-              const highlightWords =
-                item.id === 1
-                  ? ["zero", "downtime"]
-                  : item.id === 2
-                  ? ["8,000+", "support", "tickets", "weekly"]
-                  : ["42%"];
-
-              return (
-                <span
-                  key={`${word}-${index}`}
-                  className={
-                    highlightWords.includes(word.replace(/[.,]/g, ""))
-                      ? "text-blue-600"
-                      : ""
-                  }
-                >
-                  {word}{" "}
-                </span>
-              );
-            })}
+            {item.title}
           </h2>
 
           <p
@@ -606,38 +497,54 @@ function CaseStudySection({ item, reverse = false }) {
             {item.description}
           </p>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <InfoCard
-              icon={ShieldCheck}
-              title="The Challenge"
-              description={item.challenge}
-              dark={dark}
-            />
-            <InfoCard
-              icon={Workflow}
-              title="The Engineering"
-              description={item.solution}
-              dark={dark}
-            />
-          </div>
+          {item.technologies?.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              {item.technologies.map((technology) => (
+                <span key={technology} className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${dark ? "border-white/10 bg-white/5 text-slate-300" : "border-blue-100 bg-white text-blue-700"}`}>
+                  {technology}
+                </span>
+              ))}
+            </div>
+          )}
 
-          <div className="mt-5 grid grid-cols-3 gap-2">
-            {item.stats.map((stat) => (
+          {(item.challenge || item.solution) && (
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {item.challenge && (
+                <InfoCard icon={ShieldCheck} title="The Challenge" description={item.challenge} dark={dark} />
+              )}
+              {item.solution && (
+                <InfoCard icon={Workflow} title="The Engineering" description={item.solution} dark={dark} />
+              )}
+            </div>
+          )}
+
+          {item.stats?.length > 0 && (
+            <div className="mt-5 grid grid-cols-3 gap-2">
+              {item.stats.map((stat) => (
               <Stat
                 key={stat.label}
                 value={stat.value}
                 label={stat.label}
                 dark={dark}
               />
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
-          <Testimonial
-            quote={item.quote}
-            author={item.author}
-            designation={item.designation}
-            dark={dark}
-          />
+          {item.quote && item.author && (
+            <Testimonial
+              quote={item.quote}
+              author={item.author}
+              designation={item.designation}
+              dark={dark}
+            />
+          )}
+
+          {item.projectUrl && (
+            <a href={item.projectUrl} target="_blank" rel="noopener noreferrer" className={`mt-6 inline-flex items-center gap-2 text-sm font-bold ${dark ? "text-cyan-300" : "text-blue-700"}`}>
+              Visit project <ArrowUpRight size={16} />
+            </a>
+          )}
         </div>
 
         <div
@@ -645,7 +552,17 @@ function CaseStudySection({ item, reverse = false }) {
             reverse ? "lg:order-1" : ""
           }`}
         >
-          <CaseVisual type={item.visual} />
+          {item.imageUrl ? (
+            <HeroImage
+              src={item.imageUrl}
+              alt={`${item.title} project`}
+              unoptimized={item.imageUrl.startsWith("http")}
+            />
+          ) : (
+            <div className={`flex min-h-64 items-center justify-center rounded-xl border p-8 text-center text-sm ${dark ? "border-white/10 bg-white/5 text-slate-400" : "border-blue-100 bg-white text-slate-500"}`}>
+              No project image has been added.
+            </div>
+          )}
           <div
             className={`mt-4 flex items-center justify-between rounded-xl border p-3 text-xs ${
               dark
@@ -655,7 +572,7 @@ function CaseStudySection({ item, reverse = false }) {
           >
             <span className="flex items-center gap-2">
               <Activity size={13} className="text-emerald-500" />
-              PROJECT STATUS: OPERATIONAL
+              PUBLISHED PROJECT
             </span>
             <span>ENGINEERING CASE STUDY</span>
           </div>
@@ -669,11 +586,44 @@ function CaseStudySection({ item, reverse = false }) {
 
 export default function WorkCaseStudiesPage() {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [projects, setProjects] = useState([]);
+  const [projectsLoading, setProjectsLoading] = useState(true);
+  const [projectsError, setProjectsError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    apiRequest("/portfolio")
+      .then((response) => {
+        if (!Array.isArray(response.items)) {
+          throw new Error("The portfolio API returned an invalid response.");
+        }
+        if (active) setProjects(response.items);
+      })
+      .catch((error) => {
+        if (active) {
+          setProjectsError(error instanceof Error ? error.message : "Could not load published projects.");
+        }
+      })
+      .finally(() => {
+        if (active) setProjectsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filters = [
+    { label: "All Work", value: "all" },
+    ...Array.from(new Set(projects.map((project) => project.category).filter(Boolean))).map(
+      (category) => ({ label: category, value: category }),
+    ),
+  ];
 
   const filteredStudies =
     activeFilter === "all"
-      ? caseStudies
-      : caseStudies.filter((item) => item.filter === activeFilter);
+      ? projects
+      : projects.filter((item) => item.category === activeFilter);
 
   return (
     <main className="w-full overflow-hidden bg-[#f8faff] font-sans">
@@ -714,18 +664,17 @@ export default function WorkCaseStudiesPage() {
               <div className="relative mx-3 -mt-12 rounded-xl border border-white/10 bg-[#101d32]/95 p-5 shadow-xl backdrop-blur-xl">
                 <div className="mb-3 flex items-center justify-between">
                   <span className="text-xs font-bold tracking-widest text-slate-400">
-                    AGGREGATE CLIENT VALUE
+                    PUBLISHED CASE STUDIES
                   </span>
                   <TrendingUp size={17} className="text-cyan-300" />
                 </div>
 
                 <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-                  $4.2B+
+                  {projectsLoading ? "..." : projects.length}
                 </p>
 
                 <p className="mt-3 text-xs leading-6 text-slate-400">
-                  Transaction volumes and enterprise operational value
-                  supported across engineered platforms.
+                  Projects published by the Tanvika team through the admin dashboard.
                 </p>
 
                 <div className="mt-5 h-1 overflow-hidden rounded-full bg-white/10">
@@ -749,7 +698,7 @@ export default function WorkCaseStudiesPage() {
                 }`}
               >
                 {filter.label}
-                {filter.value === "all" && " (03)"}
+                {filter.value === "all" && ` (${projects.length})`}
               </button>
             ))}
           </div>
@@ -758,11 +707,19 @@ export default function WorkCaseStudiesPage() {
 
       {/* CASE STUDIES */}
 
-      {filteredStudies.length > 0 ? (
+      {projectsLoading ? (
+        <section className="bg-[#f0f5ff] px-5 py-24 text-center">
+          <p role="status" className="text-sm text-slate-500">Loading published projects...</p>
+        </section>
+      ) : projectsError ? (
+        <section className="bg-[#f0f5ff] px-5 py-24 text-center">
+          <p role="alert" className="text-sm text-red-600">{projectsError}</p>
+        </section>
+      ) : filteredStudies.length > 0 ? (
         filteredStudies.map((item, index) => (
           <CaseStudySection
-            key={item.id}
-            item={item}
+            key={item._id}
+            item={{ ...item, theme: index % 2 === 1 ? "dark" : "light" }}
             reverse={index % 2 === 1}
           />
         ))
@@ -772,10 +729,10 @@ export default function WorkCaseStudiesPage() {
             <Layers3 size={30} />
           </div>
           <h2 className="mt-5 text-2xl font-extrabold text-slate-900">
-            More case studies coming soon
+            {projects.length === 0 ? "No published case studies yet" : "No projects in this category"}
           </h2>
           <p className="mt-3 text-base text-slate-500">
-            We are preparing additional industry success stories.
+            Published projects added in the admin dashboard will appear here.
           </p>
           <button
             onClick={() => setActiveFilter("all")}
