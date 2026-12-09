@@ -5,7 +5,7 @@ import { accessTokenLifetimeSeconds, passwordHashRounds } from "../config/securi
 import Session from "../models/session.model.js";
 import User from "../models/user.model.js";
 import { httpError } from "../utils/http-error.js";
-import { validateLogin } from "../validators/auth.validators.js";
+import { validateLogin, validateNewUser } from "../validators/auth.validators.js";
 
 const dummyPasswordHash = "$2b$12$IoukY2j1Jm7TeE6h.kzFquO3D5VqB2Lq.N.f6wrYnF2FdC2.pQ66y";
 
@@ -54,6 +54,28 @@ export async function login(request, response) {
   });
 
   response.status(200).json({ user: publicUser(user) });
+}
+
+export async function registerInitialAdmin(request, response) {
+  const admin = validateNewUser({ ...request.body, role: "admin" });
+
+  if (await User.exists({ role: "admin" })) {
+    throw httpError(409, "An admin account already exists.");
+  }
+
+  const existingUser = await User.exists({ email: admin.email });
+  if (existingUser) {
+    throw httpError(409, "An account with this email already exists.");
+  }
+
+  const passwordHash = await bcrypt.hash(admin.password, passwordHashRounds);
+  const user = await User.create({
+    email: admin.email,
+    passwordHash,
+    role: "admin",
+  });
+
+  response.status(201).json({ user: publicUser(user) });
 }
 
 export async function logout(request, response, next) {

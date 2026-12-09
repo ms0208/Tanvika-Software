@@ -10,7 +10,18 @@ import apiRouter from "./routes/index.js";
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: env.clientOrigin, credentials: true }));
+const allowedOrigins = [env.clientOrigin, env.adminClientOrigin].filter(Boolean);
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Origin not allowed by CORS."));
+    },
+    credentials: true,
+  }),
+);
 app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
 app.use("/api", apiRouter);

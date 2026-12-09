@@ -1,4 +1,7 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+import { fileURLToPath } from "node:url";
+
+dotenv.config({ path: fileURLToPath(new URL("../../.env", import.meta.url)) });
 
 const port = Number(process.env.PORT ?? 5000);
 
@@ -11,6 +14,7 @@ export const env = {
   mongodbUri: process.env.MONGODB_URI,
   jwtSecret: process.env.JWT_SECRET,
   clientOrigin: process.env.CLIENT_ORIGIN ?? "http://localhost:3000",
+  adminClientOrigin: process.env.ADMIN_CLIENT_ORIGIN ?? "http://localhost:3001",
   isProduction: process.env.NODE_ENV === "production",
 };
 

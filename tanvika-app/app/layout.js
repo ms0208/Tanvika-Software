@@ -4,9 +4,16 @@ import Image from "next/image";
 import "./global.css";
 import { Poppins } from "next/font/google";
 import {
+  DesktopNavLink,
+  MobileNavLink,
+  FooterNavLink,
+  ActiveServiceLink,
+  DesktopServicesSummary,
+  MobileServicesSummary,
+} from "./components/navigation-link";
+import {
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
   Menu,
   X,
   Mail,
@@ -124,13 +131,7 @@ function BrandLogo({ dark = false }) {
 function ServicesDropdown() {
   return (
     <details className="group/services relative list-none">
-      <summary className="flex cursor-pointer list-none items-center gap-1.5 py-4 text-[15px] font-bold text-slate-600 transition-colors hover:text-blue-600 [&::-webkit-details-marker]:hidden">
-        Services
-        <ChevronDown
-          size={16}
-          className="transition-transform duration-300 group-open/services:rotate-180"
-        />
-      </summary>
+      <DesktopServicesSummary />
 
       <div className="invisible absolute left-1/2 top-full z-50 w-[410px] -translate-x-1/2 translate-y-3 rounded-2xl border border-slate-100 bg-white p-3 opacity-0 shadow-[0_20px_60px_rgba(15,23,42,0.13)] transition-all duration-300 group-open/services:visible group-open/services:translate-y-0 group-open/services:opacity-100">
         <div className="px-3 py-3">
@@ -148,7 +149,7 @@ function ServicesDropdown() {
             const Icon = service.icon;
 
             return (
-              <Link
+              <ActiveServiceLink
                 key={service.href}
                 href={service.href}
                 className="group/item flex items-center gap-3 rounded-xl p-3 transition-all duration-300 hover:bg-blue-50"
@@ -171,7 +172,7 @@ function ServicesDropdown() {
                   size={17}
                   className="shrink-0 text-slate-300 transition-all group-hover/item:-translate-y-0.5 group-hover/item:translate-x-0.5 group-hover/item:text-blue-600"
                 />
-              </Link>
+              </ActiveServiceLink>
             );
           })}
         </div>
@@ -207,25 +208,13 @@ function Header() {
 
         <nav className="hidden items-center gap-7 xl:flex">
           {navigation.slice(0, 2).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap py-4 text-[15px] font-bold text-slate-600 transition-all duration-300 hover:-translate-y-0.5 hover:text-blue-600"
-            >
-              {item.title}
-            </Link>
+            <DesktopNavLink key={item.href} item={item} />
           ))}
 
           <ServicesDropdown />
 
           {navigation.slice(2).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap py-4 text-[15px] font-bold text-slate-600 transition-all duration-300 hover:-translate-y-0.5 hover:text-blue-600"
-            >
-              {item.title}
-            </Link>
+            <DesktopNavLink key={item.href} item={item} />
           ))}
         </nav>
 
@@ -260,40 +249,27 @@ function Header() {
           <div className="invisible absolute right-[-20px] top-[58px] max-h-[calc(100vh-100px)] w-[min(92vw,390px)] translate-y-3 overflow-y-auto rounded-b-2xl border border-slate-100 bg-white p-5 opacity-0 shadow-2xl transition-all duration-300 group-open/mobile:visible group-open/mobile:translate-y-0 group-open/mobile:opacity-100 sm:right-[-32px]">
             <nav className="flex flex-col gap-1">
               {navigation.slice(0, 2).map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-lg px-4 py-3 text-[15px] font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
-                >
-                  {item.title}
-                </Link>
+                <MobileNavLink key={item.href} item={item} />
               ))}
 
               {/* MOBILE SERVICES */}
 
               <details className="group/mobile-services list-none">
-                <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-4 py-3 text-[15px] font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 [&::-webkit-details-marker]:hidden">
-                  Services
-
-                  <ChevronDown
-                    size={18}
-                    className="transition-transform group-open/mobile-services:rotate-180"
-                  />
-                </summary>
+                <MobileServicesSummary />
 
                 <div className="ml-3 space-y-1 border-l-2 border-blue-100 py-2 pl-3">
                   {services.map((service) => {
                     const Icon = service.icon;
 
                     return (
-                      <Link
+                      <ActiveServiceLink
                         key={service.href}
                         href={service.href}
                         className="flex items-center gap-3 rounded-lg px-3 py-3 text-xs font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-blue-600"
                       >
                         <Icon size={18} className="shrink-0 text-blue-600" />
                         {service.title}
-                      </Link>
+                      </ActiveServiceLink>
                     );
                   })}
 
@@ -308,13 +284,7 @@ function Header() {
               </details>
 
               {navigation.slice(2).map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-lg px-4 py-3 text-[15px] font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
-                >
-                  {item.title}
-                </Link>
+                <MobileNavLink key={item.href} item={item} />
               ))}
 
               <Link
@@ -409,13 +379,7 @@ function Footer() {
 
             <div className="mt-6 flex flex-col gap-4">
               {footerLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="w-fit text-[13px] text-slate-400 transition-colors hover:text-cyan-400"
-                >
-                  {item.title}
-                </Link>
+                <FooterNavLink key={item.href} item={item} />
               ))}
             </div>
           </div>
@@ -429,13 +393,13 @@ function Footer() {
 
             <div className="mt-6 flex flex-col gap-4">
               {services.map((service) => (
-                <Link
+                <ActiveServiceLink
                   key={service.href}
                   href={service.href}
                   className="w-fit text-[13px] text-slate-400 transition-colors hover:text-cyan-400"
                 >
                   {service.title}
-                </Link>
+                </ActiveServiceLink>
               ))}
             </div>
           </div>

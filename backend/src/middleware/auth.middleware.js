@@ -51,6 +51,19 @@ export async function authenticate(request, _response, next) {
   return next();
 }
 
+export async function optionalAuthenticate(request, _response, next) {
+  if (!request.cookies?.accessToken) {
+    return next();
+  }
+
+  return authenticate(request, _response, (error) => {
+    if (error) {
+      return next();
+    }
+    return next();
+  });
+}
+
 export function requireRole(...roles) {
   return (request, _response, next) => {
     if (!request.authUser) {

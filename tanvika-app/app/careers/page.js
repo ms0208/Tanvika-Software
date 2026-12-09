@@ -1,11 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Mail } from "lucide-react";
 
-export const metadata = {
-  title: "Careers | Tanvika Software",
-  description:
-    "Explore career areas at Tanvika Software and see current vacancies by service team.",
-};
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
 
 const careerTeams = [
   {
@@ -41,6 +40,17 @@ const careerTeams = [
 ];
 
 export default function CareersPage() {
+  const [careers, setCareers] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch(`${API_URL}/careers`)
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((data) => setCareers(data.careers ?? []))
+      .catch(() => setCareers([]))
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
     <main className="careers-page min-h-screen text-[#0b1c30]">
       <section className="careers-dynamic relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
@@ -53,16 +63,15 @@ export default function CareersPage() {
           className="careers-orb careers-orb-right pointer-events-none absolute -right-48 top-0 h-[450px] w-[450px] rounded-full bg-cyan-100/60 blur-[120px]"
         />
         <div className="relative z-10 mx-auto max-w-7xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+          <p className="text-base font-extrabold uppercase tracking-[0.2em] text-blue-700 sm:text-lg">
             Careers at Tanvika
           </p>
           <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
             Do meaningful work with a team that builds for what&apos;s next.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-            Explore the service teams you could grow with. We do not have
-            current vacancies listed; this page will show openings here when
-            they become available.
+            Explore the teams and roles you could grow with at Tanvika Software.
+            Current openings are displayed below when available.
           </p>
           <a
             href="#service-teams"
@@ -84,16 +93,66 @@ export default function CareersPage() {
               Vacancies by service
             </p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Find your area
+              {loading ? "Loading opportunities" : careers.length > 0 ? "Open opportunities" : "Find your area"}
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-              There are no current vacancies across these teams. Check back for
-              future roles or contact us with a general career enquiry.
+              {loading
+                ? "Checking current vacancies."
+                : careers.length > 0
+                  ? "Explore roles currently open at Tanvika Software."
+                  : "There are no current vacancies across these teams. Check back for future roles or contact us with a general career enquiry."}
             </p>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {careerTeams.map((team, index) => (
+            {!loading && careers.map((career, index) => (
+              <article
+                key={career._id}
+                style={{ animationDelay: `${index * 90}ms` }}
+                className="careers-team-card flex h-full flex-col rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <BriefcaseBusiness size={20} />
+                  </span>
+                  <span className="rounded-full bg-green-100 px-3 py-1 text-[11px] font-semibold text-green-700">
+                    Open position
+                  </span>
+                </div>
+                <h3 className="mt-5 text-lg font-bold">{career.title}</h3>
+                <p className="mt-2 text-xs font-semibold text-blue-700">
+                  {career.department} · {career.location} · {career.employmentType}
+                </p>
+                <p className="mt-3 flex-1 line-clamp-3 text-sm leading-6 text-slate-600">
+                  {career.description}
+                </p>
+                {career.requirements?.length > 0 && (
+                  <ul className="mt-4 space-y-1.5 text-xs text-slate-600">
+                    {career.requirements.slice(0, 3).map((requirement) => (
+                      <li key={requirement}>• {requirement}</li>
+                    ))}
+                  </ul>
+                )}
+                {career.applyUrl ? (
+                  <a
+                    href={career.applyUrl}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition hover:text-cyan-700"
+                  >
+                    Apply now
+                    <ArrowUpRight size={16} />
+                  </a>
+                ) : (
+                  <a
+                    href="mailto:careers@tanvikasoftware.com"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition hover:text-cyan-700"
+                  >
+                    Apply by email
+                    <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </article>
+            ))}
+            {!loading && careers.length === 0 && careerTeams.map((team, index) => (
               <article
                 key={team.href}
                 style={{ animationDelay: `${index * 90}ms` }}

@@ -6,6 +6,8 @@
 2. Copy `.env.example` to `.env`, set `MONGODB_URI`, and set `JWT_SECRET` to a random secret of at least 32 bytes (generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`).
 3. Start the API with `npm run dev` or `npm start`.
 
+The backend loads this directory's `.env` file even when its start command is run from another working directory.
+
 The server listens on port `5000` by default. Override it with `PORT`.
 
 ## Authentication and roles
