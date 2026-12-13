@@ -33,12 +33,12 @@ export default function ManagedServiceClient({ slug }) {
   }, [slug]);
 
   if (loading) {
-    return <p role="status" className="px-5 py-24 text-center text-sm text-slate-500">Loading service...</p>;
+    return <p role="status" className="px-5 py-16 text-center text-sm text-slate-500">Loading service...</p>;
   }
 
   if (error || !service) {
     return (
-      <main className="mx-auto max-w-3xl px-5 py-24 text-center">
+      <main className="mx-auto max-w-3xl px-5 py-16 text-center">
         <p role="alert" className="text-sm text-red-600">{error || "The requested service was not found."}</p>
         <Link href="/services" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-700">
           Browse services <ArrowRight size={16} />
@@ -49,14 +49,14 @@ export default function ManagedServiceClient({ slug }) {
 
   return (
     <main className="overflow-hidden bg-[#f8faff] text-slate-900">
-      <section className="bg-gradient-to-br from-white via-blue-50 to-cyan-50 py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
+      <section className="bg-gradient-to-br from-white via-blue-50 to-cyan-50 py-16 sm:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">Tanvika Software service</p>
-            <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-5xl">
+            <h1 className="mt-5 text-[30px] font-bold leading-tight tracking-tight text-slate-950 sm:text-[34px]">
               {service.title}
             </h1>
-            <p className="mt-6 text-base leading-8 text-slate-600">{service.description}</p>
+            <p className="mt-6 text-[15px] leading-8 text-slate-600">{service.description}</p>
             <Link href="/contact" className="mt-8 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-700">
               Discuss this service <ArrowRight size={16} />
             </Link>
@@ -68,7 +68,7 @@ export default function ManagedServiceClient({ slug }) {
               unoptimized={service.imageUrl.startsWith("http")}
             />
           ) : (
-            <div className="flex min-h-64 items-center justify-center rounded-3xl border border-blue-100 bg-white p-8 text-center text-sm text-slate-500 shadow-lg">
+            <div className="flex min-h-52 items-center justify-center rounded-xl border border-blue-100 bg-white p-5 text-center text-sm text-slate-500 shadow-lg">
               Service image not provided.
             </div>
           )}
@@ -77,7 +77,7 @@ export default function ManagedServiceClient({ slug }) {
 
       {service.features?.length > 0 && (
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
-          <h2 className="text-2xl font-bold text-slate-950">What this service includes</h2>
+          <h2 className="text-[22px] font-bold text-slate-950">What this service includes</h2>
           <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {service.features.map((feature) => (
               <li key={feature} className="flex gap-3 rounded-xl border border-blue-100 bg-white p-5 text-sm leading-6 text-slate-700">

@@ -122,7 +122,7 @@ function SectionHeading({ eyebrow, title, highlight, description, center = false
     <div className={`${center ? "mx-auto text-center" : ""} max-w-3xl`}>
       <SectionLabel dark={dark}>{eyebrow}</SectionLabel>
       <h2
-        className={`text-3xl font-extrabold leading-[1.15] tracking-[-0.045em] sm:text-4xl lg:text-[46px] ${
+        className={`text-[26px] font-bold leading-[1.15] tracking-[-0.045em] sm:text-[30px] lg:text-[30px] ${
           dark ? "text-white" : "text-[#0b1c30]"
         }`}
       >
@@ -135,7 +135,7 @@ function SectionHeading({ eyebrow, title, highlight, description, center = false
       </h2>
       {description && (
         <p
-          className={`mt-5 text-base leading-8 sm:text-base ${
+          className={`mt-5 text-[15px] leading-8 sm:text-[15px] ${
             dark ? "text-slate-400" : "text-slate-600"
           }`}
         >
@@ -215,7 +215,7 @@ function WebDashboard() {
 
 function SEOVisual() {
   return (
-    <div className="rounded-xl border border-blue-100 bg-white p-5 shadow-[0_20px_55px_-25px_rgba(15,23,42,0.25)] sm:p-6">
+    <div className="rounded-xl border border-blue-100 bg-white p-5 shadow-[0_20px_55px_-25px_rgba(15,23,42,0.25)] sm:p-5">
       <div className="mb-7 flex items-center justify-between gap-3">
         <div>
           <div className="text-xs font-bold text-[#0b1c30]">
@@ -237,7 +237,7 @@ function SEOVisual() {
           ["+42%", "Conversions"],
         ].map(([value, label]) => (
           <div key={label} className="rounded-lg bg-[#f0f7ff] p-3">
-            <div className="text-xl font-extrabold text-blue-700 sm:text-2xl">
+            <div className="text-[20px] font-bold text-blue-700 sm:text-[18px]">
               {value}
             </div>
             <div className="mt-1 text-xs font-medium text-slate-500">
@@ -250,7 +250,7 @@ function SEOVisual() {
       <div className="mt-7">
         <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500">
           <span>Organic visibility trend</span>
-          <span className="text-emerald-600">↗ Improving</span>
+          <span className="text-emerald-600">→ Improving</span>
         </div>
 
         <div className="relative h-36 overflow-hidden rounded-lg bg-gradient-to-b from-blue-50 to-white">
@@ -315,7 +315,7 @@ function DesignVisual() {
           width={700}
           height={450}
           unoptimized
-          className="h-40 w-full object-cover sm:h-48"
+          className="h-32 w-full object-cover sm:h-36"
           loading="lazy"
         />
         <div className="p-4">
@@ -359,12 +359,12 @@ function DesignVisual() {
             Aa Typography
           </div>
           <div className="mt-1 text-xs text-slate-500">
-            Modern • Clear • Consistent
+            Modern · Clear · Consistent
           </div>
         </div>
       </div>
 
-      <div className="dark-dynamic col-span-2 flex items-center justify-between gap-4 rounded-xl bg-[#0b1120] p-5 text-white shadow-xl">
+      <div className="dark-dynamic col-span-2 flex items-center justify-between gap-4 rounded-xl bg-[#0b1120] p-5 text-white shadow-md">
         <div>
           <div className="text-sm font-bold">
             Impact. Copy. Code. Ship Faster.
@@ -495,7 +495,7 @@ function WordPressVisual() {
       </div>
 
       <div className="overflow-x-auto p-5">
-        <div className="min-w-[390px]">
+        <div className="min-w-[340px]">
           <div className="mb-4 grid grid-cols-3 gap-4 font-mono text-xs font-bold uppercase tracking-wider text-slate-400">
             <span>Integration</span>
             <span>Status</span>
@@ -620,7 +620,7 @@ export default function ServicesPage() {
         <div className="pointer-events-none absolute -left-40 top-0 -z-10 h-[450px] w-[450px] rounded-full bg-blue-400/15 blur-[120px]" />
         <div className="pointer-events-none absolute -right-40 top-32 -z-10 h-[450px] w-[450px] rounded-full bg-cyan-300/20 blur-[120px]" />
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
           <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
             <div className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-blue-600">
@@ -632,11 +632,11 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
 
             <div className="lg:col-span-7">
 
-              <h1 className="max-w-4xl text-[40px] font-extrabold leading-[1.12] tracking-[-0.055em] text-[#0b1c30] sm:text-5xl lg:text-[64px]">
+              <h1 className="max-w-4xl text-[40px] font-bold leading-[1.12] tracking-[-0.055em] text-[#0b1c30] sm:text-[34px] lg:text-[36px]">
 
                 Service Capabilities.
 
@@ -646,7 +646,7 @@ export default function ServicesPage() {
 
               </h1>
 
-              <p className="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-base">
+              <p className="mt-7 max-w-2xl text-[15px] leading-8 text-slate-600 sm:text-[15px]">
                 We partner directly with founders, CTOs, and product leaders
                 to engineer, build, and scale world-class systems. No
                 middlemen. No unnecessary intermediaries. Just senior
@@ -682,12 +682,12 @@ export default function ServicesPage() {
                 src="/images/heroes/services-infrastructure.webp"
                 alt="Modern data center infrastructure representing connected software, cloud, and automation services"
               />
-              <div className="absolute inset-x-0 bottom-0 rounded-b-[1.75rem] bg-gradient-to-t from-[#0b1120]/95 via-[#0b1120]/75 to-transparent p-5 pt-20 text-white sm:p-7 sm:pt-24">
+              <div className="absolute inset-x-0 bottom-0 rounded-b-[1.75rem] bg-gradient-to-t from-[#0b1120]/95 via-[#0b1120]/75 to-transparent p-5 pt-20 text-white sm:p-5 sm:pt-24">
                 <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-xs font-semibold text-cyan-300 backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
                   ENGINEERING-FIRST DELIVERY
                 </div>
-                <h2 className="text-lg font-bold sm:text-xl">
+                <h2 className="text-[16px] font-bold sm:text-[20px]">
                   Senior Engineers. Direct Repository Access.
                 </h2>
                 <p className="mt-2 text-xs leading-6 text-slate-300">
@@ -716,9 +716,9 @@ export default function ServicesPage() {
           02 — SERVICE CAPABILITIES
       ===================================================== */}
 
-      <section id="capabilities" className="bg-[#f8faff] py-16 sm:py-24 lg:py-28">
+      <section id="capabilities" className="bg-[#f8faff] py-16 sm:py-16 lg:py-16">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
           <div className="mb-14">
             <SectionHeading
@@ -745,9 +745,9 @@ export default function ServicesPage() {
               return (
                 <div
                   key={service.number}
-                  className={`relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 ${
+                  className={`relative grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-5 ${
                     dark
-                      ? "dark-dynamic overflow-hidden rounded-2xl bg-[#0b1120] p-6 sm:p-10 lg:p-12"
+                      ? "dark-dynamic overflow-hidden rounded-xl bg-[#0b1120] p-5 sm:p-5 lg:p-5"
                       : ""
                   }`}
                 >
@@ -774,7 +774,7 @@ export default function ServicesPage() {
                     </div>
 
                     <h2
-                      className={`text-3xl font-extrabold leading-tight tracking-[-0.04em] sm:text-4xl ${
+                      className={`text-[26px] font-bold leading-tight tracking-[-0.04em] sm:text-[30px] ${
                         dark ? "text-white" : "text-[#0b1c30]"
                       }`}
                     >
@@ -782,7 +782,7 @@ export default function ServicesPage() {
                     </h2>
 
                     <p
-                      className={`mt-5 text-base leading-8 ${
+                      className={`mt-5 text-[15px] leading-8 ${
                         dark ? "text-slate-400" : "text-slate-600"
                       }`}
                     >
@@ -882,9 +882,9 @@ export default function ServicesPage() {
           03 — TRANSPARENCY PRINCIPLES
       ===================================================== */}
 
-      <section className="bg-[#eff4ff] py-20 sm:py-24 lg:py-28">
+      <section className="bg-[#eff4ff] py-20 sm:py-16 lg:py-16">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
           <SectionHeading
             eyebrow="WHY TANVIKA SOFTWARE"
@@ -902,7 +902,7 @@ export default function ServicesPage() {
               return (
                 <div
                   key={item.number}
-                  className="group rounded-xl border border-blue-100 bg-white p-6 shadow-[0_10px_35px_-25px_rgba(15,23,42,0.3)] transition-all duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-[0_20px_45px_-20px_rgba(37,99,235,0.2)] sm:p-8"
+                  className="group rounded-xl border border-blue-100 bg-white p-5 shadow-[0_10px_35px_-25px_rgba(15,23,42,0.3)] transition-all duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-[0_20px_45px_-20px_rgba(37,99,235,0.2)] sm:p-5"
                 >
                   <div className="mb-7 flex items-center justify-between">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-all group-hover:bg-blue-600 group-hover:text-white">
@@ -913,7 +913,7 @@ export default function ServicesPage() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#0b1c30]">
+                  <h3 className="text-[20px] font-bold text-[#0b1c30]">
                     {item.title}
                   </h3>
 
@@ -934,7 +934,7 @@ export default function ServicesPage() {
               04 — ENGAGEMENT PLANS
           ================================================= */}
 
-          <div className="mt-24">
+          <div className="mt-16">
 
             <SectionHeading
               eyebrow="ENGAGEMENT MODELS"
@@ -949,7 +949,7 @@ export default function ServicesPage() {
               {plans.map((plan) => (
                 <div
                   key={plan.name}
-                  className={`relative flex flex-col rounded-xl border p-7 transition-all duration-300 hover:-translate-y-2 sm:p-8 ${
+                  className={`relative flex flex-col rounded-xl border p-5 transition-all duration-300 hover:-translate-y-2 sm:p-5 ${
                     plan.featured
                       ? "border-blue-500 bg-white shadow-[0_20px_60px_-20px_rgba(37,99,235,0.3)]"
                       : "border-blue-100 bg-white shadow-sm hover:border-blue-300"
@@ -966,11 +966,11 @@ export default function ServicesPage() {
                     {plan.name}
                   </div>
 
-                  <div className="mt-6 text-3xl font-extrabold tracking-tight text-[#0b1c30] sm:text-4xl">
+                  <div className="mt-6 text-[26px] font-bold tracking-tight text-[#0b1c30] sm:text-[30px]">
                     {plan.price}
                   </div>
 
-                  <p className="mt-4 min-h-[48px] text-xs leading-6 text-slate-500">
+                  <p className="mt-4 min-h-[44px] text-xs leading-6 text-slate-500">
                     {plan.description}
                   </p>
 
@@ -1029,22 +1029,22 @@ export default function ServicesPage() {
 
       <section
         id="consultation"
-        className="bg-white py-20 sm:py-24 lg:py-28"
+        className="bg-white py-20 sm:py-16 lg:py-16"
       >
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
-          <div className="grid grid-cols-1 gap-10 rounded-2xl border border-blue-100 bg-gradient-to-br from-[#f0f7ff] via-white to-[#eaf3ff] p-6 shadow-[0_25px_80px_-35px_rgba(37,99,235,0.25)] sm:p-9 lg:grid-cols-12 lg:items-center lg:gap-14 lg:p-12">
+          <div className="grid grid-cols-1 gap-5 rounded-xl border border-blue-100 bg-gradient-to-br from-[#f0f7ff] via-white to-[#eaf3ff] p-5 shadow-[0_25px_80px_-35px_rgba(37,99,235,0.25)] sm:p-5 lg:grid-cols-12 lg:items-center lg:gap-5 lg:p-5">
 
             <div className="lg:col-span-5">
 
               <SectionLabel>DIRECT ENGINEERING ENGAGEMENT</SectionLabel>
 
-              <h2 className="text-3xl font-extrabold leading-tight tracking-[-0.045em] text-[#0b1c30] sm:text-4xl lg:text-[46px]">
+              <h2 className="text-[26px] font-bold leading-tight tracking-[-0.045em] text-[#0b1c30] sm:text-[30px] lg:text-[30px]">
                 Schedule an Architectural Discovery Session
               </h2>
 
-              <p className="mt-6 text-base leading-8 text-slate-600">
+              <p className="mt-6 text-[15px] leading-8 text-slate-600">
                 Tell us what you&apos;re building. Our team will understand your
                 technical requirements, identify the right engineering
                 approach, and help define your next milestone.
@@ -1085,14 +1085,14 @@ export default function ServicesPage() {
 
             </div>
 
-            <div className="rounded-xl border border-blue-100 bg-white p-5 shadow-[0_15px_50px_-25px_rgba(15,23,42,0.2)] sm:p-8 lg:col-span-7">
+            <div className="rounded-xl border border-blue-100 bg-white p-5 shadow-[0_15px_50px_-25px_rgba(15,23,42,0.2)] sm:p-5 lg:col-span-7">
 
               <div className="mb-7 flex items-center justify-between gap-3">
                 <div>
                   <div className="font-mono text-xs font-bold uppercase tracking-widest text-blue-600">
                     Project Discovery / Intake
                   </div>
-                  <h3 className="mt-2 text-xl font-bold text-[#0b1c30]">
+                  <h3 className="mt-2 text-[20px] font-bold text-[#0b1c30]">
                     Tell us about your project
                   </h3>
                 </div>
@@ -1263,18 +1263,18 @@ export default function ServicesPage() {
 
       <footer className="dark-dynamic bg-[#0b1120] pb-8 pt-16 text-white sm:pt-20">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
-          <div className="mb-16 flex flex-col justify-between gap-8 rounded-2xl border border-white/10 bg-white/[0.055] p-6 sm:p-9 lg:flex-row lg:items-center">
+          <div className="mb-12 flex flex-col justify-between gap-5 rounded-xl border border-white/10 bg-white/[0.055] p-5 sm:p-5 lg:flex-row lg:items-center">
 
             <div className="max-w-xl">
               <SectionLabel dark>ENGINEERING NEWSLETTER</SectionLabel>
 
-              <h3 className="text-2xl font-bold leading-tight text-white sm:text-3xl">
+              <h3 className="text-[22px] font-bold leading-tight text-white sm:text-[26px]">
                 Stay Ahead of Edge Systems & AI Architectures
               </h3>
 
-              <p className="mt-3 text-base leading-7 text-slate-400">
+              <p className="mt-3 text-[15px] leading-7 text-slate-400">
                 Engineering insights, modern software architecture, AI
                 developments, and practical technology perspectives.
               </p>
@@ -1290,7 +1290,7 @@ export default function ServicesPage() {
 
           </div>
 
-          <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+          <div className="grid grid-cols-1 gap-5 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
 
             <div>
               <div className="mb-6 font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">

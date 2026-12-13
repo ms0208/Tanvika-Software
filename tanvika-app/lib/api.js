@@ -19,7 +19,7 @@ export async function apiRequest(path, options = {}) {
     !(typeof FormData !== "undefined" && options.body instanceof FormData) &&
     !headers.has("Content-Type")
   ) {
-    headers.set("Content-Type", "application/json");
+    headers.set("Content-Type", "application/json; charset=utf-8");
   }
 
   const response = await fetch(`${API_URL}${path}`, {

@@ -96,7 +96,7 @@ const plans = [
   {
     name: "Enterprise Platform",
     subtitle: "For complex products and growing teams",
-    price: "Let’s discuss",
+    price: "Let's discuss",
     featured: false,
     items: ["Scalable application architecture", "Role-based access and permissions", "Advanced integrations", "Performance and security reviews", "Ongoing engineering support"],
   },
@@ -129,13 +129,13 @@ export default function WebDevelopmentServicesPage() {
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-blue-300/30 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-cyan-200/40 blur-3xl" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-2 lg:px-10">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-5 py-20 sm:px-8 md:py-16 lg:grid-cols-2 lg:px-10">
           <div>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-700 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-cyan-500" />
               Web development services
             </div>
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl text-[30px] font-bold leading-[1.08] tracking-tight text-slate-950 sm:text-[34px] lg:text-[38px]">
               {managedService?.title || (
                 <>
                   Digital experiences
@@ -146,7 +146,7 @@ export default function WebDevelopmentServicesPage() {
                 </>
               )}
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
+            <p className="mt-7 max-w-xl text-[15px] leading-8 text-slate-600 sm:text-[16px]">
               {managedService?.description ||
                 "From high-performing websites to powerful web applications, Tanvika Software turns complex ideas into secure, scalable and intuitive digital products."}
             </p>
@@ -167,16 +167,16 @@ export default function WebDevelopmentServicesPage() {
             </div>
             <div className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-blue-100 pt-7">
               <div>
-                <p className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">01</p>
-                <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-base">Clear delivery process</p>
+                <p className="text-[22px] font-bold tracking-tight text-slate-950 sm:text-[26px]">01</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-[15px]">Clear delivery process</p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">360°</p>
-                <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-base">End-to-end development</p>
+                <p className="text-[22px] font-bold tracking-tight text-slate-950 sm:text-[26px]">360°</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-[15px]">End-to-end development</p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Built</p>
-                <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-base">For future growth</p>
+                <p className="text-[22px] font-bold tracking-tight text-slate-950 sm:text-[26px]">Built</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-[15px]">For future growth</p>
               </div>
             </div>
           </div>
@@ -204,16 +204,16 @@ export default function WebDevelopmentServicesPage() {
       </section>
 
       {/* SERVICES / STACK */}
-      <section id="services" className="bg-[#F6F9FF] py-20 md:py-28">
+      <section id="services" className="bg-[#F6F9FF] py-20 md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="mb-12 grid gap-6 md:grid-cols-[1fr_0.7fr] md:items-end">
+          <div className="mb-12 grid gap-5 md:grid-cols-[1fr_0.7fr] md:items-end">
             <div>
               <p className="mb-4 inline-flex rounded-full bg-blue-100 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Our technical foundation</p>
-              <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              <h2 className="max-w-2xl text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">
                 Every layer engineered for a better digital experience.
               </h2>
             </div>
-            <p className="max-w-lg text-base leading-7 text-slate-600 md:justify-self-end">
+            <p className="max-w-lg text-[15px] leading-7 text-slate-600 md:justify-self-end">
               We bring product thinking, modern frameworks and dependable engineering
               together to create web solutions that work beautifully from day one.
             </p>
@@ -223,13 +223,13 @@ export default function WebDevelopmentServicesPage() {
             {stack.map((item) => {
               const Icon = item.icon;
               return (
-                <article key={item.number} className="group flex min-h-[330px] flex-col rounded-2xl border border-blue-100/80 bg-white p-6 shadow-[0_8px_30px_-22px_rgba(15,23,42,0.25)] transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl">
+                <article key={item.number} className="group flex min-h-[330px] flex-col rounded-xl border border-blue-100/80 bg-white p-5 shadow-[0_8px_30px_-22px_rgba(15,23,42,0.25)] transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
                   <div className="mb-7 flex items-center justify-between">
                     <div className="rounded-xl bg-blue-50 p-3 text-blue-700 transition group-hover:bg-blue-600 group-hover:text-white"><Icon size={23} /></div>
                     <span className="font-mono text-xs text-slate-300">{item.number}</span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-slate-900">{item.title}</h3>
-                  <p className="mt-3 flex-1 text-base leading-6 text-slate-500">{item.description}</p>
+                  <h3 className="text-[16px] font-bold text-slate-900">{item.title}</h3>
+                  <p className="mt-3 flex-1 text-[15px] leading-6 text-slate-500">{item.description}</p>
                   <div className="mt-6 border-t border-slate-100 pt-5">
                     <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Technologies</p>
                     <div className="flex flex-wrap gap-2">
@@ -244,24 +244,24 @@ export default function WebDevelopmentServicesPage() {
       </section>
 
       {/* WHAT WE DELIVER */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-white py-20 md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
             <p className="mb-4 inline-flex rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">Built around outcomes</p>
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">More than code. A complete engineering partner.</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">We focus on the details that make your website or application useful, reliable and ready for real-world users.</p>
+            <h2 className="text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">More than code. A complete engineering partner.</h2>
+            <p className="mt-4 text-[15px] leading-7 text-slate-600">We focus on the details that make your website or application useful, reliable and ready for real-world users.</p>
           </div>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {capabilities.map((item, index) => {
               const Icon = item.icon;
               return (
-                <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                <article key={item.title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                   <div className="mb-6 flex items-center justify-between">
                     <div className="rounded-xl bg-indigo-50 p-3 text-indigo-700"><Icon size={22} /></div>
                     <span className="font-mono text-xs text-slate-300">0{index + 1}</span>
                   </div>
-                  <h3 className="text-xl font-extrabold text-slate-900">{item.title}</h3>
-                  <p className="mt-3 text-base leading-7 text-slate-500">{item.description}</p>
+                  <h3 className="text-[20px] font-bold text-slate-900">{item.title}</h3>
+                  <p className="mt-3 text-[15px] leading-7 text-slate-500">{item.description}</p>
                   <ul className="mt-6 space-y-3 border-t border-slate-100 pt-5">
                     {item.points.map((point) => <li key={point} className="flex gap-2 text-sm text-slate-600"><Check size={16} className="mt-0.5 shrink-0 text-blue-600" />{point}</li>)}
                   </ul>
@@ -273,22 +273,22 @@ export default function WebDevelopmentServicesPage() {
       </section>
 
       {/* PROCESS */}
-      <section className="bg-blue-50/70 py-20 md:py-24">
+      <section className="bg-blue-50/70 py-20 md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mx-auto max-w-2xl text-center">
             <p className="mb-4 inline-flex rounded-full bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-blue-700">A clear path forward</p>
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">From first conversation to launch.</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">A collaborative process that keeps priorities clear and progress visible.</p>
+            <h2 className="text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">From first conversation to launch.</h2>
+            <p className="mt-4 text-[15px] leading-7 text-slate-600">A collaborative process that keeps priorities clear and progress visible.</p>
           </div>
           <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {process.map(([number, title, description], index) => (
-              <div key={number} className="relative rounded-2xl border border-blue-100 bg-white p-6">
+              <div key={number} className="relative rounded-xl border border-blue-100 bg-white p-5">
                 <div className="mb-8 flex items-center justify-between">
                   <span className="font-mono text-sm font-bold text-blue-700">{number}</span>
                   {index < 3 && <ChevronRight className="hidden text-blue-300 xl:block" size={18} />}
                 </div>
-                <h3 className="text-lg font-extrabold text-slate-900">{title}</h3>
-                <p className="mt-3 text-base leading-6 text-slate-500">{description}</p>
+                <h3 className="text-[16px] font-bold text-slate-900">{title}</h3>
+                <p className="mt-3 text-[15px] leading-6 text-slate-500">{description}</p>
               </div>
             ))}
           </div>
@@ -296,18 +296,18 @@ export default function WebDevelopmentServicesPage() {
       </section>
 
       {/* DARK CASE STUDY — DARK SECTION COMES AFTER BRIGHT SECTIONS */}
-      <section id="case-study" className="dark-dynamic relative overflow-hidden bg-[#0B1120] py-20 text-white md:py-28">
+      <section id="case-study" className="dark-dynamic relative overflow-hidden bg-[#0B1120] py-20 text-white md:py-16">
         <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[100px]" />
         <div className="pointer-events-none absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[110px]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">
               <Sparkles size={13} /> Featured engineering approach
             </p>
-            <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+            <h2 className="max-w-xl text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]">
               Complex challenges deserve thoughtful digital solutions.
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-300">
+            <p className="mt-6 max-w-xl text-[15px] leading-7 text-slate-300">
               Whether you are launching a new platform or modernizing an existing
               product, we focus on practical architecture, measurable improvements
               and a smooth experience for your users.
@@ -316,11 +316,11 @@ export default function WebDevelopmentServicesPage() {
               Plan your project <ArrowRight size={16} />
             </a>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-5 shadow-2xl shadow-blue-950/30 sm:p-7">
+          <div className="rounded-xl border border-white/10 bg-slate-900/80 p-5 shadow-lg shadow-blue-950/30 sm:p-5">
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">Application architecture</p>
-                <p className="mt-1 text-base font-bold text-white">A connected product ecosystem</p>
+                <p className="mt-1 text-[15px] font-bold text-white">A connected product ecosystem</p>
               </div>
               <TerminalSquare className="text-cyan-300" size={22} />
             </div>
@@ -333,7 +333,7 @@ export default function WebDevelopmentServicesPage() {
               ].map(([Icon, title, desc]) => (
                 <div key={title} className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
                   <Icon size={19} className="text-cyan-300" />
-                  <p className="mt-4 text-base font-bold text-white">{title}</p>
+                  <p className="mt-4 text-[15px] font-bold text-white">{title}</p>
                   <p className="mt-1 text-xs text-slate-400">{desc}</p>
                 </div>
               ))}
@@ -351,21 +351,21 @@ export default function WebDevelopmentServicesPage() {
       </section>
 
       {/* ENGAGEMENT OPTIONS */}
-      <section className="bg-[#F6F9FF] py-20 md:py-28">
+      <section className="bg-[#F6F9FF] py-20 md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <p className="mb-4 inline-flex rounded-full bg-blue-100 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Flexible engagement</p>
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">The right team for your next step.</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">Every project is different. We shape the scope around your goals, timeline and requirements.</p>
+            <h2 className="text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">The right team for your next step.</h2>
+            <p className="mt-4 text-[15px] leading-7 text-slate-600">Every project is different. We shape the scope around your goals, timeline and requirements.</p>
           </div>
           <div className="grid gap-5 lg:grid-cols-3">
             {plans.map((plan) => (
-              <article key={plan.name} className={`relative flex flex-col rounded-2xl border p-7 ${plan.featured ? "border-blue-600 bg-[#0B1120] text-white shadow-2xl shadow-blue-900/15" : "border-slate-200 bg-white text-slate-900 shadow-sm"}`}>
+              <article key={plan.name} className={`relative flex flex-col rounded-xl border p-5 ${plan.featured ? "border-blue-600 bg-[#0B1120] text-white shadow-lg shadow-blue-900/15" : "border-slate-200 bg-white text-slate-900 shadow-sm"}`}>
                 {plan.featured && <span className="absolute right-5 top-5 rounded-full bg-blue-600 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Popular choice</span>}
                 <p className={`text-xs font-bold uppercase tracking-[0.14em] ${plan.featured ? "text-cyan-300" : "text-blue-700"}`}>Web development</p>
-                <h3 className="mt-4 text-2xl font-extrabold">{plan.name}</h3>
-                <p className={`mt-2 min-h-12 text-base leading-6 ${plan.featured ? "text-slate-300" : "text-slate-500"}`}>{plan.subtitle}</p>
-                <p className="mt-7 text-2xl font-extrabold">{plan.price}</p>
+                <h3 className="mt-4 text-[22px] font-bold">{plan.name}</h3>
+                <p className={`mt-2 min-h-12 text-[15px] leading-6 ${plan.featured ? "text-slate-300" : "text-slate-500"}`}>{plan.subtitle}</p>
+                <p className="mt-7 text-[22px] font-bold">{plan.price}</p>
                 <div className={`my-7 h-px ${plan.featured ? "bg-white/10" : "bg-slate-100"}`} />
                 <ul className="mb-8 flex-1 space-y-4">
                   {plan.items.map((item) => <li key={item} className={`flex gap-2 text-sm ${plan.featured ? "text-slate-200" : "text-slate-600"}`}><Check size={16} className={`mt-0.5 shrink-0 ${plan.featured ? "text-cyan-300" : "text-blue-600"}`} />{item}</li>)}
@@ -380,35 +380,35 @@ export default function WebDevelopmentServicesPage() {
       </section>
 
       {/* CONTACT FORM */}
-      <section id="contact" className="bg-white py-20 md:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:px-10">
+      <section id="contact" className="bg-white py-20 md:py-16">
+        <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:px-10">
           <div className="pt-3">
-            <p className="mb-4 inline-flex rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">Let’s build together</p>
-            <h2 className="max-w-lg text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Tell us what you have in mind.</h2>
-            <p className="mt-5 max-w-md text-base leading-7 text-slate-600">
+            <p className="mb-4 inline-flex rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">Let's build together</p>
+            <h2 className="max-w-lg text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">Tell us what you have in mind.</h2>
+            <p className="mt-5 max-w-md text-[15px] leading-7 text-slate-600">
               Share a little about your project. Our team can help you identify
               the right approach, technology and next steps.
             </p>
             <div className="mt-9 space-y-5">
-              <div className="flex gap-3"><div className="rounded-xl bg-blue-50 p-3 text-blue-700"><Globe2 size={19} /></div><div><p className="text-base font-bold text-slate-900">A digital partner</p><p className="mt-1 text-xs text-slate-500">From idea validation to production launch.</p></div></div>
-              <div className="flex gap-3"><div className="rounded-xl bg-blue-50 p-3 text-blue-700"><GitBranch size={19} /></div><div><p className="text-base font-bold text-slate-900">A transparent process</p><p className="mt-1 text-xs text-slate-500">Clear milestones, communication and reviews.</p></div></div>
-              <div className="flex gap-3"><div className="rounded-xl bg-blue-50 p-3 text-blue-700"><ShieldCheck size={19} /></div><div><p className="text-base font-bold text-slate-900">Built with care</p><p className="mt-1 text-xs text-slate-500">Quality, security and maintainability matter.</p></div></div>
+              <div className="flex gap-3"><div className="rounded-xl bg-blue-50 p-3 text-blue-700"><Globe2 size={19} /></div><div><p className="text-[15px] font-bold text-slate-900">A digital partner</p><p className="mt-1 text-xs text-slate-500">From idea validation to production launch.</p></div></div>
+              <div className="flex gap-3"><div className="rounded-xl bg-blue-50 p-3 text-blue-700"><GitBranch size={19} /></div><div><p className="text-[15px] font-bold text-slate-900">A transparent process</p><p className="mt-1 text-xs text-slate-500">Clear milestones, communication and reviews.</p></div></div>
+              <div className="flex gap-3"><div className="rounded-xl bg-blue-50 p-3 text-blue-700"><ShieldCheck size={19} /></div><div><p className="text-[15px] font-bold text-slate-900">Built with care</p><p className="mt-1 text-xs text-slate-500">Quality, security and maintainability matter.</p></div></div>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-[#F8FAFF] p-6 shadow-[0_20px_70px_-45px_rgba(37,99,235,0.35)] sm:p-9">
+          <div className="rounded-xl border border-slate-200 bg-[#F8FAFF] p-5 shadow-[0_20px_70px_-45px_rgba(37,99,235,0.35)] sm:p-5">
             {submitted ? (
               <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
                 <div className="rounded-full bg-emerald-100 p-4 text-emerald-700"><CircleCheck size={30} /></div>
-                <h3 className="mt-5 text-2xl font-extrabold text-slate-900">Thanks for reaching out!</h3>
-                <p className="mt-3 max-w-sm text-base leading-6 text-slate-500">Your details have been captured in this demo interface. Connect the form to your backend or email service to receive real enquiries.</p>
+                <h3 className="mt-5 text-[22px] font-bold text-slate-900">Thanks for reaching out!</h3>
+                <p className="mt-3 max-w-sm text-[15px] leading-6 text-slate-500">Your details have been captured in this demo interface. Connect the form to your backend or email service to receive real enquiries.</p>
                 <button onClick={() => setSubmitted(false)} className="mt-7 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-700">Send another enquiry</button>
               </div>
             ) : (
               <>
                 <div className="mb-7">
-                  <h3 className="text-xl font-extrabold text-slate-950">Start a conversation</h3>
-                  <p className="mt-2 text-base text-slate-500">Fields marked with * are required.</p>
+                  <h3 className="text-[20px] font-bold text-slate-950">Start a conversation</h3>
+                  <p className="mt-2 text-[15px] text-slate-500">Fields marked with * are required.</p>
                 </div>
                 <form onSubmit={submitForm} className="space-y-5">
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -451,19 +451,19 @@ export default function WebDevelopmentServicesPage() {
       {/* DARK FOOTER */}
       <footer className="dark-dynamic bg-[#0B1120] text-white">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
-          <div className="mb-14 flex flex-col justify-between gap-7 rounded-2xl border border-white/10 bg-white/[0.04] p-7 md:flex-row md:items-center md:p-9">
+          <div className="mb-14 flex flex-col justify-between gap-5 rounded-xl border border-white/10 bg-white/[0.04] p-5 md:flex-row md:items-center md:p-5">
             <div className="max-w-xl">
               <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-300"><span className="h-2 w-2 rounded-full bg-cyan-300" /> Tanvika Software</div>
-              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Have an idea worth building?</h2>
-              <p className="mt-3 text-base leading-6 text-slate-400">Let’s turn your next digital challenge into a practical, high-quality solution.</p>
+              <h2 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Have an idea worth building?</h2>
+              <p className="mt-3 text-[15px] leading-6 text-slate-400">Let's turn your next digital challenge into a practical, high-quality solution.</p>
             </div>
             <a href="#contact" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-500">Talk to our team <ArrowRight size={16} /></a>
           </div>
 
-          <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <a href="#" className="inline-flex items-center gap-1 text-xl font-extrabold tracking-tight">Tanvika <span className="text-blue-400">Software.</span></a>
-              <p className="mt-4 max-w-xs text-base leading-6 text-slate-400">Thoughtful web development and digital engineering for businesses ready to grow.</p>
+              <a href="#" className="inline-flex items-center gap-1 text-[20px] font-bold tracking-tight">Tanvika <span className="text-blue-400">Software.</span></a>
+              <p className="mt-4 max-w-xs text-[15px] leading-6 text-slate-400">Thoughtful web development and digital engineering for businesses ready to grow.</p>
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Services</h3>
@@ -483,8 +483,8 @@ export default function WebDevelopmentServicesPage() {
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Let’s connect</h3>
-              <p className="mt-5 text-base leading-6 text-slate-400">Have a question about your next project? Start a conversation with our team.</p>
+              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Let's connect</h3>
+              <p className="mt-5 text-[15px] leading-6 text-slate-400">Have a question about your next project? Start a conversation with our team.</p>
               <a href="#contact" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-300 hover:text-white">Send an enquiry <ArrowUpRight size={15} /></a>
             </div>
           </div>

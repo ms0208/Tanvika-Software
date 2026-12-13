@@ -20,7 +20,7 @@ export function DesktopNavLink({ item }) {
     <Link
       href={item.href}
       aria-current={active ? "page" : undefined}
-      className={`relative whitespace-nowrap py-4 text-[15px] font-bold transition-all duration-300 hover:-translate-y-0.5 hover:text-blue-600 ${
+      className={`relative whitespace-nowrap py-4 text-[13px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:text-blue-600 ${
         active
           ? "text-blue-600 after:absolute after:bottom-2 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-blue-600"
           : "text-slate-600"
@@ -39,7 +39,7 @@ export function MobileNavLink({ item }) {
     <Link
       href={item.href}
       aria-current={active ? "page" : undefined}
-      className={`rounded-lg border-l-2 px-4 py-3 text-[15px] font-bold transition ${
+      className={`rounded-lg border-l-2 px-4 py-3 text-[14px] font-semibold transition ${
         active
           ? "border-blue-600 bg-blue-50 text-blue-700"
           : "border-transparent text-slate-700 hover:bg-blue-50 hover:text-blue-600"
@@ -89,7 +89,7 @@ export function DesktopServicesSummary() {
   return (
     <summary
       aria-current={active ? "page" : undefined}
-      className={`relative flex cursor-pointer list-none items-center gap-1.5 py-4 text-[15px] font-bold transition-colors [&::-webkit-details-marker]:hidden ${
+      className={`relative flex cursor-pointer list-none items-center gap-1.5 py-4 text-[13px] font-semibold transition-colors [&::-webkit-details-marker]:hidden ${
         active
           ? "text-blue-600 after:absolute after:bottom-2 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-blue-600"
           : "text-slate-600 hover:text-blue-600"
@@ -111,7 +111,7 @@ export function MobileServicesSummary() {
   return (
     <summary
       aria-current={active ? "page" : undefined}
-      className={`flex cursor-pointer list-none items-center justify-between rounded-lg border-l-2 px-4 py-3 text-[15px] font-bold transition [&::-webkit-details-marker]:hidden ${
+      className={`flex cursor-pointer list-none items-center justify-between rounded-lg border-l-2 px-4 py-3 text-[14px] font-semibold transition [&::-webkit-details-marker]:hidden ${
         active
           ? "border-blue-600 bg-blue-50 text-blue-700"
           : "border-transparent text-slate-700 hover:bg-blue-50 hover:text-blue-600"

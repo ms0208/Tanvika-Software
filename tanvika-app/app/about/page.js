@@ -85,7 +85,7 @@ function SectionLabel({ children, light = false }) {
 function SectionTitle({ children, light = false }) {
   return (
     <h2
-      className={`text-3xl font-extrabold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-[46px] ${
+      className={`text-[26px] font-bold leading-tight tracking-[-0.04em] sm:text-[30px] lg:text-[30px] ${
         light ? "text-white" : "text-[#0b1c30]"
       }`}
     >
@@ -181,13 +181,13 @@ export default function AboutPage() {
           SECTION 1 — HERO
       ===================================================== */}
 
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#f8faff] via-[#f4f8ff] to-[#edf4ff] py-20 sm:py-24 lg:py-28">
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#f8faff] via-[#f4f8ff] to-[#edf4ff] py-20 sm:py-16 lg:py-16">
 
         <div className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-blue-400/10 blur-[110px]" />
 
         <div className="pointer-events-none absolute right-[-150px] top-40 -z-10 h-[450px] w-[450px] rounded-full bg-cyan-300/20 blur-[110px]" />
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-white/80 px-4 py-2 shadow-sm backdrop-blur-md">
 
@@ -197,16 +197,16 @@ export default function AboutPage() {
             </span>
 
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
-              Independent Engineering Studio • Established 2019
+              Independent Engineering Studio · Established 2019
             </span>
 
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-5">
 
             <div className="lg:col-span-7">
 
-              <h1 className="max-w-4xl text-[38px] font-extrabold leading-[1.12] tracking-[-0.055em] text-[#0b1c30] sm:text-5xl lg:text-[62px]">
+              <h1 className="max-w-4xl text-[38px] font-bold leading-[1.12] tracking-[-0.055em] text-[#0b1c30] sm:text-[34px] lg:text-[36px]">
 
                 {heroTitle}{" "}
 
@@ -216,7 +216,7 @@ export default function AboutPage() {
 
               </h1>
 
-              <p className="mt-7 max-w-2xl text-[15px] leading-8 text-slate-600 sm:text-base">
+              <p className="mt-7 max-w-2xl text-[15px] leading-8 text-slate-600 sm:text-[15px]">
                 {heroDescription}
               </p>
               {pageContentError && (
@@ -225,9 +225,9 @@ export default function AboutPage() {
                 </p>
               )}
 
-              <div className="group relative mt-8 max-w-md overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-[0_20px_60px_-20px_rgba(37,99,235,0.18)]">
+              <div className="group relative mt-8 max-w-md overflow-hidden rounded-xl border border-blue-100 bg-white p-5 shadow-[0_20px_60px_-20px_rgba(37,99,235,0.18)]">
 
-                <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-blue-100/70 blur-3xl" />
+                <div className="absolute -right-10 -top-5 h-36 w-36 rounded-full bg-blue-100/70 blur-3xl" />
 
                 <div className="relative">
 
@@ -241,9 +241,9 @@ export default function AboutPage() {
 
                   </div>
 
-                  <div className="text-6xl font-extrabold leading-none tracking-tight text-blue-600">
+                  <div className="text-[38px] font-bold leading-none tracking-tight text-blue-600">
                     8.4
-                    <span className="ml-1 text-xl font-bold text-[#0b1c30]">
+                    <span className="ml-1 text-[20px] font-bold text-[#0b1c30]">
                       yrs
                     </span>
                   </div>
@@ -269,14 +269,14 @@ export default function AboutPage() {
                 src="/images/heroes/about-team.webp"
                 alt="Software engineers collaborating around a laptop in a modern technology office"
               />
-              <div className="absolute inset-x-0 bottom-0 rounded-b-[1.75rem] bg-gradient-to-t from-[#0b1120]/95 via-[#0b1120]/75 to-transparent p-5 pt-20 text-white sm:p-7 sm:pt-24">
+              <div className="absolute inset-x-0 bottom-0 rounded-b-[1.75rem] bg-gradient-to-t from-[#0b1120]/95 via-[#0b1120]/75 to-transparent p-5 pt-20 text-white sm:p-5 sm:pt-24">
                 <div className="mb-2 flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
                   <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-300">
                     Daily Engineering Cadence
                   </span>
                 </div>
-                <h3 className="text-base font-bold leading-snug sm:text-lg">
+                <h3 className="text-[15px] font-bold leading-snug sm:text-[16px]">
                   Direct GitHub PR Dispatches & Live Architectural Walkthroughs
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs text-slate-200">
@@ -302,11 +302,11 @@ export default function AboutPage() {
           SECTION 2 — ENGINEERING PRINCIPLES
       ===================================================== */}
 
-      <section className="relative bg-[#eff4ff] py-20 sm:py-24 lg:py-28">
+      <section className="relative bg-[#eff4ff] py-20 sm:py-16 lg:py-16">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
 
             <div className="max-w-2xl">
 
@@ -318,7 +318,7 @@ export default function AboutPage() {
 
             </div>
 
-            <p className="max-w-md text-base leading-7 text-slate-600">
+            <p className="max-w-md text-[15px] leading-7 text-slate-600">
               How we build production software. No hand-waving, no intermediate
               account tier, no corporate theater.
             </p>
@@ -333,7 +333,7 @@ export default function AboutPage() {
               return (
                 <div
                   key={item.number}
-                  className="group flex flex-col justify-between overflow-hidden rounded-xl border border-blue-100/80 bg-white p-6 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.2)] transition-all duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-[0_20px_40px_-18px_rgba(37,99,235,0.2)]"
+                  className="group flex flex-col justify-between overflow-hidden rounded-xl border border-blue-100/80 bg-white p-5 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.2)] transition-all duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-[0_20px_40px_-18px_rgba(37,99,235,0.2)]"
                 >
 
                   <div>
@@ -354,7 +354,7 @@ export default function AboutPage() {
                       {item.eyebrow}
                     </div>
 
-                    <h3 className="mb-4 text-xl font-bold leading-snug tracking-tight text-[#0b1c30]">
+                    <h3 className="mb-4 text-[20px] font-bold leading-snug tracking-tight text-[#0b1c30]">
                       {item.title}
                     </h3>
 
@@ -383,9 +383,9 @@ export default function AboutPage() {
 
           {/* Delivery workflow */}
 
-          <div className="mt-10 rounded-2xl border border-white/10 bg-[#0b1120] p-7 text-white shadow-2xl sm:p-9">
+          <div className="mt-10 rounded-xl border border-white/10 bg-[#0b1120] p-5 text-white shadow-lg sm:p-5">
 
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
 
               <div className="lg:col-span-4">
 
@@ -393,13 +393,13 @@ export default function AboutPage() {
                   Our Engineering Delivery Lifecycle
                 </SectionLabel>
 
-                <h3 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+                <h3 className="text-[22px] font-bold leading-tight tracking-tight sm:text-[26px]">
                   From Architecture RFC to Ephemeral Deployment
                 </h3>
 
               </div>
 
-              <div className="grid grid-cols-2 gap-7 sm:grid-cols-4 lg:col-span-8">
+              <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 lg:col-span-8">
 
                 {deliverySteps.map((step) => (
                   <div key={step.number}>
@@ -431,9 +431,9 @@ export default function AboutPage() {
           SECTION 3 — LEADERSHIP
       ===================================================== */}
 
-      <section className="bg-[#f8faff] py-20 sm:py-24 lg:py-28">
+      <section className="bg-[#f8faff] py-20 sm:py-16 lg:py-16">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
           <div className="mb-12 max-w-3xl">
 
@@ -443,7 +443,7 @@ export default function AboutPage() {
               Leadership & Practice Leads
             </SectionTitle>
 
-            <p className="mt-5 text-base leading-8 text-slate-600 sm:text-base">
+            <p className="mt-5 text-[15px] leading-8 text-slate-600 sm:text-[15px]">
               Meet the senior architects and designers directly guiding your
               projects. We work hands-on every week—refining systems,
               reviewing code alongside client engineers, and shaping
@@ -452,7 +452,7 @@ export default function AboutPage() {
 
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
             {leadership.map((person, index) => {
               const teamImage = typeof person.imageUrl === "string" ? apiAssetUrl(person.imageUrl) : "";
@@ -491,7 +491,7 @@ export default function AboutPage() {
 
                   <div>
 
-                    <h3 className="text-xl font-bold tracking-tight text-[#0b1c30]">
+                    <h3 className="text-[20px] font-bold tracking-tight text-[#0b1c30]">
                       {person.name}
                     </h3>
 
@@ -534,15 +534,15 @@ export default function AboutPage() {
           SECTION 4 — GLOBAL ENGINEERING HUBS
       ===================================================== */}
 
-      <section className="dark-dynamic relative overflow-hidden bg-[#0b1120] py-20 text-white sm:py-24 lg:py-28">
+      <section className="dark-dynamic relative overflow-hidden bg-[#0b1120] py-20 text-white sm:py-16 lg:py-16">
 
         <div className="pointer-events-none absolute -left-48 bottom-0 h-[500px] w-[500px] rounded-full bg-blue-600/20 blur-[130px]" />
 
         <div className="pointer-events-none absolute -right-40 top-0 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[120px]" />
 
-        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
-          <div className="mb-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="mb-14 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
 
             <div className="lg:col-span-6">
 
@@ -556,13 +556,13 @@ export default function AboutPage() {
 
               </div>
 
-              <h2 className="text-3xl font-extrabold leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[46px]">
+              <h2 className="text-[26px] font-bold leading-tight tracking-[-0.04em] text-white sm:text-[30px] lg:text-[30px]">
 
                 Follow-the-Sun Engineering Across San Francisco & Hyderabad
 
               </h2>
 
-              <p className="mt-6 max-w-xl text-base leading-8 text-slate-400 sm:text-base">
+              <p className="mt-6 max-w-xl text-[15px] leading-8 text-slate-400 sm:text-[15px]">
                 We maintain physical engineering squads in the world&apos;s two
                 most critical tech epicenters. San Francisco handles
                 architectural strategy and advisory; Hyderabad drives rigorous
@@ -573,7 +573,7 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
 
-              <div className="group rounded-xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/[0.09]">
+              <div className="group rounded-xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/[0.09]">
 
                 <div className="mb-5 flex items-center justify-between">
 
@@ -585,21 +585,21 @@ export default function AboutPage() {
 
                 </div>
 
-                <h3 className="text-xl font-bold leading-snug text-white">
+                <h3 className="text-[20px] font-bold leading-snug text-white">
                   Cyber Gateway, HITEC City
                 </h3>
 
-                <p className="mt-3 text-base text-slate-400">
+                <p className="mt-3 text-[15px] text-slate-400">
                   Hyderabad, Telangana 500081
                 </p>
 
                 <div className="mt-6 border-t border-white/10 pt-4 text-xs leading-6 text-cyan-200">
-                  Core R&D • 24/7 Systems Reliability • Data Pipelines
+                  Core R&D · 24/7 Systems Reliability · Data Pipelines
                 </div>
 
               </div>
 
-              <div className="group rounded-xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-xl transition-all duration-300 hover:border-blue-400/40 hover:bg-white/[0.09]">
+              <div className="group rounded-xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-xl transition-all duration-300 hover:border-blue-400/40 hover:bg-white/[0.09]">
 
                 <div className="mb-5 flex items-center justify-between">
 
@@ -611,16 +611,16 @@ export default function AboutPage() {
 
                 </div>
 
-                <h3 className="text-xl font-bold leading-snug text-white">
+                <h3 className="text-[20px] font-bold leading-snug text-white">
                   580 Howard St, Suite 400
                 </h3>
 
-                <p className="mt-3 text-base text-slate-400">
+                <p className="mt-3 text-[15px] text-slate-400">
                   San Francisco, CA 94105
                 </p>
 
                 <div className="mt-6 border-t border-white/10 pt-4 text-xs leading-6 text-blue-200">
-                  Client Architecture • Executive Advisory • Product UX
+                  Client Architecture · Executive Advisory · Product UX
                 </div>
 
               </div>
@@ -631,9 +631,9 @@ export default function AboutPage() {
 
           {/* Global collaboration */}
 
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
 
-            <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl lg:col-span-7">
+            <div className="overflow-hidden rounded-xl border border-white/10 shadow-lg lg:col-span-7">
 
               <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuKIBXajUgRJkFKECRGHAr6vGCszxW61Kwhhg1NimhnJJatEEm2owawBXrRncJfOHbBMeZwXUX6KVZMjOKhiTjlWHT8QEPz-i5FKkUoqErxxxqkAruHnY4HKT99ORUBoLEa-0e_Ma7Z3QD5GW52RtP1BJjEHA3m7WuxDGMNaAvLFdP0_-fGVcrkgwZDv7y1aF27GGXSHkuDURYutdWg6wq0RcFG_uicGvYFm5lNQRw"
@@ -642,14 +642,14 @@ export default function AboutPage() {
                 height={800}
                 loading="lazy"
                 unoptimized
-                className="h-[340px] w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-[430px]"
+                className="h-[240px] w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-[280px]"
               />
 
             </div>
 
             <div className="lg:col-span-5">
 
-              <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-6 sm:p-8">
+              <div className="rounded-xl border border-white/10 bg-white/[0.045] p-5 sm:p-5">
 
                 <div className="mb-5 flex items-center gap-3 text-cyan-300">
 
@@ -661,11 +661,11 @@ export default function AboutPage() {
 
                 </div>
 
-                <h3 className="text-2xl font-bold leading-tight text-white">
+                <h3 className="text-[22px] font-bold leading-tight text-white">
                   Overlapping Timezones = Zero Blocked Pull Requests
                 </h3>
 
-                <p className="mt-5 text-base leading-7 text-slate-400">
+                <p className="mt-5 text-[15px] leading-7 text-slate-400">
                   While Pacific teams specify domain requirements and validate
                   client acceptance criteria, our Hyderabad squad executes
                   comprehensive system builds and integration test passes.
@@ -678,7 +678,7 @@ export default function AboutPage() {
 
                   <div>
 
-                    <div className="text-3xl font-extrabold text-cyan-300 sm:text-4xl">
+                    <div className="text-[26px] font-bold text-cyan-300 sm:text-[30px]">
                       99.98%
                     </div>
 
@@ -690,7 +690,7 @@ export default function AboutPage() {
 
                   <div>
 
-                    <div className="text-3xl font-extrabold text-blue-300 sm:text-4xl">
+                    <div className="text-[26px] font-bold text-blue-300 sm:text-[30px]">
                       {"< 15m"}
                     </div>
 
@@ -716,15 +716,15 @@ export default function AboutPage() {
           SECTION 5 — CAREERS
       ===================================================== */}
 
-      <section className="bg-[#eff4ff] py-20 sm:py-24 lg:py-28">
+      <section className="bg-[#eff4ff] py-20 sm:py-16 lg:py-16">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
-          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-blue-100 bg-white p-7 shadow-sm sm:p-10 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-xl border border-blue-100 bg-white p-5 shadow-sm sm:p-5 lg:flex-row lg:items-center">
             <div>
               <SectionLabel>Careers</SectionLabel>
               <SectionTitle>No current vacancies</SectionTitle>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-[15px]">
                 We do not have any open positions listed right now. Visit our
                 Careers page to explore the teams and check for future openings.
               </p>
@@ -749,11 +749,11 @@ export default function AboutPage() {
 
       <footer className="dark-dynamic bg-[#0b1120] pb-8 pt-16 text-white sm:pt-20">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
           {/* Newsletter */}
 
-          <div className="mb-16 flex flex-col justify-between gap-8 rounded-2xl border border-white/10 bg-white/[0.055] p-6 backdrop-blur-xl sm:p-9 lg:flex-row lg:items-center">
+          <div className="mb-12 flex flex-col justify-between gap-5 rounded-xl border border-white/10 bg-white/[0.055] p-5 backdrop-blur-xl sm:p-5 lg:flex-row lg:items-center">
 
             <div className="max-w-xl">
 
@@ -767,11 +767,11 @@ export default function AboutPage() {
 
               </div>
 
-              <h3 className="text-2xl font-bold leading-tight text-white sm:text-3xl">
+              <h3 className="text-[22px] font-bold leading-tight text-white sm:text-[26px]">
                 Stay Ahead of Edge Systems & AI Architectures
               </h3>
 
-              <p className="mt-3 text-base leading-7 text-slate-400">
+              <p className="mt-3 text-[15px] leading-7 text-slate-400">
                 Engineering dispatches on distributed micro-frontends,
                 high-concurrency RAG pipelines, and digital growth mechanics.
               </p>
@@ -815,7 +815,7 @@ export default function AboutPage() {
 
           {/* Footer columns */}
 
-          <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+          <div className="grid grid-cols-1 gap-5 border-b border-white/10 pb-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
 
             {/* Column 1 */}
 

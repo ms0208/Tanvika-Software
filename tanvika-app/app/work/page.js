@@ -77,7 +77,7 @@ function Stat({ value, label, dark = false }) {
       }`}
     >
       <p
-        className={`text-2xl font-extrabold tracking-tight sm:text-3xl ${
+        className={`text-[22px] font-bold tracking-tight sm:text-[26px] ${
           dark ? "text-cyan-300" : "text-blue-700"
         }`}
       >
@@ -181,7 +181,7 @@ function CaseStudySection({ item, reverse = false }) {
 
   return (
     <section
-      className={`relative overflow-hidden py-20 md:py-24 ${
+      className={`relative overflow-hidden py-20 md:py-16 ${
         dark ? "dark-dynamic bg-[#0b1120] text-white" : "bg-[#f0f5ff] text-slate-900"
       }`}
     >
@@ -189,7 +189,7 @@ function CaseStudySection({ item, reverse = false }) {
         <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-blue-600/10 blur-[130px]" />
       )}
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-5 sm:px-8 lg:grid-cols-12 lg:gap-5 lg:px-10">
         <div
           className={`lg:col-span-7 ${
             reverse ? "lg:order-2" : ""
@@ -207,7 +207,7 @@ function CaseStudySection({ item, reverse = false }) {
           </div>
 
           <h2
-            className={`max-w-2xl text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-[36px] ${
+            className={`max-w-2xl text-[22px] font-bold leading-tight tracking-tight sm:text-[26px] lg:text-[36px] ${
               dark ? "text-white" : "text-slate-950"
             }`}
           >
@@ -215,7 +215,7 @@ function CaseStudySection({ item, reverse = false }) {
           </h2>
 
           <p
-            className={`mt-4 max-w-2xl text-xs leading-6 sm:text-base ${
+            className={`mt-4 max-w-2xl text-xs leading-6 sm:text-[15px] ${
               dark ? "text-slate-400" : "text-slate-600"
             }`}
           >
@@ -284,7 +284,7 @@ function CaseStudySection({ item, reverse = false }) {
               unoptimized={item.imageUrl.startsWith("http")}
             />
           ) : (
-            <div className={`flex min-h-64 items-center justify-center rounded-xl border p-8 text-center text-sm ${dark ? "border-white/10 bg-white/5 text-slate-400" : "border-blue-100 bg-white text-slate-500"}`}>
+            <div className={`flex min-h-52 items-center justify-center rounded-xl border p-5 text-center text-sm ${dark ? "border-white/10 bg-white/5 text-slate-400" : "border-blue-100 bg-white text-slate-500"}`}>
               No project image has been added.
             </div>
           )}
@@ -360,20 +360,20 @@ export default function WorkCaseStudiesPage() {
         <div className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-cyan-400/10 blur-[120px]" />
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-5 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <SectionBadge dark>
                 MEASURABLE ENGINEERING OUTCOMES
               </SectionBadge>
 
-              <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+              <h1 className="max-w-4xl text-[30px] font-bold leading-[1.08] tracking-tight sm:text-[34px] md:text-[38px]">
                 Architectural Case Studies &{" "}
                 <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
                   Measurable Commercial Impact
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-2xl text-base leading-7 text-slate-400 sm:text-base">
+              <p className="mt-6 max-w-2xl text-[15px] leading-7 text-slate-400 sm:text-[15px]">
                 Deep-dive performance detailing how our senior engineering
                 squads solve high-stakes, enterprise-level monoliths, and
                 orchestrate high-performance architectures with zero client
@@ -386,7 +386,7 @@ export default function WorkCaseStudiesPage() {
                 src="/images/heroes/work-code.webp"
                 alt="Software professional reviewing a digital project dashboard on a laptop"
               />
-              <div className="relative mx-3 -mt-12 rounded-xl border border-white/10 bg-[#101d32]/95 p-5 shadow-xl backdrop-blur-xl">
+              <div className="relative mx-3 -mt-12 rounded-xl border border-white/10 bg-[#101d32]/95 p-5 shadow-md backdrop-blur-xl">
                 <div className="mb-3 flex items-center justify-between">
                   <span className="text-xs font-bold tracking-widest text-slate-400">
                     PUBLISHED CASE STUDIES
@@ -394,7 +394,7 @@ export default function WorkCaseStudiesPage() {
                   <TrendingUp size={17} className="text-cyan-300" />
                 </div>
 
-                <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                <p className="text-[30px] font-bold tracking-tight text-white sm:text-[34px]">
                   {projectsLoading ? "..." : projects.length}
                 </p>
 
@@ -433,11 +433,11 @@ export default function WorkCaseStudiesPage() {
       {/* CASE STUDIES */}
 
       {projectsLoading ? (
-        <section className="bg-[#f0f5ff] px-5 py-24 text-center">
+        <section className="bg-[#f0f5ff] px-5 py-16 text-center">
           <p role="status" className="text-sm text-slate-500">Loading published projects...</p>
         </section>
       ) : projectsError ? (
-        <section className="bg-[#f0f5ff] px-5 py-24 text-center">
+        <section className="bg-[#f0f5ff] px-5 py-16 text-center">
           <p role="alert" className="text-sm text-red-600">{projectsError}</p>
         </section>
       ) : filteredStudies.length > 0 ? (
@@ -449,14 +449,14 @@ export default function WorkCaseStudiesPage() {
           />
         ))
       ) : (
-        <section className="bg-[#f0f5ff] px-5 py-24 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100 text-blue-600">
+        <section className="bg-[#f0f5ff] px-5 py-16 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
             <Layers3 size={30} />
           </div>
-          <h2 className="mt-5 text-2xl font-extrabold text-slate-900">
+          <h2 className="mt-5 text-[22px] font-bold text-slate-900">
             {projects.length === 0 ? "No published case studies yet" : "No projects in this category"}
           </h2>
-          <p className="mt-3 text-base text-slate-500">
+          <p className="mt-3 text-[15px] text-slate-500">
             Published projects added in the admin dashboard will appear here.
           </p>
           <button
@@ -470,18 +470,18 @@ export default function WorkCaseStudiesPage() {
 
       {/* ENGINEERING PRINCIPLES */}
 
-      <section className="dark-dynamic bg-[#0b1120] py-20 text-white md:py-24">
+      <section className="dark-dynamic bg-[#0b1120] py-20 text-white md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mx-auto mb-14 max-w-3xl text-center">
             <SectionBadge dark>
               ENGINEERING PRINCIPLES & RELIABILITY
             </SectionBadge>
 
-            <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+            <h2 className="text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]">
               Engineered for Enterprise Stability, Not Prototypes
             </h2>
 
-            <p className="mt-5 text-base leading-7 text-slate-400">
+            <p className="mt-5 text-[15px] leading-7 text-slate-400">
               Every client engagement is built upon strict architectural
               foundations that prioritize low latency, zero-regression
               pipelines, and documented security compliance.
@@ -498,7 +498,7 @@ export default function WorkCaseStudiesPage() {
                   <item.icon size={21} strokeWidth={1.8} />
                 </div>
 
-                <h3 className="text-sm font-extrabold text-white">
+                <h3 className="text-sm font-bold text-white">
                   {item.title}
                 </h3>
 
@@ -522,21 +522,21 @@ export default function WorkCaseStudiesPage() {
 
           {/* BLUEPRINT CTA */}
 
-          <div className="relative mt-12 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 p-6 shadow-2xl shadow-blue-950/40 sm:p-9">
+          <div className="relative mt-12 overflow-hidden rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 p-5 shadow-lg shadow-blue-950/40 sm:p-5">
             <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[40px] border-white/5" />
 
-            <div className="relative flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
+            <div className="relative flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold tracking-widest text-blue-100">
                   <FileText size={12} />
                   FREE TECHNICAL WHITEPAPER
                 </div>
 
-                <h2 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+                <h2 className="text-[22px] font-bold leading-tight text-white sm:text-[26px]">
                   Download Our 2025 Enterprise Migration Blueprint
                 </h2>
 
-                <p className="mt-4 text-xs leading-6 text-blue-100 sm:text-base">
+                <p className="mt-4 text-xs leading-6 text-blue-100 sm:text-[15px]">
                   A 48-page technical architecture guide on decomposing
                   monolithic stacks, orchestrating high-concurrency vector
                   RAG pipelines, and mitigating risk during live production
@@ -569,14 +569,14 @@ export default function WorkCaseStudiesPage() {
       {/* NEWSLETTER */}
 
       <section className="dark-dynamic bg-[#0b1120] px-5 pb-12 sm:px-8 lg:px-10">
-        <div className="mx-auto max-w-7xl rounded-2xl border border-white/10 bg-[#111d30] p-6 sm:p-8">
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+        <div className="mx-auto max-w-7xl rounded-xl border border-white/10 bg-[#111d30] p-5 sm:p-5">
+          <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
             <div>
               <SectionBadge dark>
                 TECHNOLOGY & ENGINEERING INSIGHTS
               </SectionBadge>
 
-              <h3 className="text-xl font-extrabold text-white">
+              <h3 className="text-[20px] font-bold text-white">
                 Stay Ahead of Edge Systems & AI Architectures
               </h3>
 

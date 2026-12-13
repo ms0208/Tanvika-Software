@@ -118,19 +118,19 @@ export default function BrandIdentityDesignPage() {
             <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-[#F7FAFF] to-[#EAF3FF]">
                 <div className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
                 <div className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-cyan-100/70 blur-3xl" />
-                <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1fr_1fr] lg:px-10">
+                <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-5 py-16 sm:px-8 md:py-16 lg:grid-cols-[1fr_1fr] lg:px-10">
                     <div>
                         <Eyebrow>Brand identity & UI / UX systems</Eyebrow>
-                        <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.07] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.65rem]">
+                        <h1 className="max-w-2xl text-[30px] font-bold leading-[1.07] tracking-tight text-slate-950 sm:text-[34px] lg:text-[40px]">
                             {managedService?.title || "Bespoke Brand Identity & Tokenized Design Systems"}
                         </h1>
-                        <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-base">
+                        <p className="mt-6 max-w-xl text-[15px] leading-7 text-slate-600 sm:text-[15px]">
                             {managedService?.description || "We create distinctive brand identities and rigorous, accessible UI component systems that bridge the gap between Figma creativity and production code."}
                         </p>
                         <ServiceApiStatus error={serviceError} />
                         <div className="mt-7 grid max-w-xl grid-cols-3 gap-3 border-y border-blue-100 py-5">
                             {[["ACCESSIBILITY", "120+ WCAG AAA", "Modular Components"], ["DESIGN TOKENS", "100% Tokenized", "UI Basis & Variables"], ["CODE PARITY", "Zero Friction", "Developer Handoff"]].map(([label, value, sub]) => (
-                                <div key={label}><p className="text-xs font-bold uppercase tracking-wider text-blue-600">{label}</p><p className="mt-2 text-base font-extrabold text-slate-900 sm:text-base">{value}</p><p className="mt-1 text-xs text-slate-500">{sub}</p></div>
+                                <div key={label}><p className="text-xs font-bold uppercase tracking-wider text-blue-600">{label}</p><p className="mt-2 text-[15px] font-bold text-slate-900 sm:text-[15px]">{value}</p><p className="mt-1 text-xs text-slate-500">{sub}</p></div>
                             ))}
                         </div>
                         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -148,11 +148,11 @@ export default function BrandIdentityDesignPage() {
             </section>
 
             {/* CAPABILITIES */}
-            <section id="capabilities" className="bg-[#EFF7FF] py-20 md:py-24">
+            <section id="capabilities" className="bg-[#EFF7FF] py-20 md:py-16">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
                     <div className="mb-11 grid gap-5 md:grid-cols-[1fr_.7fr] md:items-end">
-                        <div><Eyebrow>Full-spectrum design capabilities</Eyebrow><h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Engineering-Grade Creative Capabilities</h2></div>
-                        <p className="max-w-lg text-base leading-7 text-slate-600 md:justify-self-end">Every asset is engineered for durability, global accessibility, and seamless integration into mission-critical development stacks.</p>
+                        <div><Eyebrow>Full-spectrum design capabilities</Eyebrow><h2 className="max-w-2xl text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">Engineering-Grade Creative Capabilities</h2></div>
+                        <p className="max-w-lg text-[15px] leading-7 text-slate-600 md:justify-self-end">Every asset is engineered for durability, global accessibility, and seamless integration into mission-critical development stacks.</p>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         {capabilities.map((item) => {
@@ -160,9 +160,9 @@ export default function BrandIdentityDesignPage() {
                             return <article key={item.title} className="rounded-xl border border-white bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                                 <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><Icon size={19} /></div>
                                 <p className="text-xs font-bold uppercase tracking-[.13em] text-blue-600">{item.tag}</p>
-                                <h3 className="mt-2 text-base font-extrabold leading-snug text-slate-900">{item.title}</h3>
+                                <h3 className="mt-2 text-[15px] font-bold leading-snug text-slate-900">{item.title}</h3>
                                 <p className="mt-3 text-xs leading-6 text-slate-500">{item.text}</p>
-                                <div className="mt-5 border-t border-slate-100 pt-4"><p className="mb-3 text-xs font-extrabold uppercase tracking-widest text-slate-400">Key deliverables</p><ul className="space-y-2">{item.bullets.map((b) => <li key={b} className="flex gap-2 text-xs leading-4 text-slate-600"><Check size={12} className="mt-0.5 shrink-0 text-blue-600" />{b}</li>)}</ul></div>
+                                <div className="mt-5 border-t border-slate-100 pt-4"><p className="mb-3 text-xs font-bold uppercase tracking-widest text-slate-400">Key deliverables</p><ul className="space-y-2">{item.bullets.map((b) => <li key={b} className="flex gap-2 text-xs leading-4 text-slate-600"><Check size={12} className="mt-0.5 shrink-0 text-blue-600" />{b}</li>)}</ul></div>
                             </article>;
                         })}
                     </div>
@@ -170,13 +170,13 @@ export default function BrandIdentityDesignPage() {
             </section>
 
             {/* DARK TOKEN ARCHITECTURE */}
-            <section className="dark-dynamic relative overflow-hidden bg-[#081323] py-20 text-white md:py-24">
+            <section className="dark-dynamic relative overflow-hidden bg-[#081323] py-20 text-white md:py-16">
                 <div className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-blue-600/20 blur-[100px]" />
                 <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
                     <Eyebrow dark>Case study / Starlight design system</Eyebrow>
-                    <div className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end"><h2 className="max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">Starlight Media Enterprise Token Architecture</h2><span className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-cyan-200">Client: Starlight Media <span className="mx-2 text-slate-600">·</span> Enterprise UI</span></div>
+                    <div className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end"><h2 className="max-w-2xl text-[26px] font-bold tracking-tight sm:text-[30px]">Starlight Media Enterprise Token Architecture</h2><span className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-cyan-200">Client: Starlight Media <span className="mx-2 text-slate-600">·</span> Enterprise UI</span></div>
                     <div className="grid gap-5 lg:grid-cols-[.85fr_1.15fr]">
-                        <div className="rounded-2xl border border-white/10 bg-[#111F34] p-5 sm:p-7">
+                        <div className="rounded-xl border border-white/10 bg-[#111F34] p-5 sm:p-5">
                             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-slate-400"><span>Live design token architecture</span><span className="text-emerald-300">● Synced</span></div>
                             <div className="mt-6 rounded-xl border border-white/10 bg-[#0A1729] p-4">
                                 <p className="text-xs font-bold text-cyan-300">CORE DESIGN TOKENS</p>
@@ -186,10 +186,10 @@ export default function BrandIdentityDesignPage() {
                             <div className="mt-4 rounded-lg bg-[#07101F] p-3 font-mono text-xs leading-5 text-cyan-200"><p className="text-slate-500">{"// Variable mapping"}</p><p>--brand-primary: var(--blue-600);</p><p>--surface-card: var(--neutral-0);</p><p>--radius-control: 0.5rem;</p></div>
                             <p className="mt-5 text-xs leading-5 text-slate-500">Reusable tokens provide a consistent visual language across products and platforms.</p>
                         </div>
-                        <div className="rounded-2xl border border-white/10 bg-[#111F34] p-5 sm:p-7">
-                            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-slate-400"><span>Design system / component dashboard</span><span className="text-cyan-300">Figma ↔ Code</span></div>
+                        <div className="rounded-xl border border-white/10 bg-[#111F34] p-5 sm:p-5">
+                            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-slate-400"><span>Design system / component dashboard</span><span className="text-cyan-300">Figma → Code</span></div>
                             <div className="mt-6 rounded-xl border border-white/10 bg-[#0A1729] p-4 sm:p-5">
-                                <div className="flex items-center gap-3"><div className="rounded-lg bg-blue-600 p-2.5"><Layers size={18} /></div><div><p className="text-base font-bold">Starlight Component Engine</p><p className="mt-1 text-xs text-slate-400">Atomic UI library · Theme variables</p></div><span className="ml-auto rounded-full bg-emerald-400/10 px-2 py-1 text-xs font-bold text-emerald-300">LIVE TELEMETRY</span></div>
+                                <div className="flex items-center gap-3"><div className="rounded-lg bg-blue-600 p-2.5"><Layers size={18} /></div><div><p className="text-[15px] font-bold">Starlight Component Engine</p><p className="mt-1 text-xs text-slate-400">Atomic UI library · Theme variables</p></div><span className="ml-auto rounded-full bg-emerald-400/10 px-2 py-1 text-xs font-bold text-emerald-300">LIVE TELEMETRY</span></div>
                                 <div className="mt-7"><div className="flex items-center justify-between text-xs text-slate-400"><span>Component coverage</span><span className="font-bold text-cyan-300">92.1% sync</span></div><div className="mt-3 flex h-16 items-end gap-1.5">{[24, 34, 42, 49, 61, 76, 88, 100].map((v, i) => <div key={i} style={{ height: `${v}%` }} className={`flex-1 rounded-t-sm ${i > 5 ? "bg-cyan-400" : "bg-blue-600"}`} />)}</div></div>
                                 <div className="mt-6 flex flex-wrap gap-2"><button type="button" className="rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-bold text-white">Deploy Token Node</button><button type="button" className="rounded-lg border border-white/15 px-4 py-2.5 text-xs font-bold text-slate-300">Figma Inspect</button></div>
                             </div>
@@ -209,26 +209,26 @@ export default function BrandIdentityDesignPage() {
             </section>
 
             {/* FOUR SPRINTS */}
-            <section className="bg-[#F7F9FF] py-20 md:py-24">
+            <section className="bg-[#F7F9FF] py-20 md:py-16">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
                     <Eyebrow>Four-week sprint sequence</Eyebrow>
-                    <h2 className="max-w-3xl text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Four Disciplined Sprints to Production Parity</h2>
-                    <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">We replace subjective design churn with milestone-driven sprints, continuous developer validation, and automated accessibility CI checks.</p>
+                    <h2 className="max-w-3xl text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">Four Disciplined Sprints to Production Parity</h2>
+                    <p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">We replace subjective design churn with milestone-driven sprints, continuous developer validation, and automated accessibility CI checks.</p>
                     <div className="mt-11 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                         {sprints.map((sprint) => <article key={sprint.no} className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">
-                            <div className="flex items-center justify-between"><span className="rounded-md bg-blue-50 px-2.5 py-1.5 font-mono text-xs font-extrabold text-blue-700">Sprint {sprint.no}</span><span className="text-xs font-semibold text-slate-400">{sprint.time}</span></div>
-                            <h3 className="mt-5 text-base font-extrabold leading-snug text-slate-950">{sprint.title}</h3>
+                            <div className="flex items-center justify-between"><span className="rounded-md bg-blue-50 px-2.5 py-1.5 font-mono text-xs font-bold text-blue-700">Sprint {sprint.no}</span><span className="text-xs font-semibold text-slate-400">{sprint.time}</span></div>
+                            <h3 className="mt-5 text-[15px] font-bold leading-snug text-slate-950">{sprint.title}</h3>
                             <p className="mt-3 text-xs leading-6 text-slate-500">{sprint.text}</p>
-                            <div className="mt-5 border-t border-slate-100 pt-4"><p className="text-xs font-extrabold uppercase tracking-widest text-blue-600">Key deliverable</p><p className="mt-2 text-xs font-semibold leading-5 text-slate-700">{sprint.output}</p></div>
+                            <div className="mt-5 border-t border-slate-100 pt-4"><p className="text-xs font-bold uppercase tracking-widest text-blue-600">Key deliverable</p><p className="mt-2 text-xs font-semibold leading-5 text-slate-700">{sprint.output}</p></div>
                         </article>)}
                     </div>
                 </div>
             </section>
 
             {/* FAQ */}
-            <section className="bg-[#EEF7FF] py-20 md:py-24">
+            <section className="bg-[#EEF7FF] py-20 md:py-16">
                 <div className="mx-auto max-w-4xl px-5 sm:px-8">
-                    <div className="mb-10 text-center"><Eyebrow>Specification clarity</Eyebrow><h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">System Specifications & Collaboration Details</h2></div>
+                    <div className="mb-10 text-center"><Eyebrow>Specification clarity</Eyebrow><h2 className="text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">System Specifications & Collaboration Details</h2></div>
                     <div className="space-y-3">
                         {questions.map((item, i) => <div key={item.q} className="overflow-hidden rounded-xl border border-blue-100 bg-white">
                             <button type="button" onClick={() => setOpenFaq(openFaq === i ? -1 : i)} aria-expanded={openFaq === i} className="flex w-full items-center gap-4 px-5 py-5 text-left text-xs font-bold text-slate-800 transition hover:text-blue-700 sm:px-6">
@@ -241,17 +241,17 @@ export default function BrandIdentityDesignPage() {
             </section>
 
             {/* DARK PROJECT FORM */}
-            <section id="contact" className="dark-dynamic bg-[#081323] py-20 text-white md:py-24">
-                <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-10">
+            <section id="contact" className="dark-dynamic bg-[#081323] py-20 text-white md:py-16">
+                <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-10">
                     <div>
                         <Eyebrow dark>Design engineering engagement</Eyebrow>
-                        <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Start Your Brand & UI Design Project</h2>
-                        <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">Schedule an architectural consultation with our Principal Design Engineers. We will review your current design debt, evaluate component duplication, and deliver an execution roadmap.</p>
+                        <h2 className="max-w-xl text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]">Start Your Brand & UI Design Project</h2>
+                        <p className="mt-5 max-w-lg text-[15px] leading-7 text-slate-300">Schedule an architectural consultation with our Principal Design Engineers. We will review your current design debt, evaluate component duplication, and deliver an execution roadmap.</p>
                         <ul className="mt-8 space-y-4">{["Direct pairing with Principal UX Directors (no junior agency bias)", "Fixed-bid sprint deliverables with deterministic milestone dates", "100% intellectual property ownership of all Figma files & code repositories"].map((x) => <li key={x} className="flex gap-3 text-xs leading-5 text-slate-300"><Check size={15} className="mt-0.5 shrink-0 text-cyan-300" />{x}</li>)}</ul>
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-[#142238] p-6 shadow-2xl sm:p-8">
-                        {sent ? <div className="flex min-h-96 flex-col items-center justify-center text-center"><div className="rounded-full bg-emerald-400/10 p-4 text-emerald-300"><CircleCheck size={30} /></div><h3 className="mt-5 text-2xl font-extrabold">Brief received!</h3><p className="mt-3 max-w-sm text-base leading-6 text-slate-300">This is a frontend demo confirmation. Connect the form to your backend to store and process project briefs.</p><button type="button" onClick={() => setSent(false)} className="mt-6 rounded-full bg-blue-600 px-5 py-3 text-xs font-bold text-white">Submit another brief</button></div> : <>
-                            <div className="mb-6"><p className="text-xs font-bold uppercase tracking-[.16em] text-cyan-300">Project intake</p><h3 className="mt-2 text-xl font-extrabold">Direct Design Engineering Brief</h3><p className="mt-2 text-xs leading-5 text-slate-400">Complete the project brief to configure your initial consultation.</p></div>
+                    <div className="rounded-xl border border-white/10 bg-[#142238] p-5 shadow-lg sm:p-5">
+                        {sent ? <div className="flex min-h-96 flex-col items-center justify-center text-center"><div className="rounded-full bg-emerald-400/10 p-4 text-emerald-300"><CircleCheck size={30} /></div><h3 className="mt-5 text-[22px] font-bold">Brief received!</h3><p className="mt-3 max-w-sm text-[15px] leading-6 text-slate-300">This is a frontend demo confirmation. Connect the form to your backend to store and process project briefs.</p><button type="button" onClick={() => setSent(false)} className="mt-6 rounded-full bg-blue-600 px-5 py-3 text-xs font-bold text-white">Submit another brief</button></div> : <>
+                            <div className="mb-6"><p className="text-xs font-bold uppercase tracking-[.16em] text-cyan-300">Project intake</p><h3 className="mt-2 text-[20px] font-bold">Direct Design Engineering Brief</h3><p className="mt-2 text-xs leading-5 text-slate-400">Complete the project brief to configure your initial consultation.</p></div>
                             <form onSubmit={submit} className="space-y-4">
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <Field label="Full name *"><input required name="name" value={form.name} onChange={update} placeholder="e.g. Sarah Johnson" className={inputClass} /></Field>
@@ -261,7 +261,7 @@ export default function BrandIdentityDesignPage() {
                                 <Field label="Engagement type"><select name="project" value={form.project} onChange={update} className={inputClass}><option>Full Tokenized Design System</option><option>Brand Identity & Guidelines</option><option>UI/UX Design & Prototyping</option><option>Component Library & Design Tokens</option><option>Accessibility Audit</option></select></Field>
                                 <Field label="Current technology stack"><input name="stack" value={form.stack} onChange={update} placeholder="e.g. Next.js, React, Tailwind CSS, Figma" className={inputClass} /></Field>
                                 <Field label="Brief project requirements *"><textarea required rows={4} name="brief" value={form.brief} onChange={update} placeholder="Mention current design debt, scope, components, accessibility requirements..." className={`${inputClass} resize-y`} /></Field>
-                                <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3.5 text-xs font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500">Submit Brief & Schedule Architecture Review <ArrowRight size={15} /></button>
+                                <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3.5 text-xs font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500">Submit Brief & Schedule Architecture Review <ArrowRight size={15} /></button>
                                 <p className="text-center text-xs text-slate-500">Your project information is used to respond to your enquiry.</p>
                             </form>
                         </>}
@@ -272,15 +272,15 @@ export default function BrandIdentityDesignPage() {
             {/* NEWSLETTER + FOOTER */}
             <footer className="dark-dynamic bg-[#07101E] text-white">
                 <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
-                    <div className="mb-12 flex flex-col gap-6 rounded-2xl border border-white/10 bg-[#142238] p-6 md:flex-row md:items-center md:justify-between md:p-8">
-                        <div><Eyebrow dark>Architecture newsletter</Eyebrow><h2 className="text-xl font-extrabold">Stay Ahead of Edge Systems & AI Architectures</h2><p className="mt-2 max-w-xl text-xs leading-5 text-slate-400">Engineering insights on design systems, frontend infrastructure, high-performance UI pipelines and digital growth mechanics.</p></div>
+                    <div className="mb-12 flex flex-col gap-5 rounded-xl border border-white/10 bg-[#142238] p-5 md:flex-row md:items-center md:justify-between md:p-5">
+                        <div><Eyebrow dark>Architecture newsletter</Eyebrow><h2 className="text-[20px] font-bold">Stay Ahead of Edge Systems & AI Architectures</h2><p className="mt-2 max-w-xl text-xs leading-5 text-slate-400">Engineering insights on design systems, frontend infrastructure, high-performance UI pipelines and digital growth mechanics.</p></div>
                         <form onSubmit={(e) => e.preventDefault()} className="flex w-full max-w-sm gap-2"><input type="email" required placeholder="engineering-lead@company.com" className="min-w-0 flex-1 rounded-lg border border-white/10 bg-[#0B1729] px-3 py-3 text-xs text-white outline-none placeholder:text-slate-500 focus:border-blue-500" /><button className="shrink-0 rounded-lg bg-blue-600 px-4 py-3 text-xs font-bold text-white hover:bg-blue-500">Subscribe <ArrowRight size={12} className="ml-1 inline" /></button></form>
                     </div>
-                    <div className="grid gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
-                        <div><h3 className="text-xs font-extrabold uppercase tracking-[.15em] text-cyan-300">01 // Core disciplines</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li>Visual Identity Systems</li><li>Digital Marketing & SEO</li><li>Graphic Design & UI Systems</li><li>AI & Web Development</li><li>WordPress Development</li></ul></div>
-                        <div><h3 className="text-xs font-extrabold uppercase tracking-[.15em] text-cyan-300">02 // Engineering & delivery</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li>Selected Case Studies</li><li>Methodology & Cadence</li><li>Client Design Systems</li><li>Security & Accessibility</li></ul></div>
-                        <div><h3 className="text-xs font-extrabold uppercase tracking-[.15em] text-cyan-300">03 // Global presence</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li>India: Engineering Hub</li><li>United States: Remote Delivery</li><li>United Kingdom: Digital Services</li><li>Enterprise-ready collaboration</li></ul></div>
-                        <div><h3 className="text-xs font-extrabold uppercase tracking-[.15em] text-cyan-300">04 // Institutional rigor</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li className="flex items-center gap-2"><ShieldCheck size={13} /> ISO 27001-ready practices</li><li className="flex items-center gap-2"><ShieldCheck size={13} /> WCAG 2.2 accessibility</li><li className="flex items-center gap-2"><ShieldCheck size={13} /> GDPR-aware data handling</li></ul><a href="#contact" className="mt-4 inline-flex rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-500">Accepting design projects <ArrowUpRight size={12} className="ml-1" /></a></div>
+                    <div className="grid gap-5 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
+                        <div><h3 className="text-xs font-bold uppercase tracking-[.15em] text-cyan-300">01 // Core disciplines</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li>Visual Identity Systems</li><li>Digital Marketing & SEO</li><li>Graphic Design & UI Systems</li><li>AI & Web Development</li><li>WordPress Development</li></ul></div>
+                        <div><h3 className="text-xs font-bold uppercase tracking-[.15em] text-cyan-300">02 // Engineering & delivery</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li>Selected Case Studies</li><li>Methodology & Cadence</li><li>Client Design Systems</li><li>Security & Accessibility</li></ul></div>
+                        <div><h3 className="text-xs font-bold uppercase tracking-[.15em] text-cyan-300">03 // Global presence</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li>India: Engineering Hub</li><li>United States: Remote Delivery</li><li>United Kingdom: Digital Services</li><li>Enterprise-ready collaboration</li></ul></div>
+                        <div><h3 className="text-xs font-bold uppercase tracking-[.15em] text-cyan-300">04 // Institutional rigor</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li className="flex items-center gap-2"><ShieldCheck size={13} /> ISO 27001-ready practices</li><li className="flex items-center gap-2"><ShieldCheck size={13} /> WCAG 2.2 accessibility</li><li className="flex items-center gap-2"><ShieldCheck size={13} /> GDPR-aware data handling</li></ul><a href="#contact" className="mt-4 inline-flex rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-500">Accepting design projects <ArrowUpRight size={12} className="ml-1" /></a></div>
                     </div>
                     <div className="flex flex-col gap-3 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"><p>© <CurrentYear /> Tanvika Software Inc. All rights reserved.</p><div className="flex flex-wrap gap-4"><a href="#" className="hover:text-white">Privacy Policy</a><a href="#" className="hover:text-white">Terms of Service</a><a href="#" className="hover:text-white">Accessibility Statement</a></div></div>
                 </div>

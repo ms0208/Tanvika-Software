@@ -38,7 +38,14 @@ app.use(
     maxAge: "1d",
   }),
 );
-app.use("/api", apiRouter);
+app.use(
+  "/api",
+  (_request, response, next) => {
+    response.setHeader("Content-Type", "application/json; charset=utf-8");
+    next();
+  },
+  apiRouter,
+);
 app.use(notFoundHandler);
 app.use(errorHandler);
 

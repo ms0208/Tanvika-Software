@@ -142,10 +142,10 @@ export default function DigitalMarketingServicesPage() {
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-sky-50 to-indigo-50">
         <div className="pointer-events-none absolute -right-28 -top-24 h-96 w-96 rounded-full bg-cyan-200/40 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:px-10">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-5 py-16 sm:px-8 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:px-10">
           <div>
             <SectionLabel>Growth & performance marketing</SectionLabel>
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.7rem]">
+            <h1 className="max-w-3xl text-[30px] font-bold leading-[1.06] tracking-tight text-slate-950 sm:text-[34px] lg:text-[40px]">
               {managedService?.title || (
                 <>
                   Data-Driven Digital Marketing &
@@ -155,7 +155,7 @@ export default function DigitalMarketingServicesPage() {
                 </>
               )}
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-base">
+            <p className="mt-6 max-w-xl text-[15px] leading-7 text-slate-600 sm:text-[15px]">
               {managedService?.description ||
                 "We unite scalable content systems, performance media, engineering precision and measurable insights to turn attention into predictable business growth. Build acquisition engines that produce accountable, sustainable results."}
             </p>
@@ -189,10 +189,10 @@ export default function DigitalMarketingServicesPage() {
           {[
             ["4.1x", "Illustrative return multiple", "Revenue efficiency focus", TrendingUp],
             ["48k+", "Illustrative monthly reach", "Audience opportunity", Users],
-            ["−41%", "Illustrative cost reduction", "Acquisition efficiency", Gauge],
+            ["↗41%", "Illustrative cost reduction", "Acquisition efficiency", Gauge],
           ].map(([value, label, sub, Icon]) => (
             <div key={label} className="rounded-xl border border-blue-100 bg-gradient-to-br from-white to-blue-50/80 p-5">
-              <div className="flex items-center justify-between"><p className="text-3xl font-extrabold tracking-tight text-slate-950">{value}</p><Icon size={18} className="text-blue-600" /></div>
+              <div className="flex items-center justify-between"><p className="text-[26px] font-bold tracking-tight text-slate-950">{value}</p><Icon size={18} className="text-blue-600" /></div>
               <p className="mt-1 text-xs font-bold text-slate-700">{label}</p>
               <p className="mt-1 text-xs text-slate-400">{sub}</p>
             </div>
@@ -202,17 +202,17 @@ export default function DigitalMarketingServicesPage() {
       </section>
 
       {/* GROWTH PARADIGM */}
-      <section className="bg-[#F7F9FF] py-20 md:py-24">
+      <section className="bg-[#F7F9FF] py-20 md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mx-auto max-w-2xl text-center">
             <SectionLabel>The growth advantage</SectionLabel>
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">The Growth Engineering Paradigm</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">Move beyond disconnected marketing activities with an integrated system that connects acquisition, product experience and measurable business outcomes.</p>
+            <h2 className="text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">The Growth Engineering Paradigm</h2>
+            <p className="mt-4 text-[15px] leading-7 text-slate-600">Move beyond disconnected marketing activities with an integrated system that connects acquisition, product experience and measurable business outcomes.</p>
           </div>
           <div className="mt-12 grid gap-5 lg:grid-cols-2">
-            <article className="rounded-2xl border border-blue-100 bg-gradient-to-br from-white to-blue-50 p-7 shadow-sm">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-blue-700"><Sparkles size={16} /> The conventional approach</div>
-              <h3 className="mt-5 text-xl font-extrabold text-slate-900">Activity without alignment.</h3>
+            <article className="rounded-xl border border-blue-100 bg-gradient-to-br from-white to-blue-50 p-5 shadow-sm">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700"><Sparkles size={16} /> The conventional approach</div>
+              <h3 className="mt-5 text-[20px] font-bold text-slate-900">Activity without alignment.</h3>
               <ul className="mt-6 space-y-4">
                 {[
                   "Cookie-dependent reporting with limited visibility across channels.",
@@ -223,9 +223,9 @@ export default function DigitalMarketingServicesPage() {
               </ul>
               <p className="mt-7 border-t border-blue-100 pt-5 text-xs font-bold uppercase tracking-wider text-slate-400">The challenge: disconnected signals</p>
             </article>
-            <article className="rounded-2xl border border-slate-700 bg-[#0C1830] p-7 text-white shadow-xl shadow-blue-950/10">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-cyan-300"><Zap size={16} /> The Tanvika growth engine</div>
-              <h3 className="mt-5 text-xl font-extrabold">One connected growth system.</h3>
+            <article className="rounded-xl border border-slate-700 bg-[#0C1830] p-5 text-white shadow-md shadow-blue-950/10">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300"><Zap size={16} /> The Tanvika growth engine</div>
+              <h3 className="mt-5 text-[20px] font-bold">One connected growth system.</h3>
               <ul className="mt-6 space-y-4">
                 {[
                   "Server-side event collection and reliable measurement foundations.",
@@ -241,27 +241,27 @@ export default function DigitalMarketingServicesPage() {
       </section>
 
       {/* CORE DISCIPLINES */}
-      <section id="disciplines" className="bg-[#EEF3FF] py-20 md:py-28">
+      <section id="disciplines" className="bg-[#EEF3FF] py-20 md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-12 grid gap-5 md:grid-cols-[1fr_0.7fr] md:items-end">
             <div>
               <SectionLabel>Acquisition stack</SectionLabel>
-              <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Our Core Marketing Disciplines</h2>
+              <h2 className="max-w-2xl text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">Our Core Marketing Disciplines</h2>
             </div>
-            <p className="max-w-lg text-base leading-7 text-slate-600 md:justify-self-end">From search-led growth to paid acquisition and analytics, our services work together to create a connected performance engine.</p>
+            <p className="max-w-lg text-[15px] leading-7 text-slate-600 md:justify-self-end">From search-led growth to paid acquisition and analytics, our services work together to create a connected performance engine.</p>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
             {disciplines.map((item, index) => {
               const Icon = item.icon;
               return (
-                <article key={item.title} className="group rounded-2xl border border-white bg-white p-6 shadow-[0_12px_35px_-28px_rgba(15,23,42,0.35)] transition hover:-translate-y-1 hover:shadow-xl sm:p-7">
+                <article key={item.title} className="group rounded-xl border border-white bg-white p-5 shadow-[0_12px_35px_-28px_rgba(15,23,42,0.35)] transition hover:-translate-y-1 hover:shadow-md sm:p-5">
                   <div className="flex items-center justify-between">
                     <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-blue-700">{item.eyebrow}</span>
                     <div className="rounded-xl bg-blue-50 p-2.5 text-blue-700 transition group-hover:bg-blue-600 group-hover:text-white"><Icon size={19} /></div>
                   </div>
                   <p className="mt-6 text-xs font-bold uppercase tracking-wider text-slate-400">0{index + 1} / Growth discipline</p>
-                  <h3 className="mt-2 text-xl font-extrabold tracking-tight text-slate-950">{item.title}</h3>
-                  <p className="mt-3 text-base leading-6 text-slate-500">{item.description}</p>
+                  <h3 className="mt-2 text-[20px] font-bold tracking-tight text-slate-950">{item.title}</h3>
+                  <p className="mt-3 text-[15px] leading-6 text-slate-500">{item.description}</p>
                   {index === 0 && <div className="mt-5 rounded-xl bg-[#0C1830] p-4 text-xs leading-5 text-cyan-100"><span className="text-cyan-300">SEO / STRUCTURE</span><br />Intent mapping → scalable templates → useful content → technical validation</div>}
                   {index === 1 && <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50/70 p-4"><div className="flex items-center justify-between text-xs font-bold text-slate-500"><span>CAMPAIGN PERFORMANCE</span><span className="text-emerald-600">Optimization loop</span></div><div className="mt-3 flex h-12 items-end gap-1.5">{[30, 42, 35, 58, 50, 68, 62, 82, 76, 96, 88, 100].map((v, i) => <div key={i} style={{ height: `${v}%` }} className="flex-1 rounded-t-sm bg-gradient-to-t from-blue-600 to-cyan-400" />)}</div></div>}
                   {index === 2 && <div className="mt-5 rounded-xl border border-slate-100 p-4"><div className="flex items-center justify-between text-xs font-bold text-slate-500"><span>CONVERSION JOURNEY</span><span className="text-blue-700">Illustrative</span></div><div className="mt-3 space-y-2">{[["Visitors", "100%"], ["Engaged", "72%"], ["Qualified", "38%"], ["Converted", "16%"]].map(([label, width]) => <div key={label} className="flex items-center gap-3 text-xs"><span className="w-16 text-slate-500">{label}</span><div className="h-2 flex-1 rounded-full bg-slate-100"><div style={{ width }} className="h-full rounded-full bg-gradient-to-r from-blue-600 to-cyan-400" /></div><span className="w-8 text-right font-bold text-slate-600">{width}</span></div>)}</div></div>}
@@ -275,39 +275,39 @@ export default function DigitalMarketingServicesPage() {
       </section>
 
       {/* DARK CASE STUDY */}
-      <section className="dark-dynamic relative overflow-hidden bg-[#091326] py-20 text-white md:py-28">
+      <section className="dark-dynamic relative overflow-hidden bg-[#091326] py-20 text-white md:py-16">
         <div className="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[110px]" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <SectionLabel light>Featured growth case study</SectionLabel>
-              <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Lumina Living: Engineering a 4.1x ROAS Paradigm</h2>
+              <h2 className="text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]">Lumina Living: Engineering a 4.1x ROAS Paradigm</h2>
             </div>
             <p className="text-xs font-semibold text-cyan-200">Omnichannel high-ticket retail</p>
           </div>
           <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7">
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 sm:p-5">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">The growth challenge</p>
-              <h3 className="mt-3 text-xl font-extrabold">Turning fragmented acquisition into a measurable engine.</h3>
-              <p className="mt-4 text-base leading-7 text-slate-300">A conceptual retail growth scenario focused on bringing paid media, organic discovery, landing page experience and analytics into one coordinated operating model.</p>
+              <h3 className="mt-3 text-[20px] font-bold">Turning fragmented acquisition into a measurable engine.</h3>
+              <p className="mt-4 text-[15px] leading-7 text-slate-300">A conceptual retail growth scenario focused on bringing paid media, organic discovery, landing page experience and analytics into one coordinated operating model.</p>
               <div className="mt-7 border-t border-white/10 pt-6">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">The Tanvika execution approach</p>
                 <ul className="mt-4 space-y-3">{["Server-side event collection and conversion signal validation.", "Programmatic landing pages aligned with search and audience intent.", "Creative testing and campaign optimization across channels.", "CRO experiments informed by funnel and behavior analysis."].map((point) => <li key={point} className="flex gap-2 text-sm leading-6 text-slate-300"><Check size={15} className="mt-1 shrink-0 text-cyan-300" />{point}</li>)}</ul>
               </div>
               <div className="mt-7 grid grid-cols-3 gap-2 border-t border-white/10 pt-6">
-                {[["4.1x", "Illustrative ROAS"], ["+42%", "Illustrative lift"], ["$340K", "Illustrative revenue"]].map(([value, label]) => <div key={label} className="rounded-lg bg-white/[0.05] p-3"><p className="text-xl font-extrabold text-white sm:text-2xl">{value}</p><p className="mt-1 text-xs text-slate-400">{label}</p></div>)}
+                {[["4.1x", "Illustrative ROAS"], ["+42%", "Illustrative lift"], ["$340K", "Illustrative revenue"]].map(([value, label]) => <div key={label} className="rounded-lg bg-white/[0.05] p-3"><p className="text-[20px] font-bold text-white sm:text-[18px]">{value}</p><p className="mt-1 text-xs text-slate-400">{label}</p></div>)}
               </div>
             </div>
             <div className="flex flex-col gap-4">
-              <div className="relative min-h-64 flex-1 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-slate-700 via-slate-800 to-[#101D35] p-6">
+              <div className="relative min-h-52 flex-1 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-slate-700 via-slate-800 to-[#101D35] p-5">
                 <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(135deg, transparent 45%, rgba(34,211,238,.25) 45.5%, transparent 46%), linear-gradient(45deg, transparent 60%, rgba(59,130,246,.25) 60.5%, transparent 61%)" }} />
-                <div className="relative flex h-full min-h-52 flex-col justify-between">
+                <div className="relative flex h-full min-h-48 flex-col justify-between">
                   <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-cyan-200"><span>Retail experience preview</span><ShoppingBag size={17} /></div>
-                  <div><p className="text-3xl font-extrabold tracking-tight">LUMINA<span className="text-cyan-300">.</span></p><p className="mt-2 max-w-xs text-xs leading-5 text-slate-300">A considered digital storefront built around discovery, product storytelling and a smooth path to purchase.</p></div>
+                  <div><p className="text-[26px] font-bold tracking-tight">LUMINA<span className="text-cyan-300">.</span></p><p className="mt-2 max-w-xs text-xs leading-5 text-slate-300">A considered digital storefront built around discovery, product storytelling and a smooth path to purchase.</p></div>
                   <div className="flex gap-2"><span className="rounded-full border border-white/20 px-3 py-1 text-xs text-slate-200">Discover</span><span className="rounded-full border border-white/20 px-3 py-1 text-xs text-slate-200">Explore</span><span className="rounded-full border border-cyan-300/40 bg-cyan-300/10 px-3 py-1 text-xs text-cyan-200">Shop</span></div>
                 </div>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">Connected growth channels</p>
                 <div className="mt-4 grid grid-cols-2 gap-3">{[["Organic search", "Demand capture"], ["Paid media", "Audience reach"], ["CRO", "Experience"], ["Analytics", "Measurement"]].map(([title, sub]) => <div key={title} className="rounded-lg bg-white/[0.04] p-3"><p className="text-xs font-bold text-white">{title}</p><p className="mt-1 text-xs text-slate-400">{sub}</p></div>)}</div>
               </div>
@@ -318,18 +318,18 @@ export default function DigitalMarketingServicesPage() {
       </section>
 
       {/* SPRINT FRAMEWORK */}
-      <section className="bg-white py-20 md:py-24">
+      <section className="bg-white py-20 md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <SectionLabel>Execution framework</SectionLabel>
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Our Growth Sprint Framework</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">A practical sequence that moves from measurement foundations to faster experimentation and sustainable growth.</p>
+            <h2 className="text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">Our Growth Sprint Framework</h2>
+            <p className="mt-4 text-[15px] leading-7 text-slate-600">A practical sequence that moves from measurement foundations to faster experimentation and sustainable growth.</p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {frameworks.map((item, index) => <article key={item.number} className={`rounded-2xl border p-6 ${index === 1 ? "border-blue-200 bg-white shadow-lg shadow-blue-900/5" : "border-blue-100 bg-[#F4F7FF]"}`}>
-              <div className="flex items-center justify-between"><span className="font-mono text-sm font-extrabold text-blue-700">SPRINT {item.number}</span><span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-700">{index === 0 ? "Foundation" : index === 1 ? "Build" : "Scale"}</span></div>
-              <h3 className="mt-6 text-xl font-extrabold text-slate-950">{item.title}</h3>
-              <p className="mt-3 min-h-20 text-base leading-6 text-slate-500">{item.description}</p>
+            {frameworks.map((item, index) => <article key={item.number} className={`rounded-xl border p-5 ${index === 1 ? "border-blue-200 bg-white shadow-lg shadow-blue-900/5" : "border-blue-100 bg-[#F4F7FF]"}`}>
+              <div className="flex items-center justify-between"><span className="font-mono text-sm font-bold text-blue-700">SPRINT {item.number}</span><span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-700">{index === 0 ? "Foundation" : index === 1 ? "Build" : "Scale"}</span></div>
+              <h3 className="mt-6 text-[20px] font-bold text-slate-950">{item.title}</h3>
+              <p className="mt-3 min-h-20 text-[15px] leading-6 text-slate-500">{item.description}</p>
               <ul className="mt-5 space-y-3 border-t border-blue-100 pt-5">{item.items.map((point) => <li key={point} className="flex gap-2 text-xs leading-5 text-slate-600"><Check size={14} className="mt-0.5 shrink-0 text-blue-600" />{point}</li>)}</ul>
               <p className="mt-6 text-xs font-bold uppercase tracking-wider text-blue-700">Outcome: {item.result}</p>
             </article>)}
@@ -338,9 +338,9 @@ export default function DigitalMarketingServicesPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-[#F7F9FF] py-20 md:py-24">
+      <section className="bg-[#F7F9FF] py-20 md:py-16">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <div className="mb-10 text-center"><SectionLabel>Clarity & confidence</SectionLabel><h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Frequently Asked Questions</h2><p className="mt-3 text-base text-slate-500">A few things teams often ask before starting a growth engagement.</p></div>
+          <div className="mb-10 text-center"><SectionLabel>Clarity & confidence</SectionLabel><h2 className="text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">Frequently Asked Questions</h2><p className="mt-3 text-[15px] text-slate-500">A few things teams often ask before starting a growth engagement.</p></div>
           <div className="space-y-3">
             {faqs.map((faq, index) => <div key={faq.question} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
               <button type="button" onClick={() => setOpenFaq(openFaq === index ? -1 : index)} aria-expanded={openFaq === index} className="flex w-full items-center justify-between gap-5 px-5 py-5 text-left text-sm font-bold text-slate-800 transition hover:text-blue-700 sm:px-6">
@@ -354,15 +354,15 @@ export default function DigitalMarketingServicesPage() {
       </section>
 
       {/* CONTACT / AUDIT FORM */}
-      <section id="contact" className="bg-[#EEF3FF] py-16 md:py-24">
+      <section id="contact" className="bg-[#EEF3FF] py-16 md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid overflow-hidden rounded-3xl bg-[#0B1428] shadow-2xl shadow-blue-950/15 lg:grid-cols-[1fr_0.85fr]">
-            <div className="relative overflow-hidden p-7 text-white sm:p-10 lg:p-12">
+          <div className="grid overflow-hidden rounded-xl bg-[#0B1428] shadow-lg shadow-blue-950/15 lg:grid-cols-[1fr_0.85fr]">
+            <div className="relative overflow-hidden p-5 text-white sm:p-5 lg:p-5">
               <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
               <div className="relative">
                 <SectionLabel light>Complimentary growth evaluation</SectionLabel>
-                <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Request a Free Marketing & Growth Audit</h2>
-                <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">Discover opportunities to improve acquisition efficiency, tracking quality and conversion performance. Share your goals and we can outline a practical next step.</p>
+                <h2 className="max-w-xl text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]">Request a Free Marketing & Growth Audit</h2>
+                <p className="mt-5 max-w-lg text-[15px] leading-7 text-slate-300">Discover opportunities to improve acquisition efficiency, tracking quality and conversion performance. Share your goals and we can outline a practical next step.</p>
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
                   {["Acquisition funnel review", "Analytics and tracking audit", "Channel opportunity assessment", "Conversion improvement ideas"].map((item) => <div key={item} className="flex items-start gap-2 text-xs leading-5 text-slate-300"><Check size={15} className="mt-0.5 shrink-0 text-cyan-300" />{item}</div>)}
                 </div>
@@ -372,9 +372,9 @@ export default function DigitalMarketingServicesPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-white p-6 sm:p-9 lg:p-10">
-              {submitted ? <div className="flex min-h-[420px] flex-col items-center justify-center text-center"><div className="rounded-full bg-emerald-100 p-4 text-emerald-700"><CircleCheck size={30} /></div><h3 className="mt-5 text-2xl font-extrabold text-slate-950">Thank you!</h3><p className="mt-3 max-w-sm text-base leading-6 text-slate-500">Your enquiry has been captured in this demo interface. Connect the form to your API or email service to receive real submissions.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-6 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-700">Send another enquiry</button></div> : <>
-                <h3 className="text-xl font-extrabold text-slate-950">Tell us about your growth goals</h3>
+            <div className="bg-white p-5 sm:p-5 lg:p-5">
+              {submitted ? <div className="flex min-h-[420px] flex-col items-center justify-center text-center"><div className="rounded-full bg-emerald-100 p-4 text-emerald-700"><CircleCheck size={30} /></div><h3 className="mt-5 text-[22px] font-bold text-slate-950">Thank you!</h3><p className="mt-3 max-w-sm text-[15px] leading-6 text-slate-500">Your enquiry has been captured in this demo interface. Connect the form to your API or email service to receive real submissions.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-6 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-700">Send another enquiry</button></div> : <>
+                <h3 className="text-[20px] font-bold text-slate-950">Tell us about your growth goals</h3>
                 <p className="mt-2 text-xs leading-5 text-slate-500">Complete the details below and our team can understand where to start.</p>
                 <form onSubmit={submit} className="mt-7 space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -399,19 +399,19 @@ export default function DigitalMarketingServicesPage() {
       {/* DARK FOOTER */}
       <footer className="dark-dynamic bg-[#081222] text-white">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
-          <div className="mb-14 flex flex-col justify-between gap-7 rounded-2xl border border-white/10 bg-white/[0.04] p-7 md:flex-row md:items-center md:p-9">
+          <div className="mb-14 flex flex-col justify-between gap-5 rounded-xl border border-white/10 bg-white/[0.04] p-5 md:flex-row md:items-center md:p-5">
             <div className="max-w-xl">
               <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-300"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300" /> Tanvika Software</div>
-              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Stay ahead of edge systems & AI architectures.</h2>
-              <p className="mt-3 text-base leading-6 text-slate-400">Explore practical ideas across growth engineering, digital platforms and measurable business outcomes.</p>
+              <h2 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Stay ahead of edge systems & AI architectures.</h2>
+              <p className="mt-3 text-[15px] leading-6 text-slate-400">Explore practical ideas across growth engineering, digital platforms and measurable business outcomes.</p>
             </div>
             <a href="#contact" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-500">Start a conversation <ArrowRight size={16} /></a>
           </div>
           <div className="grid gap-9 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
-            <div><a href="#" className="text-xl font-extrabold tracking-tight">Tanvika <span className="text-blue-400">Software.</span></a><p className="mt-4 max-w-xs text-base leading-6 text-slate-400">Data-led marketing, growth engineering and digital experiences designed to move businesses forward.</p></div>
+            <div><a href="#" className="text-[20px] font-bold tracking-tight">Tanvika <span className="text-blue-400">Software.</span></a><p className="mt-4 max-w-xs text-[15px] leading-6 text-slate-400">Data-led marketing, growth engineering and digital experiences designed to move businesses forward.</p></div>
             <div><h3 className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Our disciplines</h3><ul className="mt-5 space-y-3 text-sm text-slate-400"><li><a href="#disciplines" className="hover:text-white">Programmatic SEO</a></li><li><a href="#disciplines" className="hover:text-white">Paid acquisition</a></li><li><a href="#disciplines" className="hover:text-white">Conversion optimization</a></li><li><a href="#disciplines" className="hover:text-white">Attribution modeling</a></li></ul></div>
             <div><h3 className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Growth framework</h3><ul className="mt-5 space-y-3 text-sm text-slate-400"><li><a href="#contact" className="hover:text-white">Growth audit</a></li><li><a href="#disciplines" className="hover:text-white">Marketing technology</a></li><li><a href="#contact" className="hover:text-white">Analytics & tracking</a></li><li><a href="#contact" className="hover:text-white">Talk to our team</a></li></ul></div>
-            <div><h3 className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Get in touch</h3><p className="mt-5 text-base leading-6 text-slate-400">Have a growth challenge to solve? Tell us what you are working toward.</p><a href="#contact" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-300 hover:text-white">Request an audit <ArrowUpRight size={15} /></a></div>
+            <div><h3 className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Get in touch</h3><p className="mt-5 text-[15px] leading-6 text-slate-400">Have a growth challenge to solve? Tell us what you are working toward.</p><a href="#contact" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-300 hover:text-white">Request an audit <ArrowUpRight size={15} /></a></div>
           </div>
           <div className="flex flex-col gap-3 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"><p>© <CurrentYear /> Tanvika Software. All rights reserved.</p><p>Built around insight. Driven by measurable growth.</p></div>
         </div>

@@ -8,7 +8,7 @@ async function ManagedServiceContent({ params }) {
 
 export default function ManagedServicePage({ params }) {
   return (
-    <Suspense fallback={<p role="status" className="px-5 py-24 text-center text-sm text-slate-500">Loading service...</p>}>
+    <Suspense fallback={<p role="status" className="px-5 py-16 text-center text-sm text-slate-500">Loading service...</p>}>
       <ManagedServiceContent params={params} />
     </Suspense>
   );

@@ -274,12 +274,12 @@ function SectionLabel({ children, dark = false }) {
 
 function Metric({ value, label, icon: Icon }) {
     return (
-        <div className="group rounded-2xl border border-white/10 bg-white/[0.045] p-5 transition duration-300 hover:border-cyan-300/30 hover:bg-white/[0.08]">
+        <div className="group rounded-xl border border-white/10 bg-white/[0.045] p-5 transition duration-300 hover:border-cyan-300/30 hover:bg-white/[0.08]">
             <div className="mb-4 flex items-center justify-between">
                 <Icon size={19} className="text-cyan-300" />
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
             </div>
-            <p className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <p className="text-[26px] font-bold tracking-tight text-white sm:text-[30px]">
                 {value}
             </p>
             <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -294,9 +294,9 @@ function FeatureCard({ feature, dark }) {
 
     return (
         <div
-            className={`group rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 ${dark
+            className={`group rounded-xl border p-5 transition-all duration-300 hover:-translate-y-1 ${dark
                     ? "border-white/10 bg-white/[0.045] hover:border-cyan-300/30 hover:bg-white/[0.08]"
-                    : "border-slate-200/80 bg-white hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/5"
+                    : "border-slate-200/80 bg-white hover:border-blue-200 hover:shadow-md hover:shadow-blue-950/5"
                 }`}
         >
             <div
@@ -344,7 +344,7 @@ function FinanceVisual() {
     ];
 
     return (
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b1425] p-5 shadow-2xl shadow-blue-950/15 sm:p-7">
+        <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0b1425] p-5 shadow-lg shadow-blue-950/15 sm:p-5">
             <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-blue-500/15 blur-[90px]" />
 
             <div className="relative mb-7 flex items-center justify-between">
@@ -370,17 +370,17 @@ function FinanceVisual() {
                 {metrics.map(([label, value]) => (
                     <div
                         key={label}
-                        className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                        className="rounded-xl border border-white/10 bg-white/[0.04] p-4"
                     >
                         <p className="text-xs font-medium text-slate-500">{label}</p>
-                        <p className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                        <p className="mt-3 text-[20px] font-bold tracking-tight text-white sm:text-[18px]">
                             {value}
                         </p>
                     </div>
                 ))}
             </div>
 
-            <div className="relative mt-4 rounded-2xl border border-white/10 bg-[#111e33] p-4">
+            <div className="relative mt-4 rounded-xl border border-white/10 bg-[#111e33] p-4">
                 <div className="mb-4 flex items-center justify-between">
                     <p className="text-xs font-semibold text-slate-300">
                         Market performance
@@ -436,16 +436,16 @@ function HealthVisual() {
     ];
 
     return (
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl shadow-blue-950/5 sm:p-7">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-lg shadow-blue-950/5 sm:p-5">
             <div className="mb-7 flex items-center justify-between">
                 <div>
                     <div className="flex items-center gap-2">
                         <HeartPulse size={19} className="text-emerald-600" />
-                        <p className="text-xs font-extrabold tracking-widest text-emerald-700">
+                        <p className="text-xs font-bold tracking-widest text-emerald-700">
                             HEALTHPULSE
                         </p>
                     </div>
-                    <p className="mt-2 text-base font-bold text-slate-900">
+                    <p className="mt-2 text-[15px] font-bold text-slate-900">
                         Clinical Data Monitor
                     </p>
                 </div>
@@ -454,7 +454,7 @@ function HealthVisual() {
                 </span>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 p-4 sm:p-5">
+            <div className="rounded-xl bg-slate-50 p-4 sm:p-5">
                 <div className="mb-4 flex items-center justify-between">
                     <p className="text-xs font-semibold text-slate-500">
                         Patient vitality stream
@@ -515,33 +515,33 @@ function CloudVisual() {
         {
             number: "01",
             title: "Envoy Edge Gateway",
-            subtitle: "Global DNS • TLS 1.3",
+            subtitle: "Global DNS · TLS 1.3",
             metric: "0.8ms",
             color: "text-blue-300 bg-blue-500/15",
         },
         {
             number: "02",
             title: "Distributed Auth Pods",
-            subtitle: "OAuth2 • mTLS Mesh",
+            subtitle: "OAuth2 · mTLS Mesh",
             metric: "99.99%",
             color: "text-cyan-300 bg-cyan-500/15",
         },
         {
             number: "03",
             title: "Isolated Tenant DB",
-            subtitle: "Row Security • KMS",
+            subtitle: "Row Security · KMS",
             metric: "ACTIVE",
             color: "text-violet-300 bg-violet-500/15",
         },
     ];
 
     return (
-        <div className="rounded-3xl border border-white/10 bg-[#101b30] p-5 shadow-2xl shadow-black/20 sm:p-7">
+        <div className="rounded-xl border border-white/10 bg-[#101b30] p-5 shadow-lg shadow-black/20 sm:p-5">
             <div className="mb-7 flex items-center justify-between border-b border-white/10 pb-5">
                 <div>
                     <div className="flex items-center gap-2">
                         <Cloud size={19} className="text-cyan-300" />
-                        <p className="text-xs font-extrabold tracking-widest text-white">
+                        <p className="text-xs font-bold tracking-widest text-white">
                             CLOUD INFRASTRUCTURE
                         </p>
                     </div>
@@ -557,9 +557,9 @@ function CloudVisual() {
             <div className="space-y-2">
                 {nodes.map((node, index) => (
                     <div key={node.number}>
-                        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                        <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4">
                             <div
-                                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${node.color}`}
+                                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${node.color}`}
                             >
                                 {node.number}
                             </div>
@@ -609,12 +609,12 @@ function RetailVisual() {
     ];
 
     return (
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl shadow-blue-950/5 sm:p-7">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-lg shadow-blue-950/5 sm:p-5">
             <div className="mb-7 flex items-center justify-between">
                 <div>
                     <div className="flex items-center gap-2">
                         <Store size={19} className="text-blue-700" />
-                        <p className="text-xs font-extrabold tracking-widest text-blue-800">
+                        <p className="text-xs font-bold tracking-widest text-blue-800">
                             RETAIL INTELLIGENCE
                         </p>
                     </div>
@@ -627,12 +627,12 @@ function RetailVisual() {
                 </span>
             </div>
 
-            <div className="mb-5 flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 p-5 sm:flex-row sm:items-center">
+            <div className="mb-5 flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 p-5 sm:flex-row sm:items-center">
                 <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                         Conversion velocity
                     </p>
-                    <p className="mt-2 text-5xl font-extrabold tracking-tight text-blue-700">
+                    <p className="mt-2 text-[34px] font-bold tracking-tight text-blue-700">
                         +42%
                     </p>
                     <p className="mt-2 text-xs font-semibold text-emerald-600">
@@ -640,7 +640,7 @@ function RetailVisual() {
                     </p>
                 </div>
 
-                <div className="flex h-24 w-24 items-center justify-center self-center rounded-full border-[8px] border-blue-600 border-r-blue-100 bg-white text-sm font-extrabold text-blue-700">
+                <div className="flex h-20 w-24 items-center justify-center self-center rounded-full border-[8px] border-blue-600 border-r-blue-100 bg-white text-sm font-bold text-blue-700">
                     99.4%
                 </div>
             </div>
@@ -696,7 +696,7 @@ function IndustrySection({ industry, reverse = false }) {
 
     return (
         <section
-            className={`relative overflow-hidden py-20 md:py-28 ${dark ? "dark-dynamic bg-[#0b1425] text-white" : "bg-[#f7f9ff] text-slate-900"
+            className={`relative overflow-hidden py-20 md:py-16 ${dark ? "dark-dynamic bg-[#0b1425] text-white" : "bg-[#f7f9ff] text-slate-900"
                 }`}
         >
             {dark && (
@@ -706,13 +706,13 @@ function IndustrySection({ industry, reverse = false }) {
                 </>
             )}
 
-            <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
+            <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-5 sm:px-8 lg:grid-cols-12 lg:gap-5 lg:px-10">
                 <div
                     className={`lg:col-span-6 ${reverse ? "lg:order-2" : ""
                         }`}
                 >
                     <div className="mb-5 flex items-center gap-3">
-                        <span className={`text-xs font-extrabold tracking-widest ${dark ? "text-cyan-300" : "text-blue-600"}`}>
+                        <span className={`text-xs font-bold tracking-widest ${dark ? "text-cyan-300" : "text-blue-600"}`}>
                             {number}
                         </span>
                         <span className={`h-px w-10 ${dark ? "bg-cyan-300/40" : "bg-blue-300"}`} />
@@ -720,14 +720,14 @@ function IndustrySection({ industry, reverse = false }) {
                     </div>
 
                     <h2
-                        className={`max-w-2xl text-3xl font-extrabold leading-[1.13] tracking-tight sm:text-4xl lg:text-[46px] ${dark ? "text-white" : "text-slate-950"
+                        className={`max-w-2xl text-[26px] font-bold leading-[1.13] tracking-tight sm:text-[30px] lg:text-[30px] ${dark ? "text-white" : "text-slate-950"
                             }`}
                     >
                         {title}
                     </h2>
 
                     <p
-                        className={`mt-6 max-w-2xl text-base leading-8 sm:text-base ${dark ? "text-slate-400" : "text-slate-600"
+                        className={`mt-6 max-w-2xl text-[15px] leading-8 sm:text-[15px] ${dark ? "text-slate-400" : "text-slate-600"
                             }`}
                     >
                         {description}
@@ -752,7 +752,7 @@ function IndustrySection({ industry, reverse = false }) {
                     </div>
 
                     <div
-                        className={`group mt-7 flex items-center justify-between gap-4 rounded-2xl border p-5 transition duration-300 ${dark
+                        className={`group mt-7 flex items-center justify-between gap-4 rounded-xl border p-5 transition duration-300 ${dark
                                 ? "border-white/10 bg-white/[0.05] hover:border-cyan-300/30"
                                 : "border-slate-200 bg-white shadow-sm hover:border-blue-200 hover:shadow-lg"
                             }`}
@@ -761,7 +761,7 @@ function IndustrySection({ industry, reverse = false }) {
                             <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-500">
                                 Industry Case Highlight
                             </p>
-                            <h3 className={`text-base font-extrabold ${dark ? "text-white" : "text-slate-900"}`}>
+                            <h3 className={`text-[15px] font-bold ${dark ? "text-white" : "text-slate-900"}`}>
                                 {highlight}
                             </h3>
                             <p className={`mt-2 max-w-lg text-xs leading-6 ${dark ? "text-slate-400" : "text-slate-500"}`}>
@@ -800,7 +800,7 @@ function IndustrySection({ industry, reverse = false }) {
                             )}
                         </div>
                         <div
-                            className={`absolute -bottom-5 -right-3 hidden rounded-xl border px-5 py-4 shadow-xl sm:block ${dark
+                            className={`absolute -bottom-5 -right-3 hidden rounded-xl border px-5 py-4 shadow-md sm:block ${dark
                                     ? "border-white/10 bg-[#15243a] text-white"
                                     : "border-blue-100 bg-white text-slate-900"
                                 }`}
@@ -829,10 +829,10 @@ function ComplianceCard({ item }) {
     };
 
     return (
-        <div className="group rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-950/5 md:p-8">
+        <div className="group rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/5 md:p-5">
             <div className="mb-7 flex items-center justify-between">
                 <div
-                    className={`flex h-14 w-14 items-center justify-center rounded-2xl ${colorClasses[item.color]}`}
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${colorClasses[item.color]}`}
                 >
                     <Icon size={25} strokeWidth={1.8} />
                 </div>
@@ -843,11 +843,11 @@ function ComplianceCard({ item }) {
                 {item.status}
             </p>
 
-            <h3 className="text-xl font-extrabold tracking-tight text-slate-950">
+            <h3 className="text-[20px] font-bold tracking-tight text-slate-950">
                 {item.title}
             </h3>
 
-            <p className="mt-4 min-h-24 text-base leading-7 text-slate-500">
+            <p className="mt-4 min-h-20 text-[15px] leading-7 text-slate-500">
                 {item.description}
             </p>
 
@@ -929,20 +929,20 @@ export default function IndustriesPage() {
                 <div className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-indigo-600/10 blur-[120px]" />
 
                 <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+                    <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-5">
                     <div className="max-w-4xl">
                         <SectionLabel dark>
                             INDUSTRY SOLUTIONS & ENGINEERING EXPERTISE
                         </SectionLabel>
 
-                        <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl md:text-6xl lg:text-[72px]">
+                        <h1 className="max-w-4xl text-[30px] font-bold leading-[1.12] tracking-tight sm:text-[34px] md:text-[38px] lg:text-[40px]">
                             Engineering Resilient Systems for{" "}
                             <span className="bg-gradient-to-r from-blue-300 via-indigo-300 to-cyan-300 bg-clip-text text-transparent">
                                 High-Stakes Industries.
                             </span>
                         </h1>
 
-                        <p className="mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+                        <p className="mt-7 max-w-2xl text-[15px] leading-8 text-slate-400 sm:text-[16px]">
                             We partner with ambitious businesses across fintech,
                             healthcare, enterprise SaaS, and retail to engineer scalable
                             digital infrastructure, secure applications, and intelligent
@@ -952,7 +952,7 @@ export default function IndustriesPage() {
                         <div className="mt-9 flex flex-wrap gap-3">
                             <a
                                 href="/contact"
-                                className="group inline-flex items-center gap-3 rounded-full bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-blue-600/25 transition duration-300 hover:-translate-y-1 hover:bg-blue-500"
+                                className="group inline-flex items-center gap-3 rounded-full bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-md shadow-blue-600/25 transition duration-300 hover:-translate-y-1 hover:bg-blue-500"
                             >
                                 Discuss Your Project
                                 <ArrowUpRight size={17} className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -1015,7 +1015,7 @@ export default function IndustriesPage() {
 
                     {/* HERO BOTTOM INFORMATION */}
 
-                    <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-xl md:flex-row md:items-center md:px-7">
+                    <div className="mt-8 flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-xl md:flex-row md:items-center md:px-7">
                         <div className="flex items-center gap-3">
                             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-300">
                                 <Network size={20} />
@@ -1048,21 +1048,21 @@ export default function IndustriesPage() {
 
             {/* INDUSTRY INTRODUCTION */}
 
-            <section className="bg-white py-20 md:py-24">
-                <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-end lg:px-10">
-                    <div className="max-w-2xl">
-                        <SectionLabel>OUR INDUSTRY EXPERTISE</SectionLabel>
-                        <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl md:text-5xl">
-                            Technology Built Around{" "}
-                            <span className="text-blue-600">Real-World Challenges.</span>
+            <section className="bg-white py-20 md:py-16">
+                <div className="mx-auto max-w-7xl px-5 text-center sm:px-8 lg:px-10">
+                    <div>
+                        <SectionLabel>INDUSTRY EXPERTISE</SectionLabel>
+                        <h2 className="mx-auto max-w-4xl text-[30px] font-bold leading-tight tracking-tight text-slate-950 sm:text-[34px] md:text-[38px]">
+                            Purpose-Built Technology for{" "}
+                            <span className="text-blue-600">Complex Industries.</span>
                         </h2>
                     </div>
 
-                    <p className="max-w-md text-base leading-7 text-slate-500">
-                        Different industries demand different engineering decisions.
-                        We combine product thinking, modern architecture, and
-                        specialized technical expertise to solve complex business
-                        problems.
+                    <p className="mx-auto mt-5 max-w-3xl text-[16px] leading-8 text-slate-500">
+                        We combine <span className="font-semibold text-sky-700">product thinking</span>,{" "}
+                        <span className="font-semibold text-blue-700">modern architecture</span>, and{" "}
+                        <span className="font-semibold text-[#102e60]">deep technical expertise</span>{" "}
+                        to turn industry-specific challenges into secure, scalable solutions.
                     </p>
                 </div>
             </section>
@@ -1102,7 +1102,7 @@ export default function IndustriesPage() {
 
             {/* COMPLIANCE SECTION */}
 
-            <section className="relative overflow-hidden bg-[#eff4ff] py-20 md:py-28">
+            <section className="relative overflow-hidden bg-[#eff4ff] py-20 md:py-16">
                 <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-blue-300/20 blur-[120px]" />
 
                 <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -1111,21 +1111,21 @@ export default function IndustriesPage() {
                             SECURITY, GOVERNANCE & COMPLIANCE
                         </SectionLabel>
 
-                        <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl md:text-5xl">
+                        <h2 className="text-[26px] font-bold leading-tight tracking-tight text-slate-950 sm:text-[30px] md:text-[34px]">
                             Security Is Not an Add-On.{" "}
                             <span className="text-blue-600">
                                 It Is the Foundation.
                             </span>
                         </h2>
 
-                        <p className="mt-6 text-base leading-8 text-slate-600 sm:text-base">
+                        <p className="mt-6 text-[15px] leading-8 text-slate-600 sm:text-[15px]">
                             We consider security, data protection, and governance
                             throughout the engineering lifecycle, from system architecture
                             to deployment and ongoing maintenance.
                         </p>
                     </div>
 
-                    <div className="grid gap-6 md:grid-cols-3">
+                    <div className="grid gap-5 md:grid-cols-3">
                         {compliance.map((item) => (
                             <ComplianceCard key={item.title} item={item} />
                         ))}
@@ -1133,13 +1133,13 @@ export default function IndustriesPage() {
 
                     {/* COMPLIANCE STRIP */}
 
-                    <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-blue-100 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between md:px-8">
+                    <div className="mt-8 flex flex-col gap-5 rounded-xl border border-blue-100 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between md:px-8">
                         <div className="flex items-center gap-4">
                             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                                 <FileCheck size={24} />
                             </div>
                             <div>
-                                <p className="text-base font-extrabold text-slate-900">
+                                <p className="text-[15px] font-bold text-slate-900">
                                     Enterprise-Ready Engineering
                                 </p>
                                 <p className="mt-1 text-xs text-slate-500">
@@ -1168,17 +1168,17 @@ export default function IndustriesPage() {
 
             {/* ENGINEERING APPROACH */}
 
-            <section className="bg-white py-20 md:py-28">
+            <section className="bg-white py-20 md:py-16">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
                     <div className="mb-14 max-w-2xl">
                         <SectionLabel>OUR ENGINEERING APPROACH</SectionLabel>
 
-                        <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl md:text-5xl">
+                        <h2 className="text-[26px] font-bold leading-tight tracking-tight text-slate-950 sm:text-[30px] md:text-[34px]">
                             From Complex Challenges to{" "}
                             <span className="text-blue-600">Production-Ready Systems.</span>
                         </h2>
 
-                        <p className="mt-5 text-base leading-7 text-slate-500 sm:text-base">
+                        <p className="mt-5 text-[15px] leading-7 text-slate-500 sm:text-[15px]">
                             A collaborative engineering process that prioritizes
                             architecture, transparency, technical quality, and long-term
                             business value.
@@ -1221,18 +1221,18 @@ export default function IndustriesPage() {
                             return (
                                 <div
                                     key={step.number}
-                                    className="group rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/5"
+                                    className="group rounded-xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-md hover:shadow-blue-950/5"
                                 >
                                     <div className="mb-7 flex items-center justify-between">
                                         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-600 group-hover:text-white">
                                             <Icon size={22} />
                                         </div>
-                                        <span className="text-3xl font-extrabold text-slate-100">
+                                        <span className="text-[26px] font-bold text-slate-100">
                                             {step.number}
                                         </span>
                                     </div>
 
-                                    <h3 className="text-base font-extrabold text-slate-900">
+                                    <h3 className="text-[15px] font-bold text-slate-900">
                                         {step.title}
                                     </h3>
 
@@ -1248,7 +1248,7 @@ export default function IndustriesPage() {
 
             {/* FINAL CTA */}
 
-            <section className="dark-dynamic relative overflow-hidden bg-[#091426] py-24 text-white md:py-32">
+            <section className="dark-dynamic relative overflow-hidden bg-[#091426] py-16 text-white md:py-16">
                 <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[130px]" />
                 <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-400/10 blur-[130px]" />
 
@@ -1257,14 +1257,14 @@ export default function IndustriesPage() {
                         LET&apos;S ENGINEER YOUR NEXT BIG IDEA
                     </SectionLabel>
 
-                    <h2 className="mx-auto max-w-4xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-6xl">
+                    <h2 className="mx-auto max-w-4xl text-[26px] font-bold leading-tight tracking-tight sm:text-[30px] md:text-[38px]">
                         Have an Industry Challenge?{" "}
                         <span className="bg-gradient-to-r from-blue-300 via-indigo-300 to-cyan-300 bg-clip-text text-transparent">
                             Let&apos;s Build the Solution.
                         </span>
                     </h2>
 
-                    <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+                    <p className="mx-auto mt-7 max-w-2xl text-[15px] leading-8 text-slate-400 sm:text-[16px]">
                         Connect with our engineering team to discuss your business
                         requirements, technical architecture, and the right digital
                         solution for your industry.
@@ -1273,7 +1273,7 @@ export default function IndustriesPage() {
                     <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
                         <a
                             href="/contact"
-                            className="group inline-flex items-center justify-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-bold text-white shadow-xl shadow-blue-600/30 transition duration-300 hover:-translate-y-1 hover:bg-blue-500"
+                            className="group inline-flex items-center justify-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-bold text-white shadow-md shadow-blue-600/30 transition duration-300 hover:-translate-y-1 hover:bg-blue-500"
                         >
                             Start a Conversation
                             <ArrowUpRight

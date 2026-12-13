@@ -59,12 +59,12 @@ const footerGroups = [
    REUSABLE COMPONENTS
 ========================================================= */
 
-function SectionLabel({ children, light = false }) {
+function SectionLabel({ children, light = false, centered = false, compact = false }) {
   return (
     <div
-      className={`mb-4 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.17em] ${
+      className={`${compact ? "mb-2" : "mb-4"} flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-[0.17em] ${
         light ? "text-cyan-300" : "text-blue-600"
-      }`}
+      } ${centered ? "justify-center" : ""}`}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-current" />
       {children}
@@ -156,11 +156,11 @@ function StandardProject({ project }) {
           : "border-blue-100 bg-white text-[#0b1c30]"
       }`}
     >
-      <div className="relative h-52 overflow-hidden sm:h-64">
+      <div className="relative h-48 overflow-hidden sm:h-64">
         <ProjectImage project={project} className="h-full w-full" />
       </div>
 
-      <div className="p-5 sm:p-6">
+      <div className="p-5 sm:p-5">
         <div className="mb-3 flex items-center justify-between gap-2">
           <span
             className={`font-mono text-xs font-bold uppercase tracking-widest ${
@@ -178,7 +178,7 @@ function StandardProject({ project }) {
           </span>
         </div>
 
-        <h3 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
+        <h3 className="text-[20px] font-bold leading-tight tracking-tight sm:text-[18px]">
           {project.name}
         </h3>
 
@@ -217,13 +217,13 @@ function StandardProject({ project }) {
 
 function FeaturedProject({ project }) {
   return (
-    <article className="group grid overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition-all duration-300 hover:shadow-xl lg:grid-cols-12">
+    <article className="group grid overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition-all duration-300 hover:shadow-md lg:grid-cols-12">
 
-      <div className="relative min-h-[260px] lg:col-span-7 lg:min-h-[390px]">
+      <div className="relative min-h-[220px] lg:col-span-7 lg:min-h-[300px]">
         <ProjectImage project={project} className="absolute inset-0" />
       </div>
 
-      <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-5 lg:p-9">
+      <div className="flex flex-col justify-center p-5 sm:p-5 lg:col-span-5 lg:p-5">
 
         <div className="mb-4 flex items-center justify-between gap-3">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-slate-500">
@@ -234,7 +234,7 @@ function FeaturedProject({ project }) {
           </span>
         </div>
 
-        <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-[#0b1c30] sm:text-3xl">
+        <h3 className="text-[22px] font-bold leading-tight tracking-tight text-[#0b1c30] sm:text-[26px]">
           {project.name}
         </h3>
 
@@ -265,7 +265,7 @@ function FeaturedProject({ project }) {
 
 function TestimonialCard({ item }) {
   return (
-    <article className="rounded-xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-7">
+    <article className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5">
       <div className="mb-5 flex gap-1 text-blue-600">
         {[1, 2, 3, 4, 5].map((star) => (
           <Star key={star} size={13} fill="currentColor" />
@@ -418,10 +418,10 @@ export default function PortfolioPage() {
         <div className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[550px] w-[550px] rounded-full bg-blue-600/20 blur-[130px]" />
         <div className="pointer-events-none absolute -bottom-64 left-1/4 -z-10 h-[450px] w-[450px] rounded-full bg-cyan-500/10 blur-[130px]" />
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-            <SectionLabel light>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <SectionLabel light compact>
               SELECTED WORK / PRODUCT CASE STUDIES
             </SectionLabel>
 
@@ -431,26 +431,25 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
 
             <div className="lg:col-span-7">
 
-              <h1 className="max-w-3xl text-[42px] font-extrabold leading-[1.1] tracking-[-0.055em] sm:text-5xl lg:text-[68px]">
-                Crafting resilient,
-                <span className="block">high-impact</span>
-                <span className="block bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-200 bg-clip-text text-transparent">
-                  digital experiences
+              <h1 className="max-w-2xl text-[34px] font-bold leading-[1.12] tracking-[-0.04em] sm:text-[38px] lg:text-[42px]">
+                Crafting resilient,{" "}
+                <span className="text-blue-300">high-impact</span>{" "}
+                <span className="block bg-gradient-to-r from-cyan-300 via-blue-300 to-blue-100 bg-clip-text text-transparent">
+                  digital experiences at scale.
                 </span>
-                at scale.
               </h1>
 
-              <p className="mt-7 max-w-xl text-base leading-8 text-slate-400 sm:text-base">
-                A thoughtfully selected collection of web applications,
-                mobile platforms, headless commerce technologies, and
-                intelligent software systems crafted for ambitious brands.
+              <p className="mt-3 max-w-lg text-[15px] leading-7 text-slate-300 sm:text-[16px]">
+                Explore a curated collection of web platforms, mobile products,
+                headless commerce solutions, and intelligent software systems
+                engineered for ambitious, growing brands.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="#projects"
                   className="group inline-flex items-center gap-3 rounded-full bg-blue-600 px-6 py-3.5 text-xs font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-1 hover:bg-blue-500"
@@ -477,10 +476,11 @@ export default function PortfolioPage() {
               <HeroImage
                 src="/images/heroes/portfolio-dashboard.webp"
                 alt="Modern software project dashboard showing analytics and product performance"
+                className="max-w-[480px] lg:ml-auto"
               />
-              <div className="relative mx-3 -mt-12 grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-[#101d32]/95 p-4 shadow-xl backdrop-blur-xl sm:p-5">
+              <div className="relative mx-auto -mt-8 max-w-[450px] grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-[#101d32]/95 p-4 shadow-md backdrop-blur-xl sm:p-5 lg:ml-auto lg:mr-3">
                 <div className="rounded-lg border border-white/10 bg-white/[0.055] p-4">
-                  <div className="text-2xl font-extrabold tracking-tight text-cyan-300 sm:text-3xl">
+                  <div className="text-[22px] font-bold tracking-tight text-cyan-300 sm:text-[26px]">
                     {contentLoading ? "—" : projects.length}
                   </div>
                   <div className="mt-2 font-mono text-xs font-semibold tracking-widest text-slate-400">
@@ -488,7 +488,7 @@ export default function PortfolioPage() {
                   </div>
                 </div>
                 <div className="rounded-lg border border-white/10 bg-white/[0.055] p-4">
-                  <div className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                  <div className="text-[22px] font-bold tracking-tight text-white sm:text-[26px]">
                     {contentLoading ? "—" : projects.filter((project) => project.featured).length}
                   </div>
                   <div className="mt-2 font-mono text-xs font-semibold tracking-widest text-slate-400">
@@ -524,7 +524,7 @@ export default function PortfolioPage() {
         className="sticky top-0 z-20 border-b border-blue-100 bg-white/95 backdrop-blur-xl"
       >
 
-        <div className="mx-auto flex max-w-[1280px] items-center gap-2 overflow-x-auto px-5 py-4 scrollbar-none sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-[1280px] items-center gap-2 overflow-x-auto px-5 py-4 scrollbar-none sm:px-8 lg:px-10">
 
           {categories.map((category) => (
             <button
@@ -555,23 +555,25 @@ export default function PortfolioPage() {
 
       <section className="bg-[#f8faff] py-12 sm:py-16 lg:py-20">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-10 text-center">
 
             <div>
-              <SectionLabel>SELECTED PROJECTS</SectionLabel>
-              <h2 className="text-3xl font-extrabold tracking-tight text-[#0b1c30] sm:text-4xl">
-                Engineering That
-                <span className="text-blue-600"> Makes an Impact.</span>
+              <SectionLabel centered>SELECTED PROJECTS</SectionLabel>
+              <h2 className="mx-auto max-w-5xl text-[34px] font-bold leading-tight tracking-tight text-[#0b1c30] sm:text-[38px] md:text-[42px]">
+                Engineering That{" "}
+                <span className="text-blue-600">Makes an Impact.</span>
               </h2>
-              <p className="mt-3 max-w-xl text-xs leading-7 text-slate-500">
-                Explore the platforms, products, and digital systems that
-                demonstrate our engineering capabilities.
+              <p className="mx-auto mt-5 max-w-3xl text-[16px] leading-8 text-slate-500">
+                Explore purpose-built platforms and digital products shaped by{" "}
+                <span className="font-semibold text-sky-700">strategic thinking</span>,{" "}
+                <span className="font-semibold text-blue-700">modern engineering</span>, and{" "}
+                <span className="font-semibold text-[#102e60]">measured results</span>.
               </p>
             </div>
 
-            <div className="font-mono text-xs font-semibold text-slate-400">
+            <div className="mt-5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
               SHOWING {filteredProjects.length} / {projects.length} PROJECTS
             </div>
 
@@ -580,11 +582,11 @@ export default function PortfolioPage() {
           <div className="space-y-5">
 
             {contentLoading ? (
-              <p role="status" className="rounded-xl border border-blue-100 bg-white p-12 text-center text-sm text-slate-500">
+              <p role="status" className="rounded-xl border border-blue-100 bg-white p-5 text-center text-sm text-slate-500">
                 Loading projects...
               </p>
             ) : contentErrors.portfolio ? (
-              <p role="alert" className="rounded-xl border border-red-100 bg-white p-12 text-center text-sm text-red-600">
+              <p role="alert" className="rounded-xl border border-red-100 bg-white p-5 text-center text-sm text-red-600">
                 {contentErrors.portfolio}
               </p>
             ) : filteredProjects.length > 0 ? (
@@ -596,12 +598,12 @@ export default function PortfolioPage() {
                 )
               ))
             ) : (
-              <div className="rounded-xl border border-blue-100 bg-white p-12 text-center">
+              <div className="rounded-xl border border-blue-100 bg-white p-5 text-center">
                 <Search size={32} className="mx-auto text-blue-500" />
-                <h3 className="mt-4 text-xl font-bold text-[#0b1c30]">
+                <h3 className="mt-4 text-[20px] font-bold text-[#0b1c30]">
                   No projects found
                 </h3>
-                <p className="mt-2 text-base text-slate-500">
+                <p className="mt-2 text-[15px] text-slate-500">
                   Try selecting another project category.
                 </p>
               </div>
@@ -617,19 +619,20 @@ export default function PortfolioPage() {
           04. TESTIMONIALS
       ===================================================== */}
 
-      <section className="bg-[#edf3ff] py-20 sm:py-24 lg:py-28">
+      <section className="bg-[#edf3ff] py-20 sm:py-16 lg:py-16">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
-          <SectionLabel>BUILT ON PARTNERSHIP</SectionLabel>
-
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#0b1c30] sm:text-4xl lg:text-[44px]">
-              Trusted by product leaders who value craftsmanship.
+          <div className="mx-auto max-w-4xl text-center">
+            <SectionLabel centered>BUILT ON PARTNERSHIP</SectionLabel>
+            <h2 className="mx-auto max-w-4xl text-[34px] font-bold leading-tight tracking-tight text-[#0b1c30] sm:text-[38px] md:text-[42px]">
+              Trusted partnerships.{" "}
+              <span className="text-blue-600">Measurable outcomes.</span>
             </h2>
-            <p className="mt-4 text-xs leading-7 text-slate-500">
-              Strong engineering partnerships are built on transparency,
-              consistent delivery, and a shared commitment to quality.
+            <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-8 text-slate-500">
+              Built through <span className="font-semibold text-sky-700">transparent collaboration</span>,
+              {" "}<span className="font-semibold text-blue-700">consistent delivery</span>, and a shared
+              commitment to <span className="font-semibold text-[#102e60]">long-term value</span>.
             </p>
           </div>
 
@@ -657,13 +660,13 @@ export default function PortfolioPage() {
 
       <section
         id="architecture"
-        className="dark-dynamic relative isolate overflow-hidden bg-[#0b1120] py-20 text-white sm:py-24 lg:py-28"
+        className="dark-dynamic relative isolate overflow-hidden bg-[#0b1120] py-20 text-white sm:py-16 lg:py-16"
       >
 
         <div className="pointer-events-none absolute -right-32 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-blue-600/20 blur-[130px]" />
         <div className="pointer-events-none absolute -bottom-40 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[120px]" />
 
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-5 px-5 sm:px-8 lg:grid-cols-12 lg:gap-5 lg:px-10">
 
           {/* Left content */}
 
@@ -673,14 +676,14 @@ export default function PortfolioPage() {
               SELECTED WORK / PRODUCT CASE STUDIES
             </SectionLabel>
 
-            <h2 className="text-4xl font-extrabold leading-[1.12] tracking-[-0.05em] sm:text-5xl lg:text-[54px]">
+            <h2 className="text-[30px] font-bold leading-[1.12] tracking-[-0.05em] sm:text-[34px] lg:text-[34px]">
               Got a Product Vision?
               <span className="mt-1 block text-blue-400">
                 Book an Architecture Discovery.
               </span>
             </h2>
 
-            <p className="mt-6 text-base leading-8 text-slate-400">
+            <p className="mt-6 text-[15px] leading-8 text-slate-400">
               Skip the generic account manager pitch. Discuss system
               architecture, latency parameters, and delivery milestones
               directly with a senior engineering practitioner.
@@ -733,14 +736,14 @@ export default function PortfolioPage() {
 
           {/* Right form */}
 
-          <div className="rounded-xl border border-white/10 bg-white/[0.065] p-5 shadow-[0_25px_80px_-30px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:p-8 lg:col-span-7">
+          <div className="rounded-xl border border-white/10 bg-white/[0.065] p-5 shadow-[0_25px_80px_-30px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:p-5 lg:col-span-7">
 
             <div className="mb-7 flex items-center justify-between gap-3">
               <div>
                 <div className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">
                   PROJECT INQUIRY
                 </div>
-                <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">
+                <h3 className="mt-2 text-[20px] font-bold text-white sm:text-[18px]">
                   Request Architecture Session
                 </h3>
                 <p className="mt-2 text-xs leading-5 text-slate-400">
@@ -917,14 +920,14 @@ export default function PortfolioPage() {
           06. NEWSLETTER
       ===================================================== */}
 
-      <section className="dark-dynamic bg-[#0b1120] px-5 pb-12 sm:px-8 lg:px-12">
+      <section className="dark-dynamic bg-[#0b1120] px-5 pb-12 sm:px-8 lg:px-10">
 
-        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-6 rounded-xl border border-white/10 bg-white/[0.055] p-6 sm:p-8 lg:flex-row lg:items-center">
+        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-5 rounded-xl border border-white/10 bg-white/[0.055] p-5 sm:p-5 lg:flex-row lg:items-center">
 
           <div className="max-w-xl">
             <SectionLabel light>ENGINEERING NEWSLETTER</SectionLabel>
 
-            <h3 className="text-xl font-bold text-white sm:text-2xl">
+            <h3 className="text-[20px] font-bold text-white sm:text-[18px]">
               Stay Ahead of Edge Systems & AI Architectures
             </h3>
 
@@ -952,9 +955,9 @@ export default function PortfolioPage() {
 
       <footer className="dark-dynamic bg-[#0b1120] pb-8 text-white">
 
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
 
-          <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
 
             {footerGroups.map((group) => (
               <div key={group.title}>

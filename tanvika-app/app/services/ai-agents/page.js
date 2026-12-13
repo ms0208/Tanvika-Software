@@ -127,7 +127,7 @@ function MetricCard({ item }) {
                 <p className="font-mono text-xs font-bold uppercase tracking-widest text-slate-500">{item.label}</p>
                 <Icon size={15} className="text-blue-600" />
             </div>
-            <p className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">{item.value}</p>
+            <p className="mt-3 text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">{item.value}</p>
             <p className="mt-2 text-xs leading-5 text-slate-500">{item.detail}</p>
         </div>
     );
@@ -142,18 +142,18 @@ export default function AutonomousAIAgentsPage() {
             {/* HERO — bright first */}
             <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-[#F8FAFF] to-[#EAF3FF]">
                 <div className="pointer-events-none absolute -right-24 -top-28 h-[28rem] w-[28rem] rounded-full bg-blue-200/40 blur-3xl" />
-                <div className="pointer-events-none absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-cyan-100/60 blur-3xl" />
-                <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1fr_1fr] lg:px-10">
+                <div className="pointer-events-none absolute bottom-0 left-1/3 h-52 w-64 rounded-full bg-cyan-100/60 blur-3xl" />
+                <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-5 py-16 sm:px-8 md:py-16 lg:grid-cols-[1fr_1fr] lg:px-10">
                     <div>
                         <Eyebrow>AI orchestration & RAG systems</Eyebrow>
-                        <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-[-.035em] text-[#0B1120] sm:text-5xl lg:text-[3.55rem]">
+                        <h1 className="max-w-2xl text-[30px] font-bold leading-[1.08] tracking-[-.035em] text-[#0B1120] sm:text-[34px] lg:text-[40px]">
                             {managedService?.title || (
                                 <>
                                     Autonomous AI Agents & <span className="bg-gradient-to-r from-blue-700 to-cyan-500 bg-clip-text text-transparent">Enterprise RAG</span> for Mission-Critical Workflows
                                 </>
                             )}
                         </h1>
-                        <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-base">
+                        <p className="mt-6 max-w-xl text-[15px] leading-7 text-slate-600 sm:text-[15px]">
                             {managedService?.description ||
                                 "Engineer intelligent agents that execute complex, secure enterprise workflows autonomously—retrieving context, coordinating specialized tools, and validating every action before it reaches real systems."}
                         </p>
@@ -188,16 +188,16 @@ export default function AutonomousAIAgentsPage() {
             </section>
 
             {/* ENGINEERING CAPABILITIES */}
-            <section id="architecture" className="bg-[#F0F7FF] py-20 md:py-24">
+            <section id="architecture" className="bg-[#F0F7FF] py-20 md:py-16">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                    <div className="mb-10 max-w-3xl"><Eyebrow>Production-grade AI engineering</Eyebrow><h2 className="text-3xl font-extrabold tracking-tight text-[#0B1120] sm:text-4xl">Engineered for Determinism, Scaled for Production</h2><p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">Move beyond fragile prompt chains. We design observable, governed AI systems that integrate with enterprise data, tools, and operational workflows.</p></div>
+                    <div className="mb-10 max-w-3xl"><Eyebrow>Production-grade AI engineering</Eyebrow><h2 className="text-[26px] font-bold tracking-tight text-[#0B1120] sm:text-[30px]">Engineered for Determinism, Scaled for Production</h2><p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">Move beyond fragile prompt chains. We design observable, governed AI systems that integrate with enterprise data, tools, and operational workflows.</p></div>
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                         {capabilities.map((item) => {
                             const Icon = item.icon;
                             return <article key={item.title} className="rounded-xl border border-blue-100 bg-white p-5 shadow-[0_8px_24px_rgba(37,99,235,.04)] transition hover:-translate-y-1 hover:shadow-lg">
                                 <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><Icon size={19} /></div>
                                 <p className="font-mono text-xs font-bold uppercase tracking-[.14em] text-blue-600">{item.tag}</p>
-                                <h3 className="mt-2 text-base font-extrabold text-slate-900">{item.title}</h3>
+                                <h3 className="mt-2 text-[15px] font-bold text-slate-900">{item.title}</h3>
                                 <p className="mt-3 text-xs leading-6 text-slate-500">{item.description}</p>
                                 <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">{item.stack.map((tag) => <span key={tag} className="rounded-md bg-blue-50 px-2 py-1 font-mono text-xs text-blue-700">{tag}</span>)}</div>
                             </article>;
@@ -205,8 +205,8 @@ export default function AutonomousAIAgentsPage() {
                     </div>
 
                     {/* EXECUTION FLOW PANEL */}
-                    <div className="mt-7 overflow-hidden rounded-2xl border border-slate-700/70 bg-[#0B1120] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,.18)] sm:p-7">
-                        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center"><div><p className="font-mono text-xs font-bold uppercase tracking-[.16em] text-cyan-300">System execution map</p><h3 className="mt-2 text-lg font-extrabold">Autonomous RAG Execution Flow</h3></div><span className="w-fit rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 font-mono text-xs text-cyan-200">END-TO-END OBSERVABILITY</span></div>
+                    <div className="mt-7 overflow-hidden rounded-xl border border-slate-700/70 bg-[#0B1120] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,.18)] sm:p-5">
+                        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center"><div><p className="font-mono text-xs font-bold uppercase tracking-[.16em] text-cyan-300">System execution map</p><h3 className="mt-2 text-[16px] font-bold">Autonomous RAG Execution Flow</h3></div><span className="w-fit rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 font-mono text-xs text-cyan-200">END-TO-END OBSERVABILITY</span></div>
                         <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                             {[
                                 ["01", "Input & intent", "Understand the request, identify the task, and establish a safe execution plan.", "Intent schema · Task router"],
@@ -221,15 +221,15 @@ export default function AutonomousAIAgentsPage() {
             </section>
 
             {/* WORKFLOWS */}
-            <section className="bg-white py-20 md:py-24">
+            <section className="bg-white py-20 md:py-16">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                    <div className="mb-10 grid gap-4 md:grid-cols-[1fr_.7fr] md:items-end"><div><Eyebrow>Enterprise use cases</Eyebrow><h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-[#0B1120] sm:text-4xl">High-Impact Autonomous Workflows</h2></div><p className="max-w-lg text-base leading-7 text-slate-600 md:justify-self-end">Purpose-built agent systems for high-value enterprise operations, backed by governed data access and measurable outcomes.</p></div>
+                    <div className="mb-10 grid gap-4 md:grid-cols-[1fr_.7fr] md:items-end"><div><Eyebrow>Enterprise use cases</Eyebrow><h2 className="max-w-2xl text-[26px] font-bold tracking-tight text-[#0B1120] sm:text-[30px]">High-Impact Autonomous Workflows</h2></div><p className="max-w-lg text-[15px] leading-7 text-slate-600 md:justify-self-end">Purpose-built agent systems for high-value enterprise operations, backed by governed data access and measurable outcomes.</p></div>
                     <div className="grid gap-4 md:grid-cols-2">
                         {workflows.map((item) => {
                             const Icon = item.icon;
-                            return <article key={item.title} className="rounded-xl border border-blue-100 bg-[#FBFDFF] p-5 sm:p-6">
+                            return <article key={item.title} className="rounded-xl border border-blue-100 bg-[#FBFDFF] p-5 sm:p-5">
                                 <div className="flex items-start justify-between gap-4"><div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><Icon size={19} /></div><span className="rounded-full border border-blue-100 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-blue-700">{item.tag}</span></div>
-                                <h3 className="mt-5 text-lg font-extrabold tracking-tight text-slate-900">{item.title}</h3>
+                                <h3 className="mt-5 text-[16px] font-bold tracking-tight text-slate-900">{item.title}</h3>
                                 <p className="mt-3 text-xs leading-6 text-slate-600">{item.description}</p>
                                 <div className="mt-5 rounded-lg border border-blue-100 bg-[#F0F7FF] px-4 py-3 font-mono text-xs leading-5 text-blue-800">{item.code}</div>
                             </article>;
@@ -241,19 +241,19 @@ export default function AutonomousAIAgentsPage() {
             {/* DATASYNC CASE STUDY */}
             <section className="bg-[#F0F7FF] py-16 md:py-20">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                    <div className="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_16px_45px_rgba(15,23,42,.08)]">
+                    <div className="overflow-hidden rounded-xl border border-blue-100 bg-white shadow-[0_16px_45px_rgba(15,23,42,.08)]">
                         <div className="grid lg:grid-cols-[1.05fr_.95fr]">
-                            <div className="p-6 sm:p-9 lg:p-10">
+                            <div className="p-5 sm:p-5 lg:p-5">
                                 <Eyebrow>Enterprise RAG case study</Eyebrow>
-                                <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-slate-950">DataSync Labs: Autonomous Multi-Turn Support Agent Swarm</h2>
+                                <h2 className="max-w-xl text-[26px] font-bold leading-tight tracking-tight text-slate-950">DataSync Labs: Autonomous Multi-Turn Support Agent Swarm</h2>
                                 <p className="mt-4 text-xs leading-6 text-slate-600">A coordinated agent workflow that retrieves product documentation, reasons over account context, and supports multi-step customer requests with grounded answers and clear escalation paths.</p>
                                 <div className="mt-6 grid grid-cols-3 gap-3 border-y border-slate-100 py-5">
-                                    {[["68%", "Resolution rate"], ["4.8/5", "Quality score"], ["2.4m", "Avg. task time"]].map(([v, l]) => <div key={l}><p className="text-2xl font-extrabold tracking-tight text-blue-700">{v}</p><p className="mt-1 text-xs leading-4 text-slate-500">{l}</p></div>)}
+                                    {[["68%", "Resolution rate"], ["4.8/5", "Quality score"], ["2.4m", "Avg. task time"]].map(([v, l]) => <div key={l}><p className="text-[22px] font-bold tracking-tight text-blue-700">{v}</p><p className="mt-1 text-xs leading-4 text-slate-500">{l}</p></div>)}
                                 </div>
                                 <div className="mt-5 flex items-center gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-blue-700"><Bot size={17} /></div><div><p className="text-xs font-bold text-slate-800">Multi-agent support workflow</p><p className="mt-1 text-xs text-slate-500">Retrieval · Reasoning · Validation · Escalation</p></div><span className="ml-auto text-xs font-bold text-blue-700">Read case study <ArrowRight size={12} className="ml-1 inline" /></span></div>
                                 <p className="mt-4 text-xs text-slate-400">Illustrative case-study figures; replace with verified client-approved results.</p>
                             </div>
-                            <div className="bg-[#0B1120] p-5 text-white sm:p-7">
+                            <div className="bg-[#0B1120] p-5 text-white sm:p-5">
                                 <div className="flex items-center justify-between"><p className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">Agent swarm / runtime</p><span className="rounded-full bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-300">● ONLINE</span></div>
                                 <div className="mt-5 rounded-xl border border-white/10 bg-[#111F34] p-4">
                                     <div className="flex items-center gap-3"><div className="rounded-lg bg-blue-600 p-2"><Network size={17} /></div><div><p className="text-xs font-bold">Supervisor Agent</p><p className="mt-1 text-xs text-slate-400">Task decomposition & routing</p></div></div>
@@ -269,22 +269,22 @@ export default function AutonomousAIAgentsPage() {
             </section>
 
             {/* ZERO TRUST */}
-            <section className="bg-white py-20 md:py-24">
-                <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-10">
+            <section className="bg-white py-20 md:py-16">
+                <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-10">
                     <div>
                         <Eyebrow>Security & governance</Eyebrow>
-                        <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Zero-Trust AI Deployments for Regulated Industries</h2>
-                        <p className="mt-4 text-base leading-7 text-slate-600">Enterprise AI must respect the same security, privacy, and governance boundaries as every other production system. We design layered controls from data ingestion through model inference and agent tool execution.</p>
+                        <h2 className="text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">Zero-Trust AI Deployments for Regulated Industries</h2>
+                        <p className="mt-4 text-[15px] leading-7 text-slate-600">Enterprise AI must respect the same security, privacy, and governance boundaries as every other production system. We design layered controls from data ingestion through model inference and agent tool execution.</p>
                         <ul className="mt-7 space-y-4">
                             {[
                                 ["Zero Data Retention (ZDR) Guarantees", "Define retention, logging, and model-provider data handling to match organizational policy."],
                                 ["Private SaaS / Hosted GPU Clusters", "Isolate workloads with private networking, controlled access, and environment-level boundaries."],
                                 ["HIPAA, SOC 2 Type II & GDPR Compatible", "Map system controls and evidence collection to the compliance obligations relevant to your deployment."],
-                            ].map(([title, desc]) => <li key={title} className="flex gap-3"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700"><Check size={13} /></span><div><p className="text-xs font-extrabold text-slate-800">{title}</p><p className="mt-1 text-xs leading-5 text-slate-500">{desc}</p></div></li>)}
+                            ].map(([title, desc]) => <li key={title} className="flex gap-3"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700"><Check size={13} /></span><div><p className="text-xs font-bold text-slate-800">{title}</p><p className="mt-1 text-xs leading-5 text-slate-500">{desc}</p></div></li>)}
                         </ul>
                     </div>
-                    <div className="rounded-2xl border border-blue-100 bg-[#F7FAFF] p-5 shadow-[0_12px_40px_rgba(37,99,235,.07)] sm:p-7">
-                        <div className="flex items-center justify-between"><p className="text-base font-extrabold text-slate-900">Deployment security posture</p><span className="rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700">POLICY CONTROL</span></div>
+                    <div className="rounded-xl border border-blue-100 bg-[#F7FAFF] p-5 shadow-[0_12px_40px_rgba(37,99,235,.07)] sm:p-5">
+                        <div className="flex items-center justify-between"><p className="text-[15px] font-bold text-slate-900">Deployment security posture</p><span className="rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700">POLICY CONTROL</span></div>
                         <div className="mt-5 space-y-3">
                             {[
                                 ["01", "Identity & access controls", "RBAC · SSO · Service identities"],
@@ -300,9 +300,9 @@ export default function AutonomousAIAgentsPage() {
             </section>
 
             {/* FAQ */}
-            <section className="bg-[#F0F7FF] py-20 md:py-24">
+            <section className="bg-[#F0F7FF] py-20 md:py-16">
                 <div className="mx-auto max-w-4xl px-5 sm:px-8">
-                    <div className="mb-10 text-center"><Eyebrow>Technical clarity</Eyebrow><h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Frequently Asked Architectural Questions</h2></div>
+                    <div className="mb-10 text-center"><Eyebrow>Technical clarity</Eyebrow><h2 className="text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">Frequently Asked Architectural Questions</h2></div>
                     <div className="space-y-2">
                         {faqs.map((item, index) => <div key={item.q} className="overflow-hidden rounded-xl border border-blue-100 bg-white">
                             <button type="button" onClick={() => setOpenFaq(openFaq === index ? -1 : index)} aria-expanded={openFaq === index} className="flex w-full items-center gap-3 px-5 py-4 text-left text-xs font-bold text-slate-800 transition hover:text-blue-700 sm:px-6">
@@ -318,11 +318,11 @@ export default function AutonomousAIAgentsPage() {
             <section id="contact" className="dark-dynamic relative overflow-hidden bg-[#0B1120] py-16 text-white md:py-20">
                 <div className="pointer-events-none absolute -right-20 top-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[110px]" />
                 <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                    <div className="grid gap-8 rounded-2xl border border-white/10 bg-gradient-to-br from-[#172942] to-[#101B2E] p-6 shadow-2xl sm:p-9 lg:grid-cols-[1fr_.55fr] lg:items-center">
+                    <div className="grid gap-5 rounded-xl border border-white/10 bg-gradient-to-br from-[#172942] to-[#101B2E] p-5 shadow-lg sm:p-5 lg:grid-cols-[1fr_.55fr] lg:items-center">
                         <div>
                             <Eyebrow dark>AI architecture engagement</Eyebrow>
-                            <h2 className="max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Architect Your Autonomous AI Engine Today</h2>
-                            <p className="mt-4 max-w-xl text-base leading-7 text-slate-300">Talk to our AI systems engineers. Review your data sources, agent workflows, security requirements, and deployment boundaries to shape a production-ready architecture.</p>
+                            <h2 className="max-w-2xl text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]">Architect Your Autonomous AI Engine Today</h2>
+                            <p className="mt-4 max-w-xl text-[15px] leading-7 text-slate-300">Talk to our AI systems engineers. Review your data sources, agent workflows, security requirements, and deployment boundaries to shape a production-ready architecture.</p>
                             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"><PrimaryButton>Book an AI Architecture Brief</PrimaryButton><span className="text-xs text-slate-400">No obligation · Technical discovery session</span></div>
                         </div>
                         <div className="rounded-xl border border-white/10 bg-[#0B1729]/80 p-5">
@@ -336,11 +336,11 @@ export default function AutonomousAIAgentsPage() {
             {/* FOOTER */}
             <footer className="dark-dynamic bg-[#080F1D] text-white">
                 <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
-                    <div className="mb-12 flex flex-col gap-5 rounded-xl border border-white/10 bg-[#111F34] p-5 sm:p-7 md:flex-row md:items-center md:justify-between">
-                        <div><Eyebrow dark>Engineering newsletter</Eyebrow><h2 className="text-lg font-extrabold">Stay Ahead of Edge Systems & AI Architectures</h2><p className="mt-2 max-w-xl text-xs leading-5 text-slate-400">Practical insights on autonomous agents, RAG systems, secure infrastructure, and enterprise AI delivery.</p></div>
+                    <div className="mb-12 flex flex-col gap-5 rounded-xl border border-white/10 bg-[#111F34] p-5 sm:p-5 md:flex-row md:items-center md:justify-between">
+                        <div><Eyebrow dark>Engineering newsletter</Eyebrow><h2 className="text-[16px] font-bold">Stay Ahead of Edge Systems & AI Architectures</h2><p className="mt-2 max-w-xl text-xs leading-5 text-slate-400">Practical insights on autonomous agents, RAG systems, secure infrastructure, and enterprise AI delivery.</p></div>
                         <form onSubmit={(e) => e.preventDefault()} className="flex w-full max-w-sm gap-2"><input type="email" required placeholder="engineering-lead@company.com" className="min-w-0 flex-1 rounded-lg border border-white/10 bg-[#0B1729] px-3 py-3 text-xs text-white outline-none placeholder:text-slate-500 focus:border-blue-500" /><button type="submit" className="shrink-0 rounded-lg bg-blue-600 px-4 py-3 text-xs font-bold text-white hover:bg-blue-500">Subscribe <ArrowRight size={12} className="ml-1 inline" /></button></form>
                     </div>
-                    <div className="grid gap-8 border-b border-white/10 pb-9 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid gap-5 border-b border-white/10 pb-9 sm:grid-cols-2 lg:grid-cols-4">
                         <div><h3 className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">01 // AI disciplines</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li>Autonomous AI Agents</li><li>Enterprise RAG Systems</li><li>AI Workflow Automation</li><li>LLM Integration & Evaluation</li><li>AI Governance & Guardrails</li></ul></div>
                         <div><h3 className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">02 // Engineering & delivery</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li>Selected Case Studies</li><li>Architecture & Discovery</li><li>ModelOps & Observability</li><li>Integration Engineering</li><li>Security & Reliability</li></ul></div>
                         <div><h3 className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">03 // Global presence</h3><ul className="mt-4 space-y-2.5 text-xs text-slate-400"><li>India: Engineering Hub</li><li>United States: Remote Delivery</li><li>United Kingdom: Digital Services</li><li>Enterprise collaboration</li></ul></div>

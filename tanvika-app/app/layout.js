@@ -111,7 +111,7 @@ function BrandLogo({ dark = false }) {
     >
       {dark ? (
         <>
-          <span className="text-[27px] font-black tracking-[-1.5px] text-white transition-colors duration-300 group-hover:text-blue-500">
+          <span className="text-[27px] font-semibold tracking-[-1.5px] text-white transition-colors duration-300 group-hover:text-blue-500">
             Tanvika
           </span>
           <span className="text-[27px] font-medium tracking-[-1.5px] text-slate-400 transition-colors duration-300 group-hover:text-blue-500">
@@ -141,9 +141,9 @@ function ServicesDropdown() {
     <details className="group/services relative list-none">
       <DesktopServicesSummary />
 
-      <div className="invisible absolute left-1/2 top-full z-50 w-[410px] -translate-x-1/2 translate-y-3 rounded-2xl border border-slate-100 bg-white p-3 opacity-0 shadow-[0_20px_60px_rgba(15,23,42,0.13)] transition-all duration-300 group-open/services:visible group-open/services:translate-y-0 group-open/services:opacity-100">
+      <div className="invisible absolute left-1/2 top-full z-50 w-[410px] -translate-x-1/2 translate-y-3 rounded-xl border border-slate-100 bg-white p-3 opacity-0 shadow-[0_20px_60px_rgba(15,23,42,0.13)] transition-all duration-300 group-open/services:visible group-open/services:translate-y-0 group-open/services:opacity-100">
         <div className="px-3 py-3">
-          <p className="text-[10px] font-extrabold uppercase tracking-[2px] text-blue-600">
+          <p className="text-[10px] font-bold uppercase tracking-[2px] text-blue-600">
             Our Expertise
           </p>
 
@@ -206,7 +206,7 @@ function ServicesDropdown() {
 function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-[0_2px_15px_rgba(15,23,42,0.025)] backdrop-blur-xl">
-      <div className="mx-auto flex h-[82px] w-full max-w-[1400px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-[72px] w-full max-w-[1400px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-10">
 
         {/* LOGO */}
 
@@ -214,7 +214,7 @@ function Header() {
 
         {/* DESKTOP NAVIGATION */}
 
-        <nav className="hidden items-center gap-7 xl:flex">
+        <nav className="hidden items-center gap-5 xl:flex">
           {navigation.slice(0, 2).map((item) => (
             <DesktopNavLink key={item.href} item={item} />
           ))}
@@ -230,7 +230,7 @@ function Header() {
 
         <Link
           href="/contact"
-          className="hidden min-h-[47px] shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-[13px] font-bold text-white shadow-md shadow-blue-200 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-200 xl:inline-flex"
+          className="hidden min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-[13px] font-bold text-white shadow-md shadow-blue-200 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-200 xl:inline-flex"
         >
           Book a Consultation
           <ArrowUpRight size={17} />
@@ -254,7 +254,7 @@ function Header() {
             />
           </summary>
 
-          <div className="invisible absolute right-[-20px] top-[58px] max-h-[calc(100vh-100px)] w-[min(92vw,390px)] translate-y-3 overflow-y-auto rounded-b-2xl border border-slate-100 bg-white p-5 opacity-0 shadow-2xl transition-all duration-300 group-open/mobile:visible group-open/mobile:translate-y-0 group-open/mobile:opacity-100 sm:right-[-32px]">
+          <div className="invisible absolute right-[-20px] top-[58px] max-h-[calc(100vh-100px)] w-[min(92vw,390px)] translate-y-3 overflow-y-auto rounded-b-2xl border border-slate-100 bg-white p-5 opacity-0 shadow-lg transition-all duration-300 group-open/mobile:visible group-open/mobile:translate-y-0 group-open/mobile:opacity-100 sm:right-[-32px]">
             <nav className="flex flex-col gap-1">
               {navigation.slice(0, 2).map((item) => (
                 <MobileNavLink key={item.href} item={item} />
@@ -297,7 +297,7 @@ function Header() {
 
               <Link
                 href="/contact"
-                className="mt-3 flex min-h-[49px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
+                className="mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
               >
                 Book a Consultation
                 <ArrowUpRight size={17} />
@@ -324,17 +324,17 @@ function Footer() {
 
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[120px]" />
 
-      <div className="relative mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12">
+      <div className="relative mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:px-10">
 
         {/* TOP CTA */}
 
-        <div className="grid gap-7 rounded-2xl border border-white/10 bg-white/[0.045] p-7 backdrop-blur-xl md:grid-cols-[1.2fr_0.8fr] md:items-center md:p-10">
+        <div className="grid gap-5 rounded-xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-xl md:grid-cols-[1.2fr_0.8fr] md:items-center md:p-5">
           <div>
             <span className="text-[10px] font-bold tracking-[2px] text-cyan-400">
               LET&apos;S BUILD SOMETHING GREAT
             </span>
 
-            <h2 className="mt-3 max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-white md:text-3xl">
+            <h2 className="mt-3 max-w-xl text-[22px] font-bold leading-tight tracking-tight text-white md:text-[26px]">
               Have an idea? Let&apos;s turn it into a powerful digital product.
             </h2>
 
@@ -347,7 +347,7 @@ function Footer() {
           <div className="flex flex-wrap gap-3 md:justify-end">
             <Link
               href="/contact"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-blue-700"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-blue-700"
             >
               Start a Project
               <ArrowRight size={17} />
@@ -355,7 +355,7 @@ function Footer() {
 
             <Link
               href="/portfolio"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/15 px-6 py-3 text-sm font-bold text-white transition hover:border-cyan-400 hover:text-cyan-400"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/15 px-6 py-3 text-sm font-bold text-white transition hover:border-cyan-400 hover:text-cyan-400"
             >
               Our Work
               <ArrowUpRight size={17} />
@@ -365,7 +365,7 @@ function Footer() {
 
         {/* FOOTER COLUMNS */}
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1.2fr_1.1fr]">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1.2fr_1.1fr]">
 
           {/* COMPANY */}
 
@@ -487,7 +487,7 @@ function Footer() {
 
         <div className="mt-14 flex flex-col justify-between gap-5 border-t border-white/10 pt-7 md:flex-row md:items-center">
 
-          <div className="flex flex-wrap gap-6 text-[12px] text-slate-500">
+          <div className="flex flex-wrap gap-5 text-[12px] text-slate-500">
             <Link
               href="/privacy-policy"
               className="transition hover:text-cyan-400"

@@ -53,25 +53,25 @@ export default function CareersPage() {
 
   return (
     <main className="careers-page min-h-screen text-[#0b1c30]">
-      <section className="careers-dynamic relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <section className="careers-dynamic relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-16 lg:px-10">
         <div
           aria-hidden="true"
-          className="careers-orb pointer-events-none absolute -left-48 top-10 h-[500px] w-[500px] rounded-full bg-blue-200/40 blur-[120px]"
+          className="careers-orb pointer-events-none absolute -left-48 top-5 h-[500px] w-[500px] rounded-full bg-blue-200/40 blur-[120px]"
         />
         <div
           aria-hidden="true"
           className="careers-orb careers-orb-right pointer-events-none absolute -right-48 top-0 h-[450px] w-[450px] rounded-full bg-cyan-100/60 blur-[120px]"
         />
         <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-5">
           <div>
-          <p className="text-base font-extrabold uppercase tracking-[0.2em] text-blue-700 sm:text-lg">
+          <p className="text-[15px] font-bold uppercase tracking-[0.2em] text-blue-700 sm:text-[16px]">
             Careers at Tanvika
           </p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 max-w-3xl text-[30px] font-bold leading-tight tracking-tight sm:text-[34px] lg:text-[38px]">
             Do meaningful work with a team that builds for what&apos;s next.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+          <p className="mt-6 max-w-2xl text-[15px] leading-7 text-slate-600 sm:text-[16px]">
             Explore the teams and roles you could grow with at Tanvika Software.
             Current openings are displayed below when available.
           </p>
@@ -95,15 +95,15 @@ export default function CareersPage() {
         id="service-teams"
         className="bg-white"
       >
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
               Vacancies by service
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="mt-3 text-[26px] font-bold tracking-tight sm:text-[30px]">
               {loading ? "Loading opportunities" : careers.length > 0 ? "Open opportunities" : "Find your area"}
             </h2>
-            <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-[15px]">
               {loadError
                 ? loadError
                 : loading
@@ -119,7 +119,7 @@ export default function CareersPage() {
               <article
                 key={career._id}
                 style={{ animationDelay: `${index * 90}ms` }}
-                className="careers-team-card flex h-full flex-col rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"
+                className="careers-team-card flex h-full flex-col rounded-xl border border-blue-100 bg-white p-5 shadow-sm"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -129,7 +129,7 @@ export default function CareersPage() {
                     Open position
                   </span>
                 </div>
-                <h3 className="mt-5 text-lg font-bold">{career.title}</h3>
+                <h3 className="mt-5 text-[16px] font-bold">{career.title}</h3>
                 <p className="mt-2 text-xs font-semibold text-blue-700">
                   {career.department} · {career.location} · {career.employmentType}
                 </p>
@@ -166,7 +166,7 @@ export default function CareersPage() {
               <article
                 key={team.href}
                 style={{ animationDelay: `${index * 90}ms` }}
-                className="careers-team-card flex h-full flex-col rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"
+                className="careers-team-card flex h-full flex-col rounded-xl border border-blue-100 bg-white p-5 shadow-sm"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -176,7 +176,7 @@ export default function CareersPage() {
                     No current vacancies
                   </span>
                 </div>
-                <h3 className="mt-5 text-lg font-bold">{team.title}</h3>
+                <h3 className="mt-5 text-[16px] font-bold">{team.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
                   {team.description}
                 </p>
@@ -193,13 +193,13 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="border-t border-blue-100 bg-gradient-to-b from-white to-[#edf4ff] px-5 py-14 sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <section className="border-t border-blue-100 bg-gradient-to-b from-white to-[#edf4ff] px-5 py-14 sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
               Stay in touch
             </p>
-            <h2 className="mt-2 text-2xl font-bold">
+            <h2 className="mt-2 text-[22px] font-bold">
               Interested in working with us?
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
