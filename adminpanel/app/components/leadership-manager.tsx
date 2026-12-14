@@ -92,6 +92,33 @@ export default function LeadershipManager() {
     }
   }
 
+  async function removeProfile(profile: LeadershipProfile) {
+    if (!window.confirm(`Remove "${profile.name || "this team member"}" from Founding Leadership?`)) return;
+
+    const nextProfiles = profiles.filter(({ id }) => id !== profile.id);
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      const current = await apiRequest<{ pageContent: { content: unknown } | null }>("/content/about");
+      const existingContent = current.pageContent?.content;
+      const content =
+        existingContent && typeof existingContent === "object" && !Array.isArray(existingContent)
+          ? existingContent as Record<string, unknown>
+          : {};
+      await apiRequest("/admin/content/about", {
+        method: "PUT",
+        body: JSON.stringify({ content: { ...content, leadership: nextProfiles } }),
+      });
+      setProfiles(nextProfiles);
+      setMessage("Team member removed.");
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Could not remove team member.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function uploadProfileImage(profile: LeadershipProfile, file: File) {
     setUploadingId(profile.id);
     setError("");
@@ -162,7 +189,7 @@ export default function LeadershipManager() {
                 <h3 className="font-bold text-slate-800">Team member {index + 1}</h3>
                 <button
                   type="button"
-                  onClick={() => setProfiles((current) => current.filter(({ id }) => id !== profile.id))}
+                  onClick={() => void removeProfile(profile)}
                   disabled={busy || uploadingId !== null}
                   className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50 disabled:opacity-60"
                 >
