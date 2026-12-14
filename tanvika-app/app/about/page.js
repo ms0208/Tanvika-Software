@@ -5,12 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import HeroImage from "../components/hero-image";
-import { apiAssetUrl, apiRequest, submitContactEnquiry } from "../../lib/api";
+import { apiAssetUrl, apiRequest } from "../../lib/api";
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  Code2,
   ShieldCheck,
   Rocket,
   MessageSquare,
@@ -67,9 +65,6 @@ const deliverySteps = [
   { number: "04", title: "Canary Rollout", label: "SHIP" },
 ];
 
-const inputClass =
-  "w-full rounded-lg border border-[#dce5f2] bg-white px-4 py-3 text-sm text-[#0b1c30] outline-none transition-all placeholder:text-[#94a3b8] focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
-
 function SectionLabel({ children, light = false }) {
   return (
     <div
@@ -97,18 +92,6 @@ function SectionTitle({ children, light = false }) {
 export default function AboutPage() {
   const [pageContent, setPageContent] = useState(null);
   const [pageContentError, setPageContentError] = useState("");
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    discipline: "cloud",
-    timeline: "immediate",
-    objective: "",
-  });
-
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
   const [newsletter, setNewsletter] = useState("");
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
 
@@ -117,40 +100,6 @@ export default function AboutPage() {
       .then((data) => setPageContent(data.pageContent?.content ?? null))
       .catch((error) => setPageContentError(error instanceof Error ? error.message : "About page content could not be loaded."));
   }, []);
-
-  const handleChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-    setSubmitted(false);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setSubmitError("");
-    try {
-      await submitContactEnquiry({
-        ...formData,
-        service: formData.discipline,
-        message: `Target timeline: ${formData.timeline}\n\n${formData.objective}`,
-      });
-      setSubmitted(true);
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        discipline: "cloud",
-        timeline: "immediate",
-        objective: "",
-      });
-    } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : "Unable to submit your enquiry.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   const handleNewsletter = (e) => {
     e.preventDefault();

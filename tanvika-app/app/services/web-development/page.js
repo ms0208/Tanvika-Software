@@ -383,7 +383,7 @@ export default function WebDevelopmentServicesPage() {
       <section id="contact" className="bg-white py-20 md:py-16">
         <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:px-10">
           <div className="pt-3">
-            <p className="mb-4 inline-flex rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">Let's build together</p>
+            <p className="mb-4 inline-flex rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">Let&apos;s build together</p>
             <h2 className="max-w-lg text-[26px] font-bold tracking-tight text-slate-950 sm:text-[30px]">Tell us what you have in mind.</h2>
             <p className="mt-5 max-w-md text-[15px] leading-7 text-slate-600">
               Share a little about your project. Our team can help you identify
@@ -455,7 +455,7 @@ export default function WebDevelopmentServicesPage() {
             <div className="max-w-xl">
               <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-300"><span className="h-2 w-2 rounded-full bg-cyan-300" /> Tanvika Software</div>
               <h2 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Have an idea worth building?</h2>
-              <p className="mt-3 text-[15px] leading-6 text-slate-400">Let's turn your next digital challenge into a practical, high-quality solution.</p>
+              <p className="mt-3 text-[15px] leading-6 text-slate-400">Let&apos;s turn your next digital challenge into a practical, high-quality solution.</p>
             </div>
             <a href="#contact" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-500">Talk to our team <ArrowRight size={16} /></a>
           </div>
@@ -483,7 +483,7 @@ export default function WebDevelopmentServicesPage() {
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Let's connect</h3>
+              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Let&apos;s connect</h3>
               <p className="mt-5 text-[15px] leading-6 text-slate-400">Have a question about your next project? Start a conversation with our team.</p>
               <a href="#contact" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-300 hover:text-white">Send an enquiry <ArrowUpRight size={15} /></a>
             </div>
